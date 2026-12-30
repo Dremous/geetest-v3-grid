@@ -34,6 +34,25 @@
 
 复现：手动触发 `benchmark-grid` 工作流，或运行 `python benchmark_grid.py`。参考运行：[Actions #52655447906](https://github.com/Dremous/geetest-v3-grid/actions/runs/52655447906)。
 
+## HuggingFace 留出集结果
+
+外部数据：[`Yiffyi/dataset-geetest-v3-nine-pic`](https://huggingface.co/datasets/Yiffyi/dataset-geetest-v3-nine-pic)，固定 revision `813831140ece61d4ef9d1420240757686d0e5945`。该数据集没有现成标注文件；`prepare_hf_dataset.py` 从 `hint_*_{cid}.jpg`、`option_{label}_{cid}_{cell}.jpg` 和 `option_unk_{cid}_{cell}.jpg` 文件名还原答案。502 个有标注痕迹的 challenge 中，**45 个具有完整 9 格、正负标注不重叠且存在原始截图**，共 107 个正确格；答案数分布为 1 格 11 张、2 格 12 张、3 格 16 张、4 格 6 张。
+
+这 45 张与原 38 张样本没有相同文件或近重复图片，但属于同一类 v3 九宫格分布，因此仍不能替代真实服务器通过率验证。以下阈值全部来自旧 38 张样本，**没有在 HF 数据上重新扫描**：
+
+| 模型 | 预声明配置 | 精确匹配 | P | R | F1 | 平均点击 | TopK 全中 | TopK 格子命中 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `clip-vit-base-patch32` | T=200，absolute 0.004 | 39/45 | 0.942 | 0.907 | 0.924 | 2.29 | 41/45 | 101/107 |
+| `siglip-base-patch16-224` | T=200，absolute 0.0017 | **44/45** | 1.000 | 0.991 | 0.995 | 2.36 | 45/45 | 107/107 |
+| `siglip-base-patch16-224` | T=150，relative 0.1458 | **44/45** | 1.000 | 0.981 | 0.991 | 2.33 | 45/45 | 107/107 |
+| `siglip2-base-patch16-224` | T=200，absolute 0.002 | **45/45** | 1.000 | 1.000 | **1.000** | 2.38 | 45/45 | 107/107 |
+
+SigLIP base 的 absolute 配置仅漏 `301.jpg` 的一个轮椅格（预测 `[6]`，答案 `[3,6]`）；relative 配置仅在 `246.jpg` 少选两个救护车格。SigLIP2 fp16 在该留出集上全部精确匹配。
+
+注意：代码里 SigLIP/SigLIP2 的初始默认值仍是 T=10、absolute 0.003，未按这些结果更新；直接使用默认值分别只有 6/45 和 10/45。接入服务时必须通过显式配置或新的模型默认值使用已验证的温度/阈值。
+
+数据集未声明许可证，因此仓库只提交下载和转换脚本，不提交 HF 原始图片。参考运行：[Actions #52659087617](https://github.com/Dremous/geetest-v3-grid/actions/runs/52659087617)。
+
 ## 模型配置
 
 - `clip-vit-base-patch32`：现有基线
@@ -42,13 +61,22 @@
 
 ## 运行
 
-通过 GitHub Actions 手动触发 `eval-grid` 工作流并选择模型；评测摘要会写入 Actions Summary。速度基准使用 `benchmark-grid` 工作流，一次作业内顺序对比三个模型。
+通过 GitHub Actions 手动触发：
+
+- `eval-grid`：原 38 张样本评测，可选择模型；
+- `eval-hf-grid`：下载并还原 HF 45 张留出集，三个模型并行评测；
+- `benchmark-grid`：同一作业内顺序对比 CPU 速度。
 
 本地运行（需先准备模型缓存）：
 
 ```bash
 pip install -r requirements.txt
 python eval_grid.py --model siglip2-base-patch16-224
+
+python prepare_hf_dataset.py
+python eval_holdout.py \
+  --model siglip2-base-patch16-224 \
+  --data-dir tests/external/hf-geetest-v3-nine
 ```
 
-样本标注在 `tests/samples/grid/labels.json`。
+原样本标注在 `tests/samples/grid/labels.json`；HF 留出集标签由脚本生成到被 `.gitignore` 忽略的 `tests/external/`。
