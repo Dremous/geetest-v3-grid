@@ -2,21 +2,25 @@
 
 极验 v3 九宫格（3×3 图片点选）求解器模型评测仓库。
 
-从 `captcha-gateway` 抽出的独立评测工程，用于在同一批 38 张真实九宫格样本（100 个正确格子）上比较零样本模型。
+从 `captcha-gateway` 抽出的独立评测工程，用于在同一批 45 张真实九宫格样本（113 个正确格子）上比较零样本模型。
 
 ## 评测结果
 
-38 张真实样本、`dot` + 最多 5 格：
+45 张真实样本（原 38 张 + 2026-12-30 新增 7 张，共 113 个正确格子）、`dot` + 最多 5 格：
 
-| 模型 | 最佳配置 | 精确匹配 | F1 | 说明 |
-| --- | --- | ---: | ---: | --- |
-| `clip-vit-base-patch32` | 默认 `dot` T=150，absolute 0.003 | 29/38 | 0.913 | 现有基线 |
-| `clip-vit-base-patch32` | `dot` T=200，absolute 0.004 | 31/38 | 0.933 | 基线最佳阈值 |
-| `siglip-base-patch16-224` | `dot` T=150，relative 0.1458 | 36/38 | 0.975 | 轻量对照 |
-| `siglip-base-patch16-224` | `dot` T=200，absolute 0.0017 | 36/38 | 0.975 | 轻量对照 |
-| `siglip2-base-patch16-224` | `dot` T=200，absolute 0.002 | **37/38** | **0.980** | 主候选；仅 `095311_click_02.jpg` 未完全匹配 |
+| 模型 | 配置 | 精确匹配 | F1 | TopK 全中 | 说明 |
+| --- | --- | ---: | ---: | ---: | --- |
+| `clip-vit-base-patch32` | 默认 `dot` T=150，absolute 0.003 | 33/45 | 0.893 | 39/45 | 现有基线 |
+| `clip-vit-base-patch32` | `dot` T=200，absolute 0.004 | 35/45 | 0.911 | 40/45 | 基线最佳阈值；新增 7 张中 4/7 |
+| `siglip-base-patch16-224` | `dot` T=150，relative 0.1268 | 43/45 | 0.978 | 44/45 | 轻量对照；新增 7 张全部精确匹配 |
+| `siglip-base-patch16-224` | `dot` T=200，absolute 0.0027 | 43/45 | 0.978 | 44/45 | 轻量对照；新增 7 张全部精确匹配 |
+| `siglip2-base-patch16-224` | `dot` T=200，absolute 0.002 | **44/45** | **0.982** | 44/45 | 主候选；新增 7 张全部精确匹配，旧 38 张中仍仅 1 张未完全匹配 |
 
-注意：`siglip2-base-patch16-224` 的 `vision_model_quantized.onnx`（int8）会严重损伤线框图标识别，评测只有 12/38；改用 `vision_model_fp16.onnx` 后为 37/38。因此 SigLIP2 评测配置固定使用 fp16 视觉塔。
+新增 7 张样本来自 2026-12-30 测试服务器采集；SigLIP/SigLIP2 在该批次全部到格，CLIP 仅 4/7。
+
+注意：`siglip2-base-patch16-224` 的 `vision_model_quantized.onnx`（int8）会严重损伤线框图标识别，旧 38 张评测只有 12/38；改用 `vision_model_fp16.onnx` 后为 37/38（当前 45 张为 44/45）。因此 SigLIP2 评测配置固定使用 fp16 视觉塔。
+
+代码中的初始默认值仍是 `dot` T=10、absolute 0.003，直接使用默认值在 45 张上 SigLIP/SigLIP2 分别只有 8/45 和 10/45，接入时必须显式配置已验证的 T 和阈值。
 
 ## 速度对比
 
@@ -63,7 +67,7 @@ SigLIP base 的 absolute 配置仅漏 `301.jpg` 的一个轮椅格（预测 `[6]
 
 通过 GitHub Actions 手动触发：
 
-- `eval-grid`：原 38 张样本评测，可选择模型；
+- `eval-grid`：当前 45 张真实样本评测，可选择模型；
 - `eval-hf-grid`：下载并还原 HF 45 张留出集，三个模型并行评测；
 - `benchmark-grid`：同一作业内顺序对比 CPU 速度。
 
@@ -79,4 +83,4 @@ python eval_holdout.py \
   --data-dir tests/external/hf-geetest-v3-nine
 ```
 
-原样本标注在 `tests/samples/grid/labels.json`；HF 留出集标签由脚本生成到被 `.gitignore` 忽略的 `tests/external/`。
+真实样本标注在 `tests/samples/grid/labels.json`；HF 留出集标签由脚本生成到被 `.gitignore` 忽略的 `tests/external/`。
