@@ -422,6 +422,15 @@ def main() -> int:
         )
 
     best = top[0]
+    best_main = evaluate_detailed(
+        main_samples,
+        encoded,
+        method=best["method"],
+        temperature=best["temperature"],
+        mode=best["mode"],
+        threshold=best["threshold"],
+    )
+    best["failures"] = best_main["failures"]
     best_new7 = evaluate_detailed(
         new_samples,
         [encoded[i] for i in new_indices],
