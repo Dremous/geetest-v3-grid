@@ -271,9 +271,9 @@ MODEL_SPECS: dict[str, dict] = {
         "revision": "dedd1e35000301332db9d8d769b3c0f9d5af72ad",
         "files": {
             "vision_model.onnx": {
-                "remote": "onnx/vision_model_quantized.onnx",
-                "sha256": "5f2b401c1a4fc095702a5d45348e17ad46c4f87064085365b43c6e8eaa5c0070",
-                "size": 94553333,
+                "remote": "onnx/vision_model_fp16.onnx",
+                "sha256": "a1959f7bd3993a607e48839f6d01e25b876fe76afda301b028b78eef68aabd95",
+                "size": 186039516,
             },
             "text_model.onnx": {
                 "remote": "onnx/text_model_quantized.onnx",
