@@ -135,8 +135,9 @@ def render_markdown(results: list[dict], repeats: int) -> str:
     lines = [
         "## 九宫格模型速度基准",
         "",
-        f"- 样本：{len(results[0]['captchas']) if False else ''}",
+        "- 评测样本：38 张真实九宫格",
         f"- 每模型计时题次：{results[0]['captchas'] if results else 0}（{repeats} 轮 × 38 张）",
+        "- 视觉计时从裁切后的提示图和格子图开始，包含 resize/normalize/ONNX 推理，不含原图解码与网格几何检测",
         "- 视觉输入：每题 10 张图，`batch_size=4`，`GRID_ORT_THREADS=2`，CPUExecutionProvider",
         "- 文本编码为 2 × 1971 条标签模板；生产环境可在镜像构建期预计算并缓存",
         "",
