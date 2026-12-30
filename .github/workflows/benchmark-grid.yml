@@ -1,0 +1,42 @@
+name: benchmark-grid
+
+on:
+  workflow_dispatch:
+    inputs:
+      repeats:
+        description: "每个模型重复评测轮数（每轮 38 题）"
+        required: false
+        default: "2"
+        type: string
+
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GRID_ORT_THREADS: "2"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install benchmark deps
+        run: pip install numpy pillow onnxruntime 'tokenizers>=0.20,<1.0'
+      - name: Cache grid benchmark models
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/grid-bench
+          key: grid-bench-all-v1
+      - name: Show CPU info
+        run: lscpu | grep -E 'Model name|^CPU\(s\)|Thread|Core|Socket' || true
+      - name: Run benchmarks
+        run: python benchmark_grid.py --repeats "${{ inputs.repeats || '2' }}" --summary-file benchmark-summary.md
+      - name: Publish benchmark summary
+        if: always()
+        run: |
+          {
+            if [ -f benchmark-summary.md ]; then cat benchmark-summary.md; else echo "基准未生成摘要。"; fi
+            echo ""
+            echo "---"
+            echo "提交：\`${GITHUB_SHA:0:7}\` · 运行：[#${GITHUB_RUN_ID}](${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID})"
+          } >> "$GITHUB_STEP_SUMMARY"
