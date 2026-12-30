@@ -1,0 +1,62 @@
+name: eval-grid
+
+on:
+  workflow_dispatch:
+    inputs:
+      model:
+        description: "评测的模型"
+        required: false
+        default: clip-vit-base-patch32
+        type: choice
+        options:
+          - clip-vit-base-patch32
+          - siglip-base-patch16-224
+          - siglip2-base-patch16-224
+      extra_args:
+        description: "额外传给 eval_grid.py 的参数"
+        required: false
+        default: ""
+        type: string
+
+jobs:
+  eval-grid:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install eval deps
+        run: pip install numpy pillow onnxruntime 'tokenizers>=0.20,<1.0'
+      - name: Cache grid model
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/grid-models
+          key: grid-model-${{ inputs.model }}
+      - name: Evaluate on real nine-grid samples
+        env:
+          EVAL_MODEL: ${{ inputs.model }}
+          EVAL_EXTRA_ARGS: ${{ inputs.extra_args }}
+        run: |
+          python eval_grid.py --model "$EVAL_MODEL" $EVAL_EXTRA_ARGS --summary-file eval-summary.md
+      - name: Publish eval summary
+        if: always()
+        env:
+          EVAL_MODEL: ${{ inputs.model }}
+          EVAL_EXTRA_ARGS: ${{ inputs.extra_args }}
+        run: |
+          {
+            if [ -f eval-summary.md ]; then
+              cat eval-summary.md
+            else
+              echo "## 九宫格离线评测摘要"
+              echo ""
+              echo "评测未生成摘要，请查看上方步骤日志。"
+            fi
+            echo ""
+            echo "---"
+            echo "提交：\`${GITHUB_SHA:0:7}\` · 运行：[#${GITHUB_RUN_ID}](${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}) · 模型：\`${EVAL_MODEL}\`"
+            if [ -n "${EVAL_EXTRA_ARGS}" ]; then
+              echo "额外参数：\`${EVAL_EXTRA_ARGS}\`"
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
