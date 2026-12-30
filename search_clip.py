@@ -181,6 +181,7 @@ def search_candidates(
             threshold = None if mode == "gap" else float(best["threshold"])
             candidates.append(
                 {
+                    "n": len(samples),
                     "method": method,
                     "temperature": float(temp),
                     "mode": mode,
