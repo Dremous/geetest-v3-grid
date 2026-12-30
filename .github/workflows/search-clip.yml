@@ -1,0 +1,61 @@
+name: search-clip
+
+on:
+  workflow_dispatch:
+
+jobs:
+  search-clip:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GRID_ORT_THREADS: "2"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install deps
+        run: pip install -r requirements.txt
+
+      - name: Prepare HuggingFace holdout dataset
+        run: python prepare_hf_dataset.py --output-dir tests/external/hf-geetest-v3-nine
+
+      - name: Cache CLIP model
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/grid-models
+          key: grid-model-clip-vit-base-patch32
+
+      - name: Search CLIP parameters
+        run: |
+          python search_clip.py \
+            --data-dir tests/samples/grid \
+            --hf-dir tests/external/hf-geetest-v3-nine \
+            --summary-file clip-search-summary.md \
+            --json-file clip-search.json
+
+      - name: Upload search results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: clip-search-results
+          path: |
+            clip-search-summary.md
+            clip-search.json
+          if-no-files-found: ignore
+
+      - name: Publish summary
+        if: always()
+        run: |
+          {
+            if [ -f clip-search-summary.md ]; then
+              cat clip-search-summary.md
+            else
+              echo "## CLIP 参数搜索失败"
+              echo "未生成摘要，请查看作业日志。"
+            fi
+            echo ""
+            echo "---"
+            echo "提交：\`${GITHUB_SHA:0:7}\` · 运行：[#${GITHUB_RUN_ID}](${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID})"
+          } >> "$GITHUB_STEP_SUMMARY"
