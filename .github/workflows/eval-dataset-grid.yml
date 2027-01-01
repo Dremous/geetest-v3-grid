@@ -1,4 +1,4 @@
-name: eval-hf-grid
+name: eval-dataset-grid
 
 on:
   workflow_dispatch:
@@ -17,7 +17,7 @@ on:
 jobs:
   eval:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
@@ -50,14 +50,25 @@ jobs:
             --summary-file hf-summary.md \
             --json-file hf-results.json
 
+      - name: Evaluate all 691 raw samples
+        run: |
+          python eval_raw.py \
+            --model "${{ matrix.model }}" \
+            --data-dir tests/external/hf-geetest-v3-nine \
+            --labels-file labels_full.json \
+            --summary-file full-summary.md \
+            --json-file full-results.json
+
       - name: Upload machine-readable result
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: hf-results-${{ matrix.model }}
+          name: dataset-results-${{ matrix.model }}
           path: |
             hf-results.json
             hf-summary.md
+            full-results.json
+            full-summary.md
           if-no-files-found: ignore
 
       - name: Publish summary
@@ -70,6 +81,14 @@ jobs:
               cat hf-summary.md
             else
               echo "## HF 九宫格留出集评测失败"
+              echo "未生成摘要，请查看作业日志。"
+            fi
+            echo ""
+            echo "---"
+            if [ -f full-summary.md ]; then
+              cat full-summary.md
+            else
+              echo "## HF raw 691 张全量评测失败"
               echo "未生成摘要，请查看作业日志。"
             fi
             echo ""
