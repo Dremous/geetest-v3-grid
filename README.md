@@ -2,7 +2,7 @@
 
 极验 v3 九宫格（3×3 图片点选）求解器模型评测仓库。
 
-从 `captcha-gateway` 抽出的独立评测工程，用于在同一批 49 张真实九宫格样本（127 个正确格子）上比较零样本模型。
+从 `captcha-gateway` 抽出的独立评测工程，用于在同一批 49 张真实九宫格样本（127 个正确格子）上比较零样本模型；另收录 HuggingFace 数据集 691 张 raw 截图用于全量覆盖率检查。
 
 ## 评测结果
 
@@ -78,7 +78,24 @@ SigLIP base 的 absolute 配置仅漏 `301.jpg` 的一个轮椅格（预测 `[6]
 
 注意：代码里 SigLIP/SigLIP2 的初始默认值仍是 T=10、absolute 0.003，未按这些结果更新；直接使用默认值分别只有 6/45 和 10/45。接入服务时必须通过显式配置或新的模型默认值使用已验证的温度/阈值。
 
-数据集未声明许可证，因此仓库只提交下载和转换脚本，不提交 HF 原始图片。参考运行：[Actions #52659087617](https://github.com/Dremous/geetest-v3-grid/actions/runs/52659087617)。
+数据集未声明许可证；当前仓库已按用户要求提交全部 691 张 raw 截图与 `raw_images.json`，用于离线复现与全量覆盖率测试，标注由 `prepare_hf_dataset.py` 从文件名还原。参考运行：[Actions #52659087617](https://github.com/Dremous/geetest-v3-grid/actions/runs/52659087617)。
+
+## raw 全量样本测试
+
+`tests/external/hf-geetest-v3-nine/raw/` 收录了 `raw.zip` 的全部 691 张原始截图（`0–689.jpg` 及无元数据记录的 `690.jpg`）和 `raw_images.json`。其中 45 张与 HF 留出集一致并具有完整标注；其余 646 张没有每道题的正确格子答案，只用于检查几何检测、编码与推理覆盖率。`eval-raw-grid` 工作流（`eval_raw.py`）三模型并行，每个模型使用 49 张真实样本上的推荐配置：
+
+| 模型 | 配置 | 解码 / 几何 / 编码 / 推理 | 平均耗时 | 45 张有标注：精确匹配 | F1 | TopK 全中 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| `clip-vit-base-patch32` | `dot` T=200，absolute 0.004 | 691/691 | 160.9 ms/张 | 39/45 | 0.924 | 41/45 |
+| `siglip-base-patch16-224` | `dot` T=150，relative 0.1268 | 691/691 | 1118.9 ms/张 | 44/45 | 0.995 | 45/45 |
+| `siglip2-base-patch16-224` | `dot` T=200，absolute 0.002 | 691/691 | 2160.0 ms/张 | **45/45** | **1.000** | 45/45 |
+
+- 三个模型在 691 张图片上均通过图片解码、九宫格几何检测与 9 格切分、模型编码和推理选格，无失败样本。
+- 耗时包含原图解码、几何检测、编码和打分，受共享 runner 负载影响，绝对值不宜与仅计视觉编码的“速度对比”表直接比较。
+- SigLIP base 唯一未完全匹配为 `raw/246.jpg`（预测 `[1, 2, 3]`，答案 `[1, 2, 3, 8]`）；CLIP 有 6 张未完全匹配，详见运行摘要。
+- 全量 691 张图片的预测点击分布（1/2/3/4/5 格）：CLIP 240/144/132/150/25，SigLIP 168/167/174/164/18，SigLIP2 173/156/166/192/4。
+
+参考运行：[Actions #53089686383](https://github.com/Dremous/geetest-v3-grid/actions/runs/53089686383)。
 
 ## 模型配置
 
@@ -92,6 +109,7 @@ SigLIP base 的 absolute 配置仅漏 `301.jpg` 的一个轮椅格（预测 `[6]
 
 - `eval-grid`：当前 45 张真实样本评测，可选择模型；
 - `eval-hf-grid`：下载并还原 HF 45 张留出集，三个模型并行评测；
+- `eval-raw-grid`：在仓库内置的 691 张 raw 截图上检查全量覆盖率，并评测 45 张有标注子集；
 - `search-clip`：CLIP 细粒度参数搜索与稳健性复核；
 - `benchmark-grid`：同一作业内顺序对比 CPU 速度。
 
@@ -107,4 +125,4 @@ python eval_holdout.py \
   --data-dir tests/external/hf-geetest-v3-nine
 ```
 
-真实样本标注在 `tests/samples/grid/labels.json`；HF 留出集标签由脚本生成到被 `.gitignore` 忽略的 `tests/external/`。
+真实样本标注在 `tests/samples/grid/labels.json`；HF 留出集的完整标注在 `tests/external/hf-geetest-v3-nine/labels.json`，691 张原始截图、`raw_images.json` 同目录随仓库分发。`tests/external/` 在运行时仍可由 `prepare_hf_dataset.py` 补充下载。

@@ -9,7 +9,8 @@
 - raw/{cid}.jpg
 
 只有同时具备提示图、9 个格子且正负格不重叠的 challenge 才作为完整样本导出。
-原始图片不提交到本仓库；脚本固定数据集 revision，并在运行时下载所需 raw 图。
+仓库现已内置 raw.zip 的 691 张原始截图与 raw_images.json；脚本固定数据集
+revision，并在本地缺失时于运行时下载所需 raw 图。
 """
 
 from __future__ import annotations
@@ -186,7 +187,7 @@ def main() -> int:
     parser.add_argument(
         "--output-dir",
         default="tests/external/hf-geetest-v3-nine",
-        help="raw 图片和 labels.json 输出目录（不应提交原始图片）",
+        help="raw 图片和 labels.json 输出目录（仓库内置 691 张 raw 截图）",
     )
     parser.add_argument("--no-geometry-check", action="store_true")
     args = parser.parse_args()
