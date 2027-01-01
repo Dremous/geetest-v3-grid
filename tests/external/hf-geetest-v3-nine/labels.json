@@ -1,0 +1,1189 @@
+[
+  {
+    "file": "raw/134.jpg",
+    "matches": [
+      2,
+      5,
+      6
+    ],
+    "prompt": "",
+    "source": "Yiffyi/dataset-geetest-v3-nine-pic",
+    "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
+    "challenge_id": "134",
+    "hint_file": "annoted/48/hint_48_134.jpg",
+    "positive_files": [
+      "annoted/48/option_48_134_2.jpg",
+      "annoted/48/option_48_134_5.jpg",
+      "annoted/48/option_48_134_6.jpg"
+    ],
+    "negative_files": [
+      "annoted/57/option_unk_134_0.jpg",
+      "annoted/57/option_unk_134_1.jpg",
+      "annoted/57/option_unk_134_3.jpg",
+      "annoted/57/option_unk_134_4.jpg",
+      "annoted/86/option_unk_134_7.jpg",
+      "annoted/64/option_unk_134_8.jpg"
+    ],
+    "geometry_ok": true
+  },
+  {
+    "file": "raw/135.jpg",
+    "matches": [
+      0,
+      3,
+      7,
+      8
+    ],
+    "prompt": "",
+    "source": "Yiffyi/dataset-geetest-v3-nine-pic",
+    "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
+    "challenge_id": "135",
+    "hint_file": "annoted/52/hint_52_135.jpg",
+    "positive_files": [
+      "annoted/52/option_52_135_0.jpg",
+      "annoted/52/option_52_135_3.jpg",
+      "annoted/52/option_52_135_7.jpg",
+      "annoted/52/option_52_135_8.jpg"
+    ],
+    "negative_files": [
+      "annoted/47/option_unk_135_1.jpg",
+      "annoted/31/option_unk_135_2.jpg",
+      "annoted/31/option_unk_135_4.jpg",
+      "annoted/59/option_unk_135_5.jpg",
+      "annoted/70/option_unk_135_6.jpg"
+    ],
+    "geometry_ok": true
+  },
+  {
+    "file": "raw/136.jpg",
+    "matches": [
+      3,
+      4,
+      8
+    ],
+    "prompt": "",
+    "source": "Yiffyi/dataset-geetest-v3-nine-pic",
+    "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
+    "challenge_id": "136",
+    "hint_file": "annoted/45/hint_45_136.jpg",
+    "positive_files": [
+      "annoted/45/option_45_136_3.jpg",
+      "annoted/45/option_45_136_4.jpg",
+      "annoted/45/option_45_136_8.jpg"
+    ],
+    "negative_files": [
+      "annoted/10/option_unk_136_0.jpg",
+      "annoted/10/option_unk_136_1.jpg",
+      "annoted/10/option_unk_136_2.jpg",
+      "annoted/13/option_unk_136_5.jpg",
+      "annoted/37/option_unk_136_6.jpg",
+      "annoted/17/option_unk_136_7.jpg"
+    ],
+    "geometry_ok": true
+  },
+  {
+    "file": "raw/137.jpg",
+    "matches": [
+      1,
+      5,
+      6
+    ],
+    "prompt": "",
+    "source": "Yiffyi/dataset-geetest-v3-nine-pic",
+    "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
+    "challenge_id": "137",
+    "hint_file": "annoted/69/hint_69_137.jpg",
+    "positive_files": [
+      "annoted/69/option_69_137_1.jpg",
+      "annoted/69/option_69_137_5.jpg",
+      "annoted/69/option_69_137_6.jpg"
+    ],
+    "negative_files": [
+      "annoted/83/option_unk_137_0.jpg",
+      "annoted/83/option_unk_137_2.jpg",
+      "annoted/83/option_unk_137_3.jpg",
+      "annoted/22/option_unk_137_4.jpg",
+      "annoted/22/option_unk_137_7.jpg",
+      "annoted/22/option_unk_137_8.jpg"
+    ],
+    "geometry_ok": true
+  },
+  {
+    "file": "raw/138.jpg",
+    "matches": [
+      4,
+      7
+    ],
+    "prompt": "",
+    "source": "Yiffyi/dataset-geetest-v3-nine-pic",
+    "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
+    "challenge_id": "138",
+    "hint_file": "annoted/51/hint_51_138.jpg",
+    "positive_files": [
+      "annoted/51/option_51_138_4.jpg",
+      "annoted/51/option_51_138_7.jpg"
+    ],
+    "negative_files": [
+      "annoted/23/option_unk_138_0.jpg",
+      "annoted/23/option_unk_138_1.jpg",
+      "annoted/23/option_unk_138_2.jpg",
+      "annoted/27/option_unk_138_3.jpg",
+      "annoted/41/option_unk_138_5.jpg",
+      "annoted/41/option_unk_138_6.jpg",
+      "annoted/49/option_unk_138_8.jpg"
+    ],
+    "geometry_ok": true
+  },
+  {
+    "file": "raw/139.jpg",
+    "matches": [
+      1,
+      6,
+      8
+    ],
+    "prompt": "",
+    "source": "Yiffyi/dataset-geetest-v3-nine-pic",
+    "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
+    "challenge_id": "139",
+    "hint_file": "annoted/70/hint_70_139.jpg",
+    "positive_files": [
+      "annoted/70/option_70_139_1.jpg",
+      "annoted/70/option_70_139_6.jpg",
+      "annoted/70/option_70_139_8.jpg"
+    ],
+    "negative_files": [
+      "annoted/65/option_unk_139_0.jpg",
+      "annoted/65/option_unk_139_2.jpg",
+      "annoted/65/option_unk_139_3.jpg",
+      "annoted/65/option_unk_139_4.jpg",
+      "annoted/69/option_unk_139_5.jpg",
+      "annoted/69/option_unk_139_7.jpg"
+    ],
+    "geometry_ok": true
+  },
+  {
+    "file": "raw/143.jpg",
+    "matches": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "prompt": "",
+    "source": "Yiffyi/dataset-geetest-v3-nine-pic",
+    "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
+    "challenge_id": "143",
+    "hint_file": "annoted/59/hint_59_143.jpg",
+    "positive_files": [
+      "annoted/59/option_59_143_0.jpg",
+      "annoted/59/option_59_143_1.jpg",
+      "annoted/59/option_59_143_2.jpg",
+      "annoted/59/option_59_143_3.jpg"
+    ],
+    "negative_files": [
+      "annoted/86/option_unk_143_4.jpg",
+      "annoted/86/option_unk_143_5.jpg",
+      "annoted/8/option_unk_143_6.jpg",
+      "annoted/33/option_unk_143_7.jpg",
+      "annoted/33/option_unk_143_8.jpg"
+    ],
+    "geometry_ok": true
+  },
+  {
+    "file": "raw/144.jpg",
+    "matches": [
+      0,
+      5,
+      6
+    ],
+    "prompt": "",
+    "source": "Yiffyi/dataset-geetest-v3-nine-pic",
+    "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
+    "challenge_id": "144",
+    "hint_file": "annoted/30/hint_30_144.jpg",
+    "positive_files": [
+      "annoted/30/option_30_144_0.jpg",
+      "annoted/30/option_30_144_5.jpg",
+      "annoted/30/option_30_144_6.jpg"
+    ],
+    "negative_files": [
+      "annoted/72/option_unk_144_1.jpg",
+      "annoted/72/option_unk_144_2.jpg",
+      "annoted/72/option_unk_144_3.jpg",
+      "annoted/68/option_unk_144_4.jpg",
+      "annoted/34/option_unk_144_7.jpg",
+      "annoted/77/option_unk_144_8.jpg"
+    ],
+    "geometry_ok": true
+  },
+  {
+    "file": "raw/146.jpg",
+    "matches": [
+      6,
+      8
+    ],
+    "prompt": "",
+    "source": "Yiffyi/dataset-geetest-v3-nine-pic",
+    "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
+    "challenge_id": "146",
+    "hint_file": "annoted/17/hint_17_146.jpg",
+    "positive_files": [
+      "annoted/17/option_17_146_6.jpg",
+      "annoted/17/option_17_146_8.jpg"
+    ],
+    "negative_files": [
+      "annoted/79/option_unk_146_0.jpg",
+      "annoted/79/option_unk_146_1.jpg",
+      "annoted/79/option_unk_146_2.jpg",
+      "annoted/32/option_unk_146_3.jpg",
+      "annoted/32/option_unk_146_4.jpg",
+      "annoted/32/option_unk_146_5.jpg",
+      "annoted/32/option_unk_146_7.jpg"
+    ],
+    "geometry_ok": true
+  },
+  {
+    "file": "raw/148.jpg",
+    "matches": [
+      1,
+      4,
+      7
+    ],
+    "prompt": "",
+    "source": "Yiffyi/dataset-geetest-v3-nine-pic",
+    "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
+    "challenge_id": "148",
+    "hint_file": "annoted/15/hint_15_148.jpg",
+    "positive_files": [
+      "annoted/15/option_15_148_1.jpg",
+      "annoted/15/option_15_148_4.jpg",
+      "annoted/15/option_15_148_7.jpg"
+    ],
+    "negative_files": [
+      "annoted/28/option_unk_148_0.jpg",
+      "annoted/50/option_unk_148_2.jpg",
+      "annoted/21/option_unk_148_3.jpg",
+      "annoted/21/option_unk_148_5.jpg",
+      "annoted/62/option_unk_148_6.jpg",
+      "annoted/62/option_unk_148_8.jpg"
+    ],
+    "geometry_ok": true
+  },
+  {
+    "file": "raw/149.jpg",
+    "matches": [
+      1
+    ],
+    "prompt": "",
+    "source": "Yiffyi/dataset-geetest-v3-nine-pic",
+    "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
+    "challenge_id": "149",
+    "hint_file": "annoted/33/hint_33_149.jpg",
+    "positive_files": [
+      "annoted/33/option_33_149_1.jpg"
+    ],
+    "negative_files": [
+      "annoted/13/option_unk_149_0.jpg",
+      "annoted/13/option_unk_149_2.jpg",
+      "annoted/85/option_unk_149_3.jpg",
+      "annoted/71/option_unk_149_4.jpg",
+      "annoted/49/option_unk_149_5.jpg",
+      "annoted/49/option_unk_149_6.jpg",
+      "annoted/49/option_unk_149_7.jpg",
+      "annoted/49/option_unk_149_8.jpg"
+    ],
+    "geometry_ok": true
+  },
+  {
+    "file": "raw/150.jpg",
+    "matches": [
+      2,
+      7,
+      8
+    ],
+    "prompt": "",
+    "source": "Yiffyi/dataset-geetest-v3-nine-pic",
+    "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
+    "challenge_id": "150",
+    "hint_file": "annoted/61/hint_61_150.jpg",
+    "positive_files": [
+      "annoted/61/option_61_150_2.jpg",
+      "annoted/61/option_61_150_7.jpg",
+      "annoted/61/option_61_150_8.jpg"
+    ],
+    "negative_files": [
+      "annoted/75/option_unk_150_0.jpg",
+      "annoted/75/option_unk_150_1.jpg",
+      "annoted/49/option_unk_150_3.jpg",
+      "annoted/49/option_unk_150_4.jpg",
+      "annoted/49/option_unk_150_5.jpg",
+      "annoted/49/option_unk_150_6.jpg"
+    ],
+    "geometry_ok": true
+  },
+  {
+    "file": "raw/151.jpg",
+    "matches": [
+      4
+    ],
+    "prompt": "",
+    "source": "Yiffyi/dataset-geetest-v3-nine-pic",
+    "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
+    "challenge_id": "151",
+    "hint_file": "annoted/20/hint_20_151.jpg",
+    "positive_files": [
+      "annoted/20/option_20_151_4.jpg"
+    ],
+    "negative_files": [
+      "annoted/50/option_unk_151_0.jpg",
+      "annoted/50/option_unk_151_1.jpg",
+      "annoted/77/option_unk_151_2.jpg",
+      "annoted/77/option_unk_151_3.jpg",
+      "annoted/77/option_unk_151_5.jpg",
+      "annoted/77/option_unk_151_6.jpg",
+      "annoted/61/option_unk_151_7.jpg",
+      "annoted/61/option_unk_151_8.jpg"
+    ],
+    "geometry_ok": true
+  },
+  {
+    "file": "raw/154.jpg",
+    "matches": [
+      2,
+      6,
+      8
+    ],
+    "prompt": "",
+    "source": "Yiffyi/dataset-geetest-v3-nine-pic",
+    "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
+    "challenge_id": "154",
+    "hint_file": "annoted/39/hint_39_154.jpg",
+    "positive_files": [
+      "annoted/39/option_39_154_2.jpg",
+      "annoted/39/option_39_154_6.jpg",
+      "annoted/39/option_39_154_8.jpg"
+    ],
+    "negative_files": [
+      "annoted/50/option_unk_154_0.jpg",
+      "annoted/50/option_unk_154_1.jpg",
+      "annoted/50/option_unk_154_3.jpg",
+      "annoted/88/option_unk_154_4.jpg",
+      "annoted/68/option_unk_154_5.jpg",
+      "annoted/68/option_unk_154_7.jpg"
+    ],
+    "geometry_ok": true
+  },
+  {
+    "file": "raw/155.jpg",
+    "matches": [
+      0,
+      1,
+      4,
+      7
+    ],
+    "prompt": "",
+    "source": "Yiffyi/dataset-geetest-v3-nine-pic",
+    "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
+    "challenge_id": "155",
+    "hint_file": "annoted/33/hint_33_155.jpg",
+    "positive_files": [
+      "annoted/33/option_33_155_0.jpg",
+      "annoted/33/option_33_155_1.jpg",
+      "annoted/33/option_33_155_4.jpg",
+      "annoted/33/option_33_155_7.jpg"
+    ],
+    "negative_files": [
+      "annoted/26/option_unk_155_2.jpg",
+      "annoted/38/option_unk_155_3.jpg",
+      "annoted/38/option_unk_155_5.jpg",
+      "annoted/38/option_unk_155_6.jpg",
+      "annoted/38/option_unk_155_8.jpg"
+    ],
+    "geometry_ok": true
+  },
+  {
+    "file": "raw/161.jpg",
+    "matches": [
+      1,
+      2,
+      5
+    ],
+    "prompt": "",
+    "source": "Yiffyi/dataset-geetest-v3-nine-pic",
+    "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
+    "challenge_id": "161",
+    "hint_file": "annoted/70/hint_70_161.jpg",
+    "positive_files": [
+      "annoted/70/option_70_161_1.jpg",
+      "annoted/70/option_70_161_2.jpg",
+      "annoted/70/option_70_161_5.jpg"
+    ],
+    "negative_files": [
+      "annoted/43/option_unk_161_0.jpg",
+      "annoted/36/option_unk_161_3.jpg",
+      "annoted/36/option_unk_161_4.jpg",
+      "annoted/29/option_unk_161_6.jpg",
+      "annoted/29/option_unk_161_7.jpg",
+      "annoted/69/option_unk_161_8.jpg"
+    ],
+    "geometry_ok": true
+  },
+  {
+    "file": "raw/164.jpg",
+    "matches": [
+      0
+    ],
+    "prompt": "",
+    "source": "Yiffyi/dataset-geetest-v3-nine-pic",
+    "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
+    "challenge_id": "164",
+    "hint_file": "annoted/74/hint_74_164.jpg",
+    "positive_files": [
+      "annoted/74/option_74_164_0.jpg"
+    ],
+    "negative_files": [
+      "annoted/71/option_unk_164_1.jpg",
+      "annoted/71/option_unk_164_2.jpg",
+      "annoted/71/option_unk_164_3.jpg",
+      "annoted/71/option_unk_164_4.jpg",
+      "annoted/30/option_unk_164_5.jpg",
+      "annoted/30/option_unk_164_6.jpg",
+      "annoted/0/option_unk_164_7.jpg",
+      "annoted/0/option_unk_164_8.jpg"
+    ],
+    "geometry_ok": true
+  },
+  {
+    "file": "raw/166.jpg",
+    "matches": [
+      3,
+      6
+    ],
+    "prompt": "",
+    "source": "Yiffyi/dataset-geetest-v3-nine-pic",
+    "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
+    "challenge_id": "166",
+    "hint_file": "annoted/7/hint_7_166.jpg",
+    "positive_files": [
+      "annoted/7/option_7_166_3.jpg",
+      "annoted/7/option_7_166_6.jpg"
+    ],
+    "negative_files": [
+      "annoted/41/option_unk_166_0.jpg",
+      "annoted/41/option_unk_166_1.jpg",
+      "annoted/41/option_unk_166_2.jpg",
+      "annoted/41/option_unk_166_4.jpg",
+      "annoted/64/option_unk_166_5.jpg",
+      "annoted/78/option_unk_166_7.jpg",
+      "annoted/78/option_unk_166_8.jpg"
+    ],
+    "geometry_ok": true
+  },
+  {
+    "file": "raw/167.jpg",
+    "matches": [
+      0,
+      5,
+      8
+    ],
+    "prompt": "",
+    "source": "Yiffyi/dataset-geetest-v3-nine-pic",
+    "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
+    "challenge_id": "167",
+    "hint_file": "annoted/26/hint_26_167.jpg",
+    "positive_files": [
+      "annoted/26/option_26_167_0.jpg",
+      "annoted/26/option_26_167_5.jpg",
+      "annoted/26/option_26_167_8.jpg"
+    ],
+    "negative_files": [
+      "annoted/59/option_unk_167_1.jpg",
+      "annoted/59/option_unk_167_2.jpg",
+      "annoted/59/option_unk_167_3.jpg",
+      "annoted/59/option_unk_167_4.jpg",
+      "annoted/24/option_unk_167_6.jpg",
+      "annoted/24/option_unk_167_7.jpg"
+    ],
+    "geometry_ok": true
+  },
+  {
+    "file": "raw/168.jpg",
+    "matches": [
+      5,
+      8
+    ],
+    "prompt": "",
+    "source": "Yiffyi/dataset-geetest-v3-nine-pic",
+    "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
+    "challenge_id": "168",
+    "hint_file": "annoted/8/hint_8_168.jpg",
+    "positive_files": [
+      "annoted/8/option_8_168_5.jpg",
+      "annoted/8/option_8_168_8.jpg"
+    ],
+    "negative_files": [
+      "annoted/87/option_unk_168_0.jpg",
+      "annoted/87/option_unk_168_1.jpg",
+      "annoted/87/option_unk_168_2.jpg",
+      "annoted/47/option_unk_168_3.jpg",
+      "annoted/47/option_unk_168_4.jpg",
+      "annoted/47/option_unk_168_6.jpg",
+      "annoted/47/option_unk_168_7.jpg"
+    ],
+    "geometry_ok": true
+  },
+  {
+    "file": "raw/170.jpg",
+    "matches": [
+      0
+    ],
+    "prompt": "",
+    "source": "Yiffyi/dataset-geetest-v3-nine-pic",
+    "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
+    "challenge_id": "170",
+    "hint_file": "annoted/29/hint_29_170.jpg",
+    "positive_files": [
+      "annoted/29/option_29_170_0.jpg"
+    ],
+    "negative_files": [
+      "annoted/74/option_unk_170_1.jpg",
+      "annoted/74/option_unk_170_2.jpg",
+      "annoted/74/option_unk_170_3.jpg",
+      "annoted/74/option_unk_170_4.jpg",
+      "annoted/27/option_unk_170_5.jpg",
+      "annoted/27/option_unk_170_6.jpg",
+      "annoted/27/option_unk_170_7.jpg",
+      "annoted/27/option_unk_170_8.jpg"
+    ],
+    "geometry_ok": true
+  },
+  {
+    "file": "raw/175.jpg",
+    "matches": [
+      6
+    ],
+    "prompt": "",
+    "source": "Yiffyi/dataset-geetest-v3-nine-pic",
+    "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
+    "challenge_id": "175",
+    "hint_file": "annoted/76/hint_76_175.jpg",
+    "positive_files": [
+      "annoted/76/option_76_175_6.jpg"
+    ],
+    "negative_files": [
+      "annoted/12/option_unk_175_0.jpg",
+      "annoted/12/option_unk_175_1.jpg",
+      "annoted/12/option_unk_175_2.jpg",
+      "annoted/12/option_unk_175_3.jpg",
+      "annoted/49/option_unk_175_4.jpg",
+      "annoted/49/option_unk_175_5.jpg",
+      "annoted/49/option_unk_175_7.jpg",
+      "annoted/49/option_unk_175_8.jpg"
+    ],
+    "geometry_ok": true
+  },
+  {
+    "file": "raw/180.jpg",
+    "matches": [
+      3,
+      7
+    ],
+    "prompt": "",
+    "source": "Yiffyi/dataset-geetest-v3-nine-pic",
+    "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
+    "challenge_id": "180",
+    "hint_file": "annoted/77/hint_77_180.jpg",
+    "positive_files": [
+      "annoted/77/option_77_180_3.jpg",
+      "annoted/77/option_77_180_7.jpg"
+    ],
+    "negative_files": [
+      "annoted/87/option_unk_180_0.jpg",
+      "annoted/87/option_unk_180_1.jpg",
+      "annoted/58/option_unk_180_2.jpg",
+      "annoted/58/option_unk_180_4.jpg",
+      "annoted/58/option_unk_180_5.jpg",
+      "annoted/58/option_unk_180_6.jpg",
+      "annoted/75/option_unk_180_8.jpg"
+    ],
+    "geometry_ok": true
+  },
+  {
+    "file": "raw/189.jpg",
+    "matches": [
+      2,
+      3,
+      7,
+      8
+    ],
+    "prompt": "",
+    "source": "Yiffyi/dataset-geetest-v3-nine-pic",
+    "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
+    "challenge_id": "189",
+    "hint_file": "annoted/26/hint_26_189.jpg",
+    "positive_files": [
+      "annoted/26/option_26_189_2.jpg",
+      "annoted/26/option_26_189_3.jpg",
+      "annoted/26/option_26_189_7.jpg",
+      "annoted/26/option_26_189_8.jpg"
+    ],
+    "negative_files": [
+      "annoted/44/option_unk_189_0.jpg",
+      "annoted/44/option_unk_189_1.jpg",
+      "annoted/46/option_unk_189_4.jpg",
+      "annoted/46/option_unk_189_5.jpg",
+      "annoted/46/option_unk_189_6.jpg"
+    ],
+    "geometry_ok": true
+  },
+  {
+    "file": "raw/192.jpg",
+    "matches": [
+      4
+    ],
+    "prompt": "",
+    "source": "Yiffyi/dataset-geetest-v3-nine-pic",
+    "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
+    "challenge_id": "192",
+    "hint_file": "annoted/57/hint_57_192.jpg",
+    "positive_files": [
+      "annoted/57/option_57_192_4.jpg"
+    ],
+    "negative_files": [
+      "annoted/11/option_unk_192_0.jpg",
+      "annoted/11/option_unk_192_1.jpg",
+      "annoted/51/option_unk_192_2.jpg",
+      "annoted/48/option_unk_192_3.jpg",
+      "annoted/48/option_unk_192_5.jpg",
+      "annoted/20/option_unk_192_6.jpg",
+      "annoted/20/option_unk_192_7.jpg",
+      "annoted/20/option_unk_192_8.jpg"
+    ],
+    "geometry_ok": true
+  },
+  {
+    "file": "raw/196.jpg",
+    "matches": [
+      0,
+      4,
+      7
+    ],
+    "prompt": "",
+    "source": "Yiffyi/dataset-geetest-v3-nine-pic",
+    "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
+    "challenge_id": "196",
+    "hint_file": "annoted/35/hint_35_196.jpg",
+    "positive_files": [
+      "annoted/35/option_35_196_0.jpg",
+      "annoted/35/option_35_196_4.jpg",
+      "annoted/35/option_35_196_7.jpg"
+    ],
+    "negative_files": [
+      "annoted/83/option_unk_196_1.jpg",
+      "annoted/83/option_unk_196_2.jpg",
+      "annoted/83/option_unk_196_3.jpg",
+      "annoted/83/option_unk_196_5.jpg",
+      "annoted/69/option_unk_196_6.jpg",
+      "annoted/69/option_unk_196_8.jpg"
+    ],
+    "geometry_ok": true
+  },
+  {
+    "file": "raw/197.jpg",
+    "matches": [
+      6,
+      7,
+      8
+    ],
+    "prompt": "",
+    "source": "Yiffyi/dataset-geetest-v3-nine-pic",
+    "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
+    "challenge_id": "197",
+    "hint_file": "annoted/24/hint_24_197.jpg",
+    "positive_files": [
+      "annoted/24/option_24_197_6.jpg",
+      "annoted/24/option_24_197_7.jpg",
+      "annoted/24/option_24_197_8.jpg"
+    ],
+    "negative_files": [
+      "annoted/79/option_unk_197_0.jpg",
+      "annoted/79/option_unk_197_1.jpg",
+      "annoted/79/option_unk_197_2.jpg",
+      "annoted/79/option_unk_197_3.jpg",
+      "annoted/62/option_unk_197_4.jpg",
+      "annoted/62/option_unk_197_5.jpg"
+    ],
+    "geometry_ok": true
+  },
+  {
+    "file": "raw/206.jpg",
+    "matches": [
+      7
+    ],
+    "prompt": "",
+    "source": "Yiffyi/dataset-geetest-v3-nine-pic",
+    "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
+    "challenge_id": "206",
+    "hint_file": "annoted/36/hint_36_206.jpg",
+    "positive_files": [
+      "annoted/36/option_36_206_7.jpg"
+    ],
+    "negative_files": [
+      "annoted/35/option_unk_206_0.jpg",
+      "annoted/35/option_unk_206_1.jpg",
+      "annoted/35/option_unk_206_2.jpg",
+      "annoted/35/option_unk_206_3.jpg",
+      "annoted/48/option_unk_206_4.jpg",
+      "annoted/48/option_unk_206_5.jpg",
+      "annoted/48/option_unk_206_6.jpg",
+      "annoted/48/option_unk_206_8.jpg"
+    ],
+    "geometry_ok": true
+  },
+  {
+    "file": "raw/207.jpg",
+    "matches": [
+      0,
+      3
+    ],
+    "prompt": "",
+    "source": "Yiffyi/dataset-geetest-v3-nine-pic",
+    "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
+    "challenge_id": "207",
+    "hint_file": "annoted/17/hint_17_207.jpg",
+    "positive_files": [
+      "annoted/17/option_17_207_0.jpg",
+      "annoted/17/option_17_207_3.jpg"
+    ],
+    "negative_files": [
+      "annoted/70/option_unk_207_1.jpg",
+      "annoted/70/option_unk_207_2.jpg",
+      "annoted/70/option_unk_207_4.jpg",
+      "annoted/0/option_unk_207_5.jpg",
+      "annoted/0/option_unk_207_6.jpg",
+      "annoted/0/option_unk_207_7.jpg",
+      "annoted/0/option_unk_207_8.jpg"
+    ],
+    "geometry_ok": true
+  },
+  {
+    "file": "raw/208.jpg",
+    "matches": [
+      8
+    ],
+    "prompt": "",
+    "source": "Yiffyi/dataset-geetest-v3-nine-pic",
+    "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
+    "challenge_id": "208",
+    "hint_file": "annoted/25/hint_25_208.jpg",
+    "positive_files": [
+      "annoted/25/option_25_208_8.jpg"
+    ],
+    "negative_files": [
+      "annoted/17/option_unk_208_0.jpg",
+      "annoted/17/option_unk_208_1.jpg",
+      "annoted/17/option_unk_208_2.jpg",
+      "annoted/16/option_unk_208_3.jpg",
+      "annoted/16/option_unk_208_4.jpg",
+      "annoted/16/option_unk_208_5.jpg",
+      "annoted/84/option_unk_208_6.jpg",
+      "annoted/22/option_unk_208_7.jpg"
+    ],
+    "geometry_ok": true
+  },
+  {
+    "file": "raw/217.jpg",
+    "matches": [
+      2,
+      6
+    ],
+    "prompt": "",
+    "source": "Yiffyi/dataset-geetest-v3-nine-pic",
+    "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
+    "challenge_id": "217",
+    "hint_file": "annoted/53/hint_53_217.jpg",
+    "positive_files": [
+      "annoted/53/option_53_217_2.jpg",
+      "annoted/53/option_53_217_6.jpg"
+    ],
+    "negative_files": [
+      "annoted/32/option_unk_217_0.jpg",
+      "annoted/32/option_unk_217_1.jpg",
+      "annoted/32/option_unk_217_3.jpg",
+      "annoted/37/option_unk_217_4.jpg",
+      "annoted/37/option_unk_217_5.jpg",
+      "annoted/37/option_unk_217_7.jpg",
+      "annoted/37/option_unk_217_8.jpg"
+    ],
+    "geometry_ok": true
+  },
+  {
+    "file": "raw/223.jpg",
+    "matches": [
+      2
+    ],
+    "prompt": "",
+    "source": "Yiffyi/dataset-geetest-v3-nine-pic",
+    "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
+    "challenge_id": "223",
+    "hint_file": "annoted/63/hint_63_223.jpg",
+    "positive_files": [
+      "annoted/63/option_63_223_2.jpg"
+    ],
+    "negative_files": [
+      "annoted/22/option_unk_223_0.jpg",
+      "annoted/22/option_unk_223_1.jpg",
+      "annoted/22/option_unk_223_3.jpg",
+      "annoted/22/option_unk_223_4.jpg",
+      "annoted/27/option_unk_223_5.jpg",
+      "annoted/27/option_unk_223_6.jpg",
+      "annoted/27/option_unk_223_7.jpg",
+      "annoted/27/option_unk_223_8.jpg"
+    ],
+    "geometry_ok": true
+  },
+  {
+    "file": "raw/226.jpg",
+    "matches": [
+      1,
+      4,
+      5
+    ],
+    "prompt": "",
+    "source": "Yiffyi/dataset-geetest-v3-nine-pic",
+    "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
+    "challenge_id": "226",
+    "hint_file": "annoted/24/hint_24_226.jpg",
+    "positive_files": [
+      "annoted/24/option_24_226_1.jpg",
+      "annoted/24/option_24_226_4.jpg",
+      "annoted/24/option_24_226_5.jpg"
+    ],
+    "negative_files": [
+      "annoted/84/option_unk_226_0.jpg",
+      "annoted/84/option_unk_226_2.jpg",
+      "annoted/84/option_unk_226_3.jpg",
+      "annoted/84/option_unk_226_6.jpg",
+      "annoted/58/option_unk_226_7.jpg",
+      "annoted/20/option_unk_226_8.jpg"
+    ],
+    "geometry_ok": true
+  },
+  {
+    "file": "raw/238.jpg",
+    "matches": [
+      0,
+      4,
+      5
+    ],
+    "prompt": "",
+    "source": "Yiffyi/dataset-geetest-v3-nine-pic",
+    "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
+    "challenge_id": "238",
+    "hint_file": "annoted/10/hint_10_238.jpg",
+    "positive_files": [
+      "annoted/10/option_10_238_0.jpg",
+      "annoted/10/option_10_238_4.jpg",
+      "annoted/10/option_10_238_5.jpg"
+    ],
+    "negative_files": [
+      "annoted/52/option_unk_238_1.jpg",
+      "annoted/52/option_unk_238_2.jpg",
+      "annoted/52/option_unk_238_3.jpg",
+      "annoted/38/option_unk_238_6.jpg",
+      "annoted/38/option_unk_238_7.jpg",
+      "annoted/38/option_unk_238_8.jpg"
+    ],
+    "geometry_ok": true
+  },
+  {
+    "file": "raw/244.jpg",
+    "matches": [
+      4,
+      7
+    ],
+    "prompt": "",
+    "source": "Yiffyi/dataset-geetest-v3-nine-pic",
+    "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
+    "challenge_id": "244",
+    "hint_file": "annoted/26/hint_26_244.jpg",
+    "positive_files": [
+      "annoted/26/option_26_244_4.jpg",
+      "annoted/26/option_26_244_7.jpg"
+    ],
+    "negative_files": [
+      "annoted/20/option_unk_244_0.jpg",
+      "annoted/20/option_unk_244_1.jpg",
+      "annoted/20/option_unk_244_2.jpg",
+      "annoted/20/option_unk_244_3.jpg",
+      "annoted/75/option_unk_244_5.jpg",
+      "annoted/75/option_unk_244_6.jpg",
+      "annoted/75/option_unk_244_8.jpg"
+    ],
+    "geometry_ok": true
+  },
+  {
+    "file": "raw/246.jpg",
+    "matches": [
+      1,
+      2,
+      3,
+      8
+    ],
+    "prompt": "",
+    "source": "Yiffyi/dataset-geetest-v3-nine-pic",
+    "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
+    "challenge_id": "246",
+    "hint_file": "annoted/77/hint_77_246.jpg",
+    "positive_files": [
+      "annoted/77/option_77_246_1.jpg",
+      "annoted/77/option_77_246_2.jpg",
+      "annoted/77/option_77_246_3.jpg",
+      "annoted/77/option_77_246_8.jpg"
+    ],
+    "negative_files": [
+      "annoted/87/option_unk_246_0.jpg",
+      "annoted/87/option_unk_246_4.jpg",
+      "annoted/87/option_unk_246_5.jpg",
+      "annoted/87/option_unk_246_6.jpg",
+      "annoted/20/option_unk_246_7.jpg"
+    ],
+    "geometry_ok": true
+  },
+  {
+    "file": "raw/249.jpg",
+    "matches": [
+      6
+    ],
+    "prompt": "",
+    "source": "Yiffyi/dataset-geetest-v3-nine-pic",
+    "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
+    "challenge_id": "249",
+    "hint_file": "annoted/8/hint_8_249.jpg",
+    "positive_files": [
+      "annoted/8/option_8_249_6.jpg"
+    ],
+    "negative_files": [
+      "annoted/16/option_unk_249_0.jpg",
+      "annoted/16/option_unk_249_1.jpg",
+      "annoted/16/option_unk_249_2.jpg",
+      "annoted/16/option_unk_249_3.jpg",
+      "annoted/57/option_unk_249_4.jpg",
+      "annoted/57/option_unk_249_5.jpg",
+      "annoted/57/option_unk_249_7.jpg",
+      "annoted/57/option_unk_249_8.jpg"
+    ],
+    "geometry_ok": true
+  },
+  {
+    "file": "raw/256.jpg",
+    "matches": [
+      4,
+      5,
+      8
+    ],
+    "prompt": "",
+    "source": "Yiffyi/dataset-geetest-v3-nine-pic",
+    "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
+    "challenge_id": "256",
+    "hint_file": "annoted/85/hint_85_256.jpg",
+    "positive_files": [
+      "annoted/85/option_85_256_4.jpg",
+      "annoted/85/option_85_256_5.jpg",
+      "annoted/85/option_85_256_8.jpg"
+    ],
+    "negative_files": [
+      "annoted/33/option_unk_256_0.jpg",
+      "annoted/33/option_unk_256_1.jpg",
+      "annoted/43/option_unk_256_2.jpg",
+      "annoted/43/option_unk_256_3.jpg",
+      "annoted/43/option_unk_256_6.jpg",
+      "annoted/43/option_unk_256_7.jpg"
+    ],
+    "geometry_ok": true
+  },
+  {
+    "file": "raw/259.jpg",
+    "matches": [
+      5,
+      6
+    ],
+    "prompt": "",
+    "source": "Yiffyi/dataset-geetest-v3-nine-pic",
+    "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
+    "challenge_id": "259",
+    "hint_file": "annoted/87/hint_87_259.jpg",
+    "positive_files": [
+      "annoted/87/option_87_259_5.jpg",
+      "annoted/87/option_87_259_6.jpg"
+    ],
+    "negative_files": [
+      "annoted/38/option_unk_259_0.jpg",
+      "annoted/38/option_unk_259_1.jpg",
+      "annoted/38/option_unk_259_2.jpg",
+      "annoted/73/option_unk_259_3.jpg",
+      "annoted/73/option_unk_259_4.jpg",
+      "annoted/73/option_unk_259_7.jpg",
+      "annoted/73/option_unk_259_8.jpg"
+    ],
+    "geometry_ok": true
+  },
+  {
+    "file": "raw/261.jpg",
+    "matches": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "prompt": "",
+    "source": "Yiffyi/dataset-geetest-v3-nine-pic",
+    "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
+    "challenge_id": "261",
+    "hint_file": "annoted/73/hint_73_261.jpg",
+    "positive_files": [
+      "annoted/73/option_73_261_2.jpg",
+      "annoted/73/option_73_261_3.jpg",
+      "annoted/73/option_73_261_4.jpg",
+      "annoted/73/option_73_261_5.jpg"
+    ],
+    "negative_files": [
+      "annoted/74/option_unk_261_0.jpg",
+      "annoted/74/option_unk_261_1.jpg",
+      "annoted/7/option_unk_261_6.jpg",
+      "annoted/7/option_unk_261_7.jpg",
+      "annoted/7/option_unk_261_8.jpg"
+    ],
+    "geometry_ok": true
+  },
+  {
+    "file": "raw/264.jpg",
+    "matches": [
+      1
+    ],
+    "prompt": "",
+    "source": "Yiffyi/dataset-geetest-v3-nine-pic",
+    "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
+    "challenge_id": "264",
+    "hint_file": "annoted/79/hint_79_264.jpg",
+    "positive_files": [
+      "annoted/79/option_79_264_1.jpg"
+    ],
+    "negative_files": [
+      "annoted/78/option_unk_264_0.jpg",
+      "annoted/78/option_unk_264_2.jpg",
+      "annoted/78/option_unk_264_3.jpg",
+      "annoted/78/option_unk_264_4.jpg",
+      "annoted/69/option_unk_264_5.jpg",
+      "annoted/69/option_unk_264_6.jpg",
+      "annoted/69/option_unk_264_7.jpg",
+      "annoted/69/option_unk_264_8.jpg"
+    ],
+    "geometry_ok": true
+  },
+  {
+    "file": "raw/301.jpg",
+    "matches": [
+      3,
+      6
+    ],
+    "prompt": "",
+    "source": "Yiffyi/dataset-geetest-v3-nine-pic",
+    "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
+    "challenge_id": "301",
+    "hint_file": "annoted/38/hint_38_301.jpg",
+    "positive_files": [
+      "annoted/38/option_38_301_3.jpg",
+      "annoted/38/option_38_301_6.jpg"
+    ],
+    "negative_files": [
+      "annoted/66/option_unk_301_0.jpg",
+      "annoted/66/option_unk_301_1.jpg",
+      "annoted/66/option_unk_301_2.jpg",
+      "annoted/72/option_unk_301_4.jpg",
+      "annoted/58/option_unk_301_5.jpg",
+      "annoted/47/option_unk_301_7.jpg",
+      "annoted/47/option_unk_301_8.jpg"
+    ],
+    "geometry_ok": true
+  },
+  {
+    "file": "raw/302.jpg",
+    "matches": [
+      3,
+      6
+    ],
+    "prompt": "",
+    "source": "Yiffyi/dataset-geetest-v3-nine-pic",
+    "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
+    "challenge_id": "302",
+    "hint_file": "annoted/56/hint_56_302.jpg",
+    "positive_files": [
+      "annoted/56/option_56_302_3.jpg",
+      "annoted/56/option_56_302_6.jpg"
+    ],
+    "negative_files": [
+      "annoted/64/option_unk_302_0.jpg",
+      "annoted/64/option_unk_302_1.jpg",
+      "annoted/64/option_unk_302_2.jpg",
+      "annoted/64/option_unk_302_4.jpg",
+      "annoted/77/option_unk_302_5.jpg",
+      "annoted/85/option_unk_302_7.jpg",
+      "annoted/85/option_unk_302_8.jpg"
+    ],
+    "geometry_ok": true
+  },
+  {
+    "file": "raw/312.jpg",
+    "matches": [
+      0,
+      3,
+      8
+    ],
+    "prompt": "",
+    "source": "Yiffyi/dataset-geetest-v3-nine-pic",
+    "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
+    "challenge_id": "312",
+    "hint_file": "annoted/74/hint_74_312.jpg",
+    "positive_files": [
+      "annoted/74/option_74_312_0.jpg",
+      "annoted/74/option_74_312_3.jpg",
+      "annoted/74/option_74_312_8.jpg"
+    ],
+    "negative_files": [
+      "annoted/20/option_unk_312_1.jpg",
+      "annoted/20/option_unk_312_2.jpg",
+      "annoted/20/option_unk_312_4.jpg",
+      "annoted/65/option_unk_312_5.jpg",
+      "annoted/65/option_unk_312_6.jpg",
+      "annoted/65/option_unk_312_7.jpg"
+    ],
+    "geometry_ok": true
+  },
+  {
+    "file": "raw/317.jpg",
+    "matches": [
+      4,
+      8
+    ],
+    "prompt": "",
+    "source": "Yiffyi/dataset-geetest-v3-nine-pic",
+    "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
+    "challenge_id": "317",
+    "hint_file": "annoted/9/hint_9_317.jpg",
+    "positive_files": [
+      "annoted/9/option_9_317_4.jpg",
+      "annoted/9/option_9_317_8.jpg"
+    ],
+    "negative_files": [
+      "annoted/43/option_unk_317_0.jpg",
+      "annoted/43/option_unk_317_1.jpg",
+      "annoted/43/option_unk_317_2.jpg",
+      "annoted/43/option_unk_317_3.jpg",
+      "annoted/16/option_unk_317_5.jpg",
+      "annoted/16/option_unk_317_6.jpg",
+      "annoted/16/option_unk_317_7.jpg"
+    ],
+    "geometry_ok": true
+  }
+]

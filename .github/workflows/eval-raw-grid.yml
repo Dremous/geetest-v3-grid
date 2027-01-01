@@ -1,0 +1,75 @@
+name: eval-raw-grid
+
+on:
+  workflow_dispatch:
+    inputs:
+      model:
+        description: "评测模型；all 表示三个模型并行"
+        required: false
+        default: all
+        type: choice
+        options:
+          - all
+          - clip-vit-base-patch32
+          - siglip-base-patch16-224
+          - siglip2-base-patch16-224
+
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        model: ${{ fromJSON(inputs.model == 'all' && '["clip-vit-base-patch32","siglip-base-patch16-224","siglip2-base-patch16-224"]' || format('["{0}"]', inputs.model)) }}
+    env:
+      GRID_ORT_THREADS: "2"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install deps
+        run: pip install -r requirements.txt
+
+      - name: Cache grid model
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/grid-models
+          key: grid-hf-${{ matrix.model }}-v2
+
+      - name: Evaluate all raw samples
+        run: |
+          python eval_raw.py \
+            --model "${{ matrix.model }}" \
+            --data-dir tests/external/hf-geetest-v3-nine \
+            --summary-file raw-summary.md \
+            --json-file raw-results.json
+
+      - name: Upload machine-readable result
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: raw-results-${{ matrix.model }}
+          path: |
+            raw-results.json
+            raw-summary.md
+          if-no-files-found: ignore
+
+      - name: Publish summary
+        if: always()
+        env:
+          MODEL: ${{ matrix.model }}
+        run: |
+          {
+            if [ -f raw-summary.md ]; then
+              cat raw-summary.md
+            else
+              echo "## HF raw 全量样本测试失败"
+              echo "未生成摘要，请查看作业日志。"
+            fi
+            echo ""
+            echo "---"
+            echo "提交：\`${GITHUB_SHA:0:7}\` · 模型：\`${MODEL}\` · 运行：[#${GITHUB_RUN_ID}](${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID})"
+          } >> "$GITHUB_STEP_SUMMARY"

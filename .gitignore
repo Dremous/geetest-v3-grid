@@ -2,9 +2,6 @@ __pycache__/
 *.pyc
 .pytest_cache/
 
-# 外部数据集图片由脚本在 CI/本地下载，不随仓库分发。
-tests/external/
-
 # 本地模型与文本向量缓存。
 models/
 *.npz
