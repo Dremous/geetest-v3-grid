@@ -2,7 +2,7 @@
 
 极验 v3 九宫格（3×3 图片点选）求解器模型评测仓库。
 
-从 `captcha-gateway` 抽出的独立评测工程，用于在同一批 49 张真实九宫格样本（127 个正确格子）上比较零样本模型；另收录 HuggingFace 数据集 691 张 raw 截图，并已为全部 691 张补齐 `labels_full.json` 完整标注。
+从 `captcha-gateway` 抽出的独立评测工程，使用统一九宫格数据集 `tests/samples/nine`：包含 49 张真实样本（127 个正确格子）和 691 张 HuggingFace raw 截图（1772 个正确格子），共 740 张 / 1899 个正确格子，统一标注为 `labels.json`。
 
 ## 评测结果
 
@@ -24,7 +24,7 @@
 
 ## 模型参数搜索
 
-`search-clip` 工作流（`search_clip.py`）支持通过 `model` 输入选择要搜索参数的模型：`clip-vit-base-patch32`（默认）、`siglip-base-patch16-224`、`siglip2-base-patch16-224`。搜索在 691 张 raw 全量样本（`labels_full.json`，1772 个正确格）上进行：`dot`/`hist` 温度 50–300 共 25 档 + `direct`；选格规则 `absolute`/`relative_max`/`gap`；`max_matches` 固定 5。阈值扫描使用事件扫描实现，结果与逐候选阈值全量评估一致。
+`search-clip` 工作流（`search_clip.py`）支持通过 `model` 输入选择要搜索参数的模型：`clip-vit-base-patch32`（默认）、`siglip-base-patch16-224`、`siglip2-base-patch16-224`；搜索默认使用统一数据集 `tests/samples/nine/labels.json` 的全部 740 张样本（1899 个正确格），也可以通过脚本参数 `--dataset all|grid|hf-geetest-v3-nine` 过滤来源。搜索范围为 `dot`/`hist` 温度 50–300 共 25 档 + `direct`；选格规则 `absolute`/`relative_max`/`gap`；`max_matches` 固定 5。阈值扫描使用事件扫描实现，结果与逐候选阈值全量评估一致。
 
 手动触发时可通过 `model` 指定模型，不传时默认使用 `clip-vit-base-patch32`：
 
@@ -32,25 +32,25 @@
 gh workflow run search-clip.yml --ref main -f model=siglip-base-patch16-224
 ```
 
-以下为默认模型 `clip-vit-base-patch32` 在 691 张上的搜索结果：
+以下为默认模型 `clip-vit-base-patch32` 在 740 张合并集上的搜索结果：
 
 | 配置 | 精确匹配 | P | R | F1 | 平均点击 | TopK 全中 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| `dot` T=190，absolute 0.0032 | **501/691** | 0.888 | 0.843 | 0.865 | 2.44 | 578/691 |
-| `dot` T=180，absolute 0.0032 | 500/691 | 0.885 | 0.841 | 0.863 | 2.44 | 579/691 |
-| `dot` T=160，absolute 0.0032 | 499/691 | 0.889 | 0.837 | 0.863 | 2.42 | 578/691 |
-| `dot` T=200，absolute 0.0029 | 498/691 | 0.885 | 0.846 | 0.865 | 2.45 | 577/691 |
-| `dot` T=175，absolute 0.0030 | 498/691 | 0.885 | 0.844 | 0.864 | 2.45 | 578/691 |
-| `dot` T=210，absolute 0.0026 | 497/691 | 0.883 | 0.852 | **0.867** | 2.47 | 576/691 |
+| `dot` T=190，absolute 0.0032 | **539/740** | 0.889 | 0.847 | 0.868 | 2.44 | 622/740 |
+| `dot` T=180，absolute 0.0032 | 537/740 | 0.887 | 0.846 | 0.866 | 2.45 | 623/740 |
+| `dot` T=200，absolute 0.0029 | 536/740 | 0.887 | 0.850 | 0.868 | 2.46 | 621/740 |
+| `dot` T=210，absolute 0.0026 | 535/740 | 0.885 | 0.857 | **0.871** | 2.48 | 620/740 |
+| `dot` T=175，absolute 0.0030 | 535/740 | 0.886 | 0.848 | 0.867 | 2.46 | 622/740 |
+| `dot` T=160，absolute 0.0032 | 535/740 | 0.891 | 0.840 | 0.865 | 2.42 | 622/740 |
 
-推荐配置：**`dot` T=190，absolute 0.0032**，精确匹配 501/691，F1 0.865，TopK 全中 578/691、TopK 格子命中 1599/1772。此前在 49 张样本上使用的 `dot` T=200、absolute 0.004 在 691 张上为 494/691（F1 0.862），新配置在 691 张上多匹配 7 张。
+推荐配置：**`dot` T=190，absolute 0.0032**，精确匹配 539/740，F1 0.868，TopK 全中 622/740、TopK 格子命中 1719/1899。此前在 49 张样本上使用的 `dot` T=200、absolute 0.004 在 740 张上为 533/740（F1 0.866），新配置多匹配 6 张。
 
-- 5 折交叉验证（固定 method/T/mode，每折在训练折重扫阈值）：推荐配置验证 499/691，F1 0.864；Top 8 配置验证 F1 为 0.860–0.866，T=210 的验证 F1 最高（0.866，495/691）。
-- 温度稳定性（同方法、absolute 最优阈值）：T=150–300 均至少 495/691；T=170–200 为 498–501/691、F1 0.863–0.867，T=190 为峰值；T=50 仅 399/691，低温明显退化。
-- 结论：CLIP 在 691 张上的最优配置为 `dot` T=190、absolute 0.0032，相比旧配置提升 7 张；但相比 SigLIP 的 597/691、SigLIP2 的 650/691 仍有明显差距，CLIP 继续作为轻量兜底。
-- 完整 Top 30、温度曲线与失败样本见 `search-clip` 工作流 artifact `search-results-<model>`（按所选模型命名）。
+- 5 折交叉验证（固定 method/T/mode，每折在训练折重扫阈值）：推荐配置验证 539/740，F1 0.868；Top 8 配置验证 F1 为 0.863–0.869，T=210 的验证 F1 最高（0.869，528/740）。
+- 温度稳定性（同方法、absolute 最优阈值）：T=150–300 为 531–539/740；T=170–200 为 534–539/740、F1 0.866–0.868，T=190 为峰值；T=50 仅 428/740，低温明显退化。
+- 结论：CLIP 在 740 张合并集上的最优配置为 `dot` T=190、absolute 0.0032，相比旧配置提升 6 张；相比此前 691 张上 SigLIP 的 597/691、SigLIP2 的 650/691 仍有明显差距，CLIP 继续作为轻量兜底。
+- 完整 Top 30、温度曲线与 201 张失败样本见 `search-clip` 工作流 artifact `search-results-<model>`（按所选模型命名）。
 
-参考运行：[Actions #53104701991](https://github.com/Dremous/geetest-v3-grid/actions/runs/53104701991)。
+参考运行：[Actions #53111955131](https://github.com/Dremous/geetest-v3-grid/actions/runs/53111955131)。
 
 ## 速度对比
 
@@ -68,9 +68,28 @@ gh workflow run search-clip.yml --ref main -f model=siglip-base-patch16-224
 
 复现：手动触发 `benchmark-grid` 工作流，或运行 `python benchmark_grid.py`。参考运行：[Actions #52655447906](https://github.com/Dremous/geetest-v3-grid/actions/runs/52655447906)。
 
-## raw 全量样本评测
+## 统一数据集评测
 
-`tests/external/hf-geetest-v3-nine/raw/` 收录了 `raw.zip` 的全部 691 张原始截图（`0–689.jpg` 及无元数据记录的 `690.jpg`）和 `raw_images.json`；`labels_full.json` 提供覆盖 `raw/0.jpg–raw/690.jpg` 的全部 691 条 `matches` 标注。数据集未声明许可证；当前仓库已按用户要求提交全部 691 张 raw 截图、`raw_images.json` 与 691 张全量标注 `labels_full.json`。`eval-dataset-grid` 工作流只运行 `eval_raw.py`（读取 `labels_full.json` 评测全部 691 张）；每个模型使用 49 张真实样本上的推荐配置：
+`tests/samples/nine/` 是合并后的统一九宫格数据集：
+
+- `real/`：49 张真实样本（`dataset: "grid"`，127 个正确格）；
+- `raw/`：691 张 HF raw 截图（`dataset: "hf-geetest-v3-nine"`，1772 个正确格），包含 `0–689.jpg` 及无元数据记录的 `690.jpg`；
+- `labels.json`：740 条合并标注（共 1899 个正确格），每条带 `dataset` 字段；
+- `metadata/raw_images.json`：HF 原始元数据；`metadata/raw_holdout_labels.json`：历史 45 张 holdout 标注（已归档，不再参与工作流）。
+
+数据集未声明许可证；当前仓库已提交全部 740 张截图与统一标注。`eval-dataset-grid` 工作流运行 `eval_raw.py`，默认评测全部 740 张，并输出总指标与分来源指标；每个模型使用 49 张真实样本上的推荐配置。合并后已触发一次 `clip-vit-base-patch32` 验证运行：
+
+| 模型 | 配置 | 数据集 | 精确匹配 | P | R | F1 | 平均点击 | TopK 全中 | TopK 格子命中 | 平均耗时 |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `clip-vit-base-patch32` | `dot` T=200，absolute 0.004 | `all` | 533/740 | 0.896 | 0.837 | 0.866 | 2.40 | 620/740 | 1716/1899 | 169.0 ms/张 |
+| `clip-vit-base-patch32` | 同上 | `grid` | 39/49 | 0.928 | 0.913 | 0.921 | 2.55 | 44/49 | 120/127 | — |
+| `clip-vit-base-patch32` | 同上 | `hf-geetest-v3-nine` | 494/691 | 0.894 | 0.832 | 0.862 | 2.39 | 576/691 | 1596/1772 | — |
+
+参考运行：[Actions #53111951596](https://github.com/Dremous/geetest-v3-grid/actions/runs/53111951596)。
+
+### 合并前 691 张 raw 子集评测（历史）
+
+合并前曾对 691 张 HF raw 子集单独评测；以下结果保留作为历史记录，当前工作流默认评测全部 740 张合并集：
 
 | 模型 | 配置 | 精确匹配 | P | R | F1 | 平均点击 | TopK 全中 | TopK 格子命中 | 平均耗时 |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -79,10 +98,10 @@ gh workflow run search-clip.yml --ref main -f model=siglip-base-patch16-224
 | `siglip2-base-patch16-224` | `dot` T=200，absolute 0.002 | **650/691** | **0.972** | **0.971** | **0.971** | 2.56 | **672/691** | **1731/1772** | 1856.4 ms/张 |
 
 - 三个模型在 691 张图片上均无推理失败样本；SigLIP2 有 41 张未完全匹配，SigLIP 有 94 张，CLIP 有 197 张。
-- 阈值仍来自 49 张真实样本，未在这 691 张数据上重新扫描或选优。
-- `labels_full.json` 的 691 张标注来源：499 张由 HF `option_{label}_{cid}_{cell}.jpg` 正例文件名还原，其中 12 张经人工复核修正；另 192 张原本无可用标注（188 张无任何标注、3 张仅有 hint、以及无元数据的 `690.jpg`），逐张看图复核。最终 487 条为 `hf_positive_files`、12 条为 `audit_corrected`、192 条为 `visual_review`；答案格数分布（1/2/3/4 格）为 169/160/165/197，与既有 `labels.json` 的 45 条记录完全一致。
+- 阈值来自 49 张真实样本上的推荐配置，未在这 691 张数据上重新扫描或选优。
+- 合并前 HF raw 691 张标注（现为 `labels.json` 中 `dataset = "hf-geetest-v3-nine"` 部分）来源：499 张由 HF `option_{label}_{cid}_{cell}.jpg` 正例文件名还原，其中 12 张经人工复核修正；另 192 张原本无可用标注（188 张无任何标注、3 张仅有 hint、以及无元数据的 `690.jpg`），逐张看图复核。最终 487 条为 `hf_positive_files`、12 条为 `audit_corrected`、192 条为 `visual_review`；答案格数分布（1/2/3/4 格）为 169/160/165/197，与归档的 `metadata/raw_holdout_labels.json` 中 45 条记录完全一致。
 - 耗时包含原图解码、几何检测、编码和打分，受共享 runner 负载影响，绝对值不宜与仅计视觉编码的“速度对比”表直接比较。
-- 691 张全量评测的预测点击分布（1/2/3/4/5 格）：CLIP 240/144/132/150/25，SigLIP 168/167/174/164/18，SigLIP2 173/156/166/192/4。
+- 691 张历史评测的预测点击分布（1/2/3/4/5 格）：CLIP 240/144/132/150/25，SigLIP 168/167/174/164/18，SigLIP2 173/156/166/192/4。
 
 参考运行：[Actions #53100657151](https://github.com/Dremous/geetest-v3-grid/actions/runs/53100657151)。
 
@@ -96,23 +115,24 @@ gh workflow run search-clip.yml --ref main -f model=siglip-base-patch16-224
 
 通过 GitHub Actions 手动触发：
 
-- `eval-grid`：当前 45 张真实样本评测，可选择模型；
-- `eval-dataset-grid`：对 691 张 raw 全量样本（`labels_full.json`）评测，三个模型并行；
-- `search-clip`：模型参数搜索（可选 `clip-vit-base-patch32`、`siglip-base-patch16-224`、`siglip2-base-patch16-224`，默认 CLIP）与稳健性复核；
+- `eval-grid`：49 张真实样本子集调试评测（`--dataset grid`），可选择模型；
+- `eval-dataset-grid`：对 740 张统一数据集评测，默认三个模型并行，也可选择单个模型；
+- `search-clip`：模型参数搜索（可选 `clip-vit-base-patch32`、`siglip-base-patch16-224`、`siglip2-base-patch16-224`，默认 CLIP；默认搜索全部 740 张）与稳健性复核；
 - `benchmark-grid`：同一作业内顺序对比 CPU 速度。
 
 本地运行（需先准备模型缓存）：
 
 ```bash
 pip install -r requirements.txt
-python eval_grid.py --model siglip2-base-patch16-224
+python eval_grid.py --model siglip2-base-patch16-224 --dataset grid
 
 python eval_raw.py \
   --model siglip2-base-patch16-224 \
-  --data-dir tests/external/hf-geetest-v3-nine \
-  --labels-file labels_full.json
+  --data-dir tests/samples/nine \
+  --labels-file labels.json \
+  --dataset all
 
-python search_clip.py --model siglip-base-patch16-224
+python search_clip.py --model siglip-base-patch16-224 --dataset all
 ```
 
-真实样本标注在 `tests/samples/grid/labels.json`；691 张 raw 截图的全量标注在 `tests/external/hf-geetest-v3-nine/labels_full.json`；691 张原始截图、`raw_images.json` 同目录随仓库分发。
+统一数据集位于 `tests/samples/nine/`，标注为 `labels.json`；`metadata/` 下保留 `raw_images.json` 与归档的 `raw_holdout_labels.json`。`eval_grid.py`、`eval_raw.py` 与 `search_clip.py` 均支持 `--dataset all|grid|hf-geetest-v3-nine` 过滤来源。
