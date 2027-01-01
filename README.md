@@ -22,9 +22,17 @@
 
 代码中的初始默认值仍是 `dot` T=10、absolute 0.003，直接使用默认值在 49 张上 SigLIP/SigLIP2 分别只有 8/49 和 10/49，接入时必须显式配置已验证的 T 和阈值。
 
-## CLIP 参数搜索
+## 模型参数搜索
 
-`search-clip` 工作流（`search_clip.py`）在 691 张 raw 全量样本（`labels_full.json`，1772 个正确格）上对 `clip-vit-base-patch32` 做细粒度搜索：`dot`/`hist` 温度 50–300 共 25 档 + `direct`；选格规则 `absolute`/`relative_max`/`gap`；`max_matches` 固定 5。阈值扫描使用事件扫描实现，结果与逐候选阈值全量评估一致。
+`search-clip` 工作流（`search_clip.py`）支持通过 `model` 输入选择要搜索参数的模型：`clip-vit-base-patch32`（默认）、`siglip-base-patch16-224`、`siglip2-base-patch16-224`。搜索在 691 张 raw 全量样本（`labels_full.json`，1772 个正确格）上进行：`dot`/`hist` 温度 50–300 共 25 档 + `direct`；选格规则 `absolute`/`relative_max`/`gap`；`max_matches` 固定 5。阈值扫描使用事件扫描实现，结果与逐候选阈值全量评估一致。
+
+手动触发时可通过 `model` 指定模型，不传时默认使用 `clip-vit-base-patch32`：
+
+```bash
+gh workflow run search-clip.yml --ref main -f model=siglip-base-patch16-224
+```
+
+以下为默认模型 `clip-vit-base-patch32` 在 691 张上的搜索结果：
 
 | 配置 | 精确匹配 | P | R | F1 | 平均点击 | TopK 全中 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -40,7 +48,7 @@
 - 5 折交叉验证（固定 method/T/mode，每折在训练折重扫阈值）：推荐配置验证 499/691，F1 0.864；Top 8 配置验证 F1 为 0.860–0.866，T=210 的验证 F1 最高（0.866，495/691）。
 - 温度稳定性（同方法、absolute 最优阈值）：T=150–300 均至少 495/691；T=170–200 为 498–501/691、F1 0.863–0.867，T=190 为峰值；T=50 仅 399/691，低温明显退化。
 - 结论：CLIP 在 691 张上的最优配置为 `dot` T=190、absolute 0.0032，相比旧配置提升 7 张；但相比 SigLIP 的 597/691、SigLIP2 的 650/691 仍有明显差距，CLIP 继续作为轻量兜底。
-- 完整 Top 30、温度曲线与 190 张失败样本见 `search-clip` 工作流 artifact `clip-search-results`。
+- 完整 Top 30、温度曲线与失败样本见 `search-clip` 工作流 artifact `search-results-<model>`（按所选模型命名）。
 
 参考运行：[Actions #53104701991](https://github.com/Dremous/geetest-v3-grid/actions/runs/53104701991)。
 
@@ -90,7 +98,7 @@
 
 - `eval-grid`：当前 45 张真实样本评测，可选择模型；
 - `eval-dataset-grid`：对 691 张 raw 全量样本（`labels_full.json`）评测，三个模型并行；
-- `search-clip`：CLIP 细粒度参数搜索与稳健性复核；
+- `search-clip`：模型参数搜索（可选 `clip-vit-base-patch32`、`siglip-base-patch16-224`、`siglip2-base-patch16-224`，默认 CLIP）与稳健性复核；
 - `benchmark-grid`：同一作业内顺序对比 CPU 速度。
 
 本地运行（需先准备模型缓存）：
@@ -103,6 +111,8 @@ python eval_raw.py \
   --model siglip2-base-patch16-224 \
   --data-dir tests/external/hf-geetest-v3-nine \
   --labels-file labels_full.json
+
+python search_clip.py --model siglip-base-patch16-224
 ```
 
 真实样本标注在 `tests/samples/grid/labels.json`；691 张 raw 截图的全量标注在 `tests/external/hf-geetest-v3-nine/labels_full.json`；691 张原始截图、`raw_images.json` 同目录随仓库分发。

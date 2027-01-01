@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
-"""在 691 张 raw 九宫格样本上为 CLIP 求解器做细粒度参数搜索与稳健性复核。
+"""在 691 张 raw 九宫格样本上为九宫格模型做细粒度参数搜索与稳健性复核。
 
+支持通过 --model 选择 clip-vit-base-patch32 / siglip-base-patch16-224 /
+siglip2-base-patch16-224（默认 clip-vit-base-patch32）。
 搜索维度：method（dot/hist/direct）、temperature、选格规则（absolute / relative_max / gap）。
 max_matches 固定为 5，遵循项目安全上限。数据读取 labels_full.json 的全部
 691 条完整标注；除全量 691 张的最优配置外，还输出 5 折交叉验证与温度稳定性曲线。
@@ -17,9 +19,9 @@ from typing import Any
 import numpy as np
 
 from eval_grid import _cells_text, compute_scores, gap_metrics, gap_select, topk_metrics
-from grid_solver import GridSolver, select_matches
+from grid_solver import MODEL_SPECS, GridSolver, select_matches
 
-MODEL = "clip-vit-base-patch32"
+DEFAULT_MODEL = "clip-vit-base-patch32"
 MAX_MATCHES = 5
 
 TEMPERATURES = [
@@ -419,6 +421,7 @@ def cv_evaluate(
 
 def render_markdown(
     *,
+    model: str,
     samples: list[dict],
     labels_file: str,
     top: list[dict],
@@ -428,7 +431,7 @@ def render_markdown(
 ) -> str:
     total_cells = sum(len(s["matches"]) for s in samples)
     lines = [
-        f"## CLIP base patch32 参数搜索（{len(samples)} 张 raw 样本）",
+        f"## {model} 参数搜索（{len(samples)} 张 raw 样本）",
         "",
         f"- 评测集：{len(samples)} 张 / {total_cells} 个正确格（`{labels_file}`）",
         "- 搜索范围：`dot`/`hist` T∈[50,300] 共 25 档 + `direct`；选格规则 `absolute`/`relative_max`/`gap`；`max_matches` 固定 5",
@@ -505,15 +508,21 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--data-dir", default="tests/external/hf-geetest-v3-nine")
     parser.add_argument("--labels-file", default="labels_full.json")
+    parser.add_argument(
+        "--model",
+        default=DEFAULT_MODEL,
+        choices=list(MODEL_SPECS),
+        help="要搜索参数的九宫格模型",
+    )
     parser.add_argument("--model-dir", default=None)
     parser.add_argument("--summary-file", default="clip-search-summary.md")
     parser.add_argument("--json-file", default="clip-search.json")
     args = parser.parse_args()
 
     samples = load_samples(Path(args.data_dir), args.labels_file)
-    print(f"样本: {len(samples)}（{args.labels_file}）")
-    model_dir = args.model_dir or str(Path.home() / ".cache" / "grid-models" / MODEL)
-    solver = GridSolver(model_name=MODEL, model_dir=model_dir, auto_download=True)
+    print(f"模型: {args.model}，样本: {len(samples)}（{args.labels_file}）")
+    model_dir = args.model_dir or str(Path.home() / ".cache" / "grid-models" / args.model)
+    solver = GridSolver(model_name=args.model, model_dir=model_dir, auto_download=True)
 
     encoded = [solver.encode_grid(s["path"].read_bytes()) for s in samples]
 
@@ -581,6 +590,7 @@ def main() -> int:
         )
 
     markdown = render_markdown(
+        model=args.model,
         samples=samples,
         labels_file=args.labels_file,
         top=top,
@@ -592,7 +602,7 @@ def main() -> int:
     print("\n" + markdown)
 
     payload = {
-        "model": MODEL,
+        "model": args.model,
         "data_dir": args.data_dir,
         "labels_file": args.labels_file,
         "samples": len(samples),

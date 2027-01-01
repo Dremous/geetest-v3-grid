@@ -2,6 +2,16 @@ name: search-clip
 
 on:
   workflow_dispatch:
+    inputs:
+      model:
+        description: "要搜索参数的九宫格模型"
+        required: false
+        default: clip-vit-base-patch32
+        type: choice
+        options:
+          - clip-vit-base-patch32
+          - siglip-base-patch16-224
+          - siglip2-base-patch16-224
 
 jobs:
   search-clip:
@@ -9,6 +19,7 @@ jobs:
     timeout-minutes: 60
     env:
       GRID_ORT_THREADS: "2"
+      SEARCH_MODEL: ${{ inputs.model || 'clip-vit-base-patch32' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -18,41 +29,42 @@ jobs:
       - name: Install deps
         run: pip install -r requirements.txt
 
-      - name: Cache CLIP model
+      - name: Cache grid model
         uses: actions/cache@v4
         with:
           path: ~/.cache/grid-models
-          key: grid-model-clip-vit-base-patch32
+          key: grid-model-${{ inputs.model || 'clip-vit-base-patch32' }}
 
-      - name: Search CLIP parameters
+      - name: Search model parameters
         run: |
           python search_clip.py \
+            --model "$SEARCH_MODEL" \
             --data-dir tests/external/hf-geetest-v3-nine \
             --labels-file labels_full.json \
-            --summary-file clip-search-summary.md \
-            --json-file clip-search.json
+            --summary-file search-summary.md \
+            --json-file search-results.json
 
       - name: Upload search results
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: clip-search-results
+          name: search-results-${{ inputs.model || 'clip-vit-base-patch32' }}
           path: |
-            clip-search-summary.md
-            clip-search.json
+            search-summary.md
+            search-results.json
           if-no-files-found: ignore
 
       - name: Publish summary
         if: always()
         run: |
           {
-            if [ -f clip-search-summary.md ]; then
-              cat clip-search-summary.md
+            if [ -f search-summary.md ]; then
+              cat search-summary.md
             else
-              echo "## CLIP 参数搜索失败"
+              echo "## ${SEARCH_MODEL} 参数搜索失败"
               echo "未生成摘要，请查看作业日志。"
             fi
             echo ""
             echo "---"
-            echo "提交：\`${GITHUB_SHA:0:7}\` · 运行：[#${GITHUB_RUN_ID}](${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID})"
+            echo "提交：\`${GITHUB_SHA:0:7}\` · 运行：[#${GITHUB_RUN_ID}](${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}) · 模型：\`${SEARCH_MODEL}\`"
           } >> "$GITHUB_STEP_SUMMARY"
