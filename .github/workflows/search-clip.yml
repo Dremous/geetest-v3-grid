@@ -16,7 +16,7 @@ on:
 jobs:
   search-clip:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     env:
       GRID_ORT_THREADS: "2"
       SEARCH_MODEL: ${{ inputs.model || 'clip-vit-base-patch32' }}

@@ -4,7 +4,8 @@
 支持通过 --model 选择 clip-vit-base-patch32 / siglip-base-patch16-224 /
 siglip2-base-patch16-224（默认 clip-vit-base-patch32），通过 --dataset 选择
 all / grid / hf-geetest-v3-nine（默认 all）。
-搜索维度：method（dot/hist/direct）、temperature、选格规则（absolute / relative_max / gap）。
+搜索维度：method（dot/hist/sigmoid/direct）、temperature（5–500 共 43 档，适用于
+dot/hist/sigmoid）、选格规则（absolute / relative_max / gap）。
 max_matches 固定为 5，遵循项目安全上限。数据读取统一 labels.json 的完整标注；
 除全量最优配置外，还输出 5 折交叉验证与温度稳定性曲线。
 """
@@ -26,9 +27,20 @@ DEFAULT_MODEL = "clip-vit-base-patch32"
 MAX_MATCHES = 5
 
 TEMPERATURES = [
+    5.0,
+    10.0,
+    15.0,
+    20.0,
+    25.0,
+    30.0,
+    35.0,
+    40.0,
+    45.0,
     50.0,
     60.0,
+    70.0,
     75.0,
+    80.0,
     90.0,
     100.0,
     110.0,
@@ -40,9 +52,13 @@ TEMPERATURES = [
     170.0,
     175.0,
     180.0,
+    185.0,
     190.0,
+    195.0,
     200.0,
+    205.0,
     210.0,
+    215.0,
     220.0,
     225.0,
     230.0,
@@ -51,6 +67,9 @@ TEMPERATURES = [
     260.0,
     275.0,
     300.0,
+    350.0,
+    400.0,
+    500.0,
 ]
 
 
@@ -68,7 +87,7 @@ def load_samples(data_dir: Path, labels_file: str, dataset: str = "all") -> list
 
 def build_variants() -> list[tuple[str, float]]:
     variants: list[tuple[str, float]] = []
-    for method in ("dot", "hist"):
+    for method in ("dot", "hist", "sigmoid"):
         for temp in TEMPERATURES:
             variants.append((method, temp))
     variants.append(("direct", 10.0))
@@ -440,7 +459,7 @@ def render_markdown(
         f"## {model} 参数搜索（{len(samples)} 张样本）",
         "",
         f"- 评测集：{len(samples)} 张 / {total_cells} 个正确格（`{labels_file}`，dataset=`{dataset}`）",
-        "- 搜索范围：`dot`/`hist` T∈[50,300] 共 25 档 + `direct`；选格规则 `absolute`/`relative_max`/`gap`；`max_matches` 固定 5",
+        f"- 搜索范围：`dot`/`hist`/`sigmoid` T∈[5,500] 共 {len(TEMPERATURES)} 档 + `direct`；选格规则 `absolute`/`relative_max`/`gap`；`max_matches` 固定 5",
         "- 排序：精确匹配优先，其次 F1，再平均点击更少",
         "",
         f"### {len(samples)} 张样本全量 Top 15",
