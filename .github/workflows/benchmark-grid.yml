@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       repeats:
-        description: "每个模型重复评测轮数（每轮 38 题）"
+        description: "每个模型重复评测轮数（每轮全部真实样本）"
         required: false
         default: "2"
         type: string
@@ -26,7 +26,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.cache/grid-bench
-          key: grid-bench-all-v1
+          key: grid-bench-all-v2
       - name: Record runtime fingerprint
         run: python .github/runtime_info.py --json-out runtime.json
       - name: Run benchmarks
