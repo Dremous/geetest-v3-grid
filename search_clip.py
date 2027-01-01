@@ -6,7 +6,6 @@ max_matches 固定为 5，遵循项目安全上限。
 
 除全量 45 张样本的最优配置外，还输出：
 - 仅用旧 38 张调参、在新增 7 张上验证的结果；
-- 最优配置在 HuggingFace 45 张留出集上的结果；
 - 5 折交叉验证（每折重扫阈值）；
 - 最优方法/规则附近的温度稳定性曲线。
 """
@@ -74,13 +73,6 @@ def load_samples(data_dir: Path) -> list[dict]:
         entry["path"] = data_dir / entry["file"]
         entry["matches"] = {int(x) for x in entry["matches"]}
     return entries
-
-
-def load_hf_samples(data_dir: Path) -> list[dict]:
-    path = data_dir / "labels.json"
-    if not path.exists():
-        return []
-    return load_samples(data_dir)
 
 
 def build_variants() -> list[tuple[str, float]]:
@@ -284,14 +276,11 @@ def render_markdown(
     *,
     main_samples: list[dict],
     new_samples: list[dict],
-    hf_samples: list[dict],
     top: list[dict],
     old38_best: dict,
     old38_fit: dict,
     old38_new7: dict,
-    old38_hf: dict,
     best_new7: dict,
-    best_hf: dict,
     temp_curve: list[dict],
     cv_results: list[dict],
 ) -> str:
@@ -300,7 +289,6 @@ def render_markdown(
         "## CLIP base patch32 参数搜索",
         "",
         f"- 主评测集：{len(main_samples)} 张 / {total_cells} 个正确格（原 {len(main_samples)-len(new_samples)} 张 + 新增 {len(new_samples)} 张）",
-        f"- 外部留出集（HF）：{len(hf_samples)} 张",
         "- 搜索范围：`dot`/`hist` T∈[50,300] 共 25 档 + `direct`；选格规则 `absolute`/`relative_max`/`gap`；`max_matches` 固定 5",
         "- 排序：精确匹配优先，其次 F1，再平均点击更少",
         "",
@@ -325,13 +313,11 @@ def render_markdown(
             f"- 推荐配置：{fmt_config(best)}",
             f"- 主 45 张：exact={best['exact']}/{best['n']}，F1={best['f1']:.3f}",
             f"- 新增 7 张：exact={best_new7['exact']}/{best_new7['n']}，F1={best_new7['f1']:.3f}",
-            f"- HF 留出集：exact={best_hf['exact']}/{best_hf['n']}，F1={best_hf['f1']:.3f}",
             "",
             "### 旧 38 张调参 → 新 7 张验证",
             "",
             f"- 旧 38 张最优：{fmt_config(old38_best)}（旧 38 张 exact={old38_fit['exact']}/{old38_fit['n']}，F1={old38_fit['f1']:.3f}）",
             f"- 新 7 张：exact={old38_new7['exact']}/{old38_new7['n']}，F1={old38_new7['f1']:.3f}",
-            f"- HF 留出集：exact={old38_hf['exact']}/{old38_hf['n']}，F1={old38_hf['f1']:.3f}",
             "",
             "### 5 折交叉验证（固定 method/T/mode，每折重扫阈值）",
             "",
@@ -380,7 +366,6 @@ def render_markdown(
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--data-dir", default="tests/samples/grid")
-    parser.add_argument("--hf-dir", default="tests/external/hf-geetest-v3-nine")
     parser.add_argument("--model-dir", default=None)
     parser.add_argument("--summary-file", default="clip-search-summary.md")
     parser.add_argument("--json-file", default="clip-search.json")
@@ -391,17 +376,12 @@ def main() -> int:
     old_indices = [i for i, s in enumerate(main_samples) if not s["file"].startswith(NEW_PREFIX)]
     new_samples = [main_samples[i] for i in new_indices]
     old_samples = [main_samples[i] for i in old_indices]
-    hf_samples = load_hf_samples(Path(args.hf_dir))
 
-    print(
-        f"样本: 主 {len(main_samples)}（旧 {len(old_samples)} + 新 {len(new_samples)}）, "
-        f"HF {len(hf_samples)}"
-    )
+    print(f"样本: 主 {len(main_samples)}（旧 {len(old_samples)} + 新 {len(new_samples)}）")
     model_dir = args.model_dir or str(Path.home() / ".cache" / "grid-models" / MODEL)
     solver = GridSolver(model_name=MODEL, model_dir=model_dir, auto_download=True)
 
     encoded = [solver.encode_grid(s["path"].read_bytes()) for s in main_samples]
-    encoded_hf = [solver.encode_grid(s["path"].read_bytes()) for s in hf_samples] if hf_samples else []
 
     variants = build_variants()
     print(f"评估 {len(variants)} 个 method/T 组合 ...", flush=True)
@@ -439,14 +419,6 @@ def main() -> int:
         mode=best["mode"],
         threshold=best["threshold"],
     )
-    best_hf = evaluate_detailed(
-        hf_samples,
-        encoded_hf,
-        method=best["method"],
-        temperature=best["temperature"],
-        mode=best["mode"],
-        threshold=best["threshold"],
-    ) if hf_samples else {"n": 0, "exact": 0, "precision": 0, "recall": 0, "f1": 0, "avg_clicks": 0, "failures": []}
 
     old38 = search_candidates(old_samples, scores_old)[0]
     old38_fit = evaluate_detailed(
@@ -465,14 +437,6 @@ def main() -> int:
         mode=old38["mode"],
         threshold=old38["threshold"],
     )
-    old38_hf = evaluate_detailed(
-        hf_samples,
-        encoded_hf,
-        method=old38["method"],
-        temperature=old38["temperature"],
-        mode=old38["mode"],
-        threshold=old38["threshold"],
-    ) if hf_samples else {"n": 0, "exact": 0, "precision": 0, "recall": 0, "f1": 0, "avg_clicks": 0, "failures": []}
 
     # 5 折交叉验证：取前 8 个去重后的 (method,T,mode) 配置，每折在训练折重扫阈值。
     cv_results = []
@@ -517,14 +481,11 @@ def main() -> int:
     markdown = render_markdown(
         main_samples=main_samples,
         new_samples=new_samples,
-        hf_samples=hf_samples,
         top=top,
         old38_best=old38,
         old38_fit=old38_fit,
         old38_new7=old38_new7,
-        old38_hf=old38_hf,
         best_new7=best_new7,
-        best_hf=best_hf,
         temp_curve=curve,
         cv_results=cv_results,
     )
@@ -536,16 +497,13 @@ def main() -> int:
         "main_samples": len(main_samples),
         "old_samples": len(old_samples),
         "new_samples": len(new_samples),
-        "hf_samples": len(hf_samples),
         "variants": [list(v) for v in variants],
         "top": top[:30],
         "recommended": best,
         "recommended_new7": best_new7,
-        "recommended_hf": best_hf,
         "old38_best": old38,
         "old38_fit": old38_fit,
         "old38_new7": old38_new7,
-        "old38_hf": old38_hf,
         "cv": cv_results,
         "temperature_curve": curve,
     }

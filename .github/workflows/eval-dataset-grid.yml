@@ -33,22 +33,11 @@ jobs:
       - name: Install deps
         run: pip install -r requirements.txt
 
-      - name: Prepare HuggingFace holdout dataset
-        run: python prepare_hf_dataset.py --output-dir tests/external/hf-geetest-v3-nine
-
       - name: Cache grid model
         uses: actions/cache@v4
         with:
           path: ~/.cache/grid-models
           key: grid-hf-${{ matrix.model }}-v2
-
-      - name: Evaluate predeclared thresholds on HF holdout
-        run: |
-          python eval_holdout.py \
-            --model "${{ matrix.model }}" \
-            --data-dir tests/external/hf-geetest-v3-nine \
-            --summary-file hf-summary.md \
-            --json-file hf-results.json
 
       - name: Evaluate all 691 raw samples
         run: |
@@ -65,8 +54,6 @@ jobs:
         with:
           name: dataset-results-${{ matrix.model }}
           path: |
-            hf-results.json
-            hf-summary.md
             full-results.json
             full-summary.md
           if-no-files-found: ignore
@@ -77,14 +64,6 @@ jobs:
           MODEL: ${{ matrix.model }}
         run: |
           {
-            if [ -f hf-summary.md ]; then
-              cat hf-summary.md
-            else
-              echo "## HF 九宫格留出集评测失败"
-              echo "未生成摘要，请查看作业日志。"
-            fi
-            echo ""
-            echo "---"
             if [ -f full-summary.md ]; then
               cat full-summary.md
             else
