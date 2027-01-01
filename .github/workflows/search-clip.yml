@@ -18,7 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     env:
-      GRID_ORT_THREADS: "2"
+      GRID_ORT_THREADS: "1"
       SEARCH_MODEL: ${{ inputs.model || 'clip-vit-base-patch32' }}
     steps:
       - uses: actions/checkout@v4
@@ -28,6 +28,9 @@ jobs:
 
       - name: Install deps
         run: pip install -r requirements.txt
+
+      - name: Record runtime fingerprint
+        run: python .github/runtime_info.py --json-out runtime.json
 
       - name: Cache grid model
         uses: actions/cache@v4
@@ -52,6 +55,7 @@ jobs:
           path: |
             search-summary.md
             search-results.json
+            runtime.json
           if-no-files-found: ignore
 
       - name: Publish summary
@@ -64,6 +68,9 @@ jobs:
               echo "## ${SEARCH_MODEL} 参数搜索失败"
               echo "未生成摘要，请查看作业日志。"
             fi
+            echo ""
+            echo "### 运行环境"
+            python .github/runtime_info.py 2>/dev/null || true
             echo ""
             echo "---"
             echo "提交：\`${GITHUB_SHA:0:7}\` · 运行：[#${GITHUB_RUN_ID}](${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}) · 模型：\`${SEARCH_MODEL}\`"

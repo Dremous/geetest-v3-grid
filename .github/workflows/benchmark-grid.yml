@@ -14,21 +14,21 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
-      GRID_ORT_THREADS: "2"
+      GRID_ORT_THREADS: "1"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: Install benchmark deps
-        run: pip install numpy pillow onnxruntime 'tokenizers>=0.20,<1.0'
+        run: pip install -r requirements.txt
       - name: Cache grid benchmark models
         uses: actions/cache@v4
         with:
           path: ~/.cache/grid-bench
           key: grid-bench-all-v1
-      - name: Show CPU info
-        run: lscpu | grep -E 'Model name|^CPU\(s\)|Thread|Core|Socket' || true
+      - name: Record runtime fingerprint
+        run: python .github/runtime_info.py --json-out runtime.json
       - name: Run benchmarks
         run: python benchmark_grid.py --repeats "${{ inputs.repeats || '2' }}" --summary-file benchmark-summary.md
       - name: Publish benchmark summary
@@ -36,6 +36,9 @@ jobs:
         run: |
           {
             if [ -f benchmark-summary.md ]; then cat benchmark-summary.md; else echo "基准未生成摘要。"; fi
+            echo ""
+            echo "### 运行环境"
+            python .github/runtime_info.py 2>/dev/null || true
             echo ""
             echo "---"
             echo "提交：\`${GITHUB_SHA:0:7}\` · 运行：[#${GITHUB_RUN_ID}](${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID})"

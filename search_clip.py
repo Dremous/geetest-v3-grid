@@ -641,6 +641,7 @@ def main() -> int:
         "samples": len(samples),
         "total_cells": sum(len(s["matches"]) for s in samples),
         "variants": [list(v) for v in variants],
+        "candidates": top,
         "top": top[:30],
         "recommended": best,
         "cv": cv_results,
