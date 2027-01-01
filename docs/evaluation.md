@@ -13,6 +13,7 @@
 | `siglip-base-patch16-224` | `dot` T=150，relative 0.1268 | 47/49 | 0.980 | 48/49 | 轻量对照；2026-12-31 新增 4 张全部精确匹配 |
 | `siglip-base-patch16-224` | `dot` T=200，absolute 0.0027 | 47/49 | 0.980 | 48/49 | 轻量对照；2026-12-31 新增 4 张全部精确匹配 |
 | `siglip2-base-patch16-224` | `dot` T=200，absolute 0.002 | **48/49** | **0.984** | 48/49 | 主候选；2026-12-31 新增 4 张全部精确匹配，全部 49 张中仅 1 张未完全匹配 |
+| `resnet18` | `direct`，relative 0.6452 | 20/49 | 0.651 | 26/49 | 仓库内置对照模型；91 维特征余弦相似度，无文本模型 |
 
 2026-12-31 新增 4 张样本（rabbit、bridge、gloves、bowl）在三个模型的最佳配置下均 4/4 精确到格。
 
@@ -29,8 +30,13 @@
 | `clip-vit-base-patch32` | `dot` T=200，absolute 0.004 | `all` | 533/740 | 0.896 | 0.837 | 0.866 | 2.40 | 620/740 | 1716/1899 | 169.0 ms/张 |
 | `clip-vit-base-patch32` | 同上 | `grid` | 39/49 | 0.928 | 0.913 | 0.921 | 2.55 | 44/49 | 120/127 | — |
 | `clip-vit-base-patch32` | 同上 | `hf-geetest-v3-nine` | 494/691 | 0.894 | 0.832 | 0.862 | 2.39 | 576/691 | 1596/1772 | — |
+| `resnet18` | `direct`，relative 0.6452 | `all` | 268/740 | 0.661 | 0.696 | 0.678 | 2.70 | 407/740 | 1414/1899 | 202.6 ms/张 |
+| `resnet18` | 同上 | `grid` | 20/49 | 0.641 | 0.661 | 0.651 | 2.67 | 26/49 | 93/127 | — |
+| `resnet18` | 同上 | `hf-geetest-v3-nine` | 248/691 | 0.663 | 0.698 | 0.680 | 2.70 | 381/691 | 1321/1772 | — |
 
-参考运行：[Actions #53111951596](https://github.com/Dremous/geetest-v3-grid/actions/runs/53111951596)。CLIP 在 740 张上的最新参数搜索结果见 [模型参数搜索](search.md)。
+参考运行：[Actions #53111951596](https://github.com/Dremous/geetest-v3-grid/actions/runs/53111951596)；`resnet18` 全量评测 [Actions #53147765070](https://github.com/Dremous/geetest-v3-grid/actions/runs/53147765070)。CLIP 在 740 张上的最新参数搜索结果见 [模型参数搜索](search.md)。
+
+`resnet18` 使用仓库内置的 `models/resnet18.onnx`（SHA-256 `2085490e...b99bedc`），输入固定为 10 张 224×224 图片（1 张提示图 + 9 个格子），输出 10×91 特征；默认评分为提示向量与 9 格向量的余弦相似度（`direct`）。其 49 张推荐阈值 relative 0.6452 来自真实样本扫描，未在 740 张上重新调参；结果显著低于 CLIP/SigLIP/SigLIP2，作为兼容性对照保留。
 
 ### 合并前 691 张 raw 子集评测（历史）
 

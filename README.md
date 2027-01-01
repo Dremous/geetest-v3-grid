@@ -9,6 +9,7 @@
 - **49 张真实样本**：主候选 `siglip2-base-patch16-224`（`dot` T=200，absolute 0.002）达到 **48/49**，F1 0.984；`siglip-base-patch16-224` 为 47/49，CLIP 基线为 39/49。
 - **740 张统一数据集**：CLIP 三 runner 共识推荐 `dot` T=180、absolute 0.003033，平均精确匹配 538.67/740，F1 0.868，平均点击 2.46；`dot` T=185 在三次运行中均为 538/740，是波动最小的次选。
 - **691 张历史 raw 子集**：SigLIP2 650/691，SigLIP 597/691，CLIP 494/691。
+- **自带 ResNet18 对照模型**：仓库内置 `models/resnet18.onnx`（43 MB，固定 batch 10、输出 91 维特征），49 张真实样本 20/49（F1 0.651），740 张统一数据集 268/740（F1 0.678），低于现有复现模型，仅作为对照保留。
 - **速度**：SigLIP 单题视觉中位数约为 CLIP 的 3.99 倍，SigLIP2 fp16 约为 5.84 倍；标签打分均约 9ms，不是瓶颈。
 - **可复现性**：`requirements.txt` 固定精确依赖版本，九宫格评测工作流统一 `GRID_ORT_THREADS=1`，摘要记录 runner 镜像、CPU 和依赖指纹；权威参数结果使用三 runner 共识流程。
 
@@ -19,7 +20,7 @@
 | 工作流 | 用途 |
 | --- | --- |
 | `eval-grid` | 49 张真实样本子集调试评测，可选择模型 |
-| `eval-dataset-grid` | 740 张统一数据集评测，默认三个模型并行 |
+| `eval-dataset-grid` | 740 张统一数据集评测，默认四个模型并行 |
 | `search-clip` | 模型参数搜索（默认全部 740 张）与稳健性复核 |
 | `search-clip-consensus` | 3 个独立 runner 并行搜索并汇总共识参数 |
 | `benchmark-grid` | 同一作业内顺序对比 CPU 速度 |
@@ -48,11 +49,13 @@ python eval_raw.py \
 | `clip-vit-base-patch32` | `dot` T=200，absolute 0.004 | 39/49 | 0.921 | 44/49 |
 | `siglip-base-patch16-224` | `dot` T=150，relative 0.1268（或 `dot` T=200，absolute 0.0027） | 47/49 | 0.980 | 48/49 |
 | `siglip2-base-patch16-224` | `dot` T=200，absolute 0.002 | **48/49** | **0.984** | 48/49 |
+| `resnet18` | `direct`，relative 0.6452 | 20/49 | 0.651 | 26/49 |
 
 ## 注意事项
 
 - `siglip2-base-patch16-224` 必须使用 fp16 视觉塔：int8 版本在旧 38 张上仅 12/38，fp16 为 37/38（当前 49 张为 48/49）。
-- 代码默认值仍是 `dot` T=10、absolute 0.003；直接使用默认配置在 49 张上 SigLIP/SigLIP2 只有 8/49 和 10/49，接入时必须显式配置已验证的 T 和阈值。
+- `resnet18` 为外部提供的固定 batch=10（提示图 + 9 格）图像分类模型，输出 10×91 特征；按原项目 v3 适配方式裁切左下角 40×40 提示框，并把 112×112 格子先缩放到 100×86 宽高比。仓库自带模型文件，无需下载文本模型或标签向量。
+- CLIP/SigLIP/SigLIP2 的代码初始默认值仍是 `dot` T=10、absolute 0.003；直接使用默认配置在 49 张上 SigLIP/SigLIP2 只有 8/49 和 10/49，接入时必须显式配置已验证的 T 和阈值。
 - GitHub 托管 runner 的单线程结果仍可能因 CPU 型号出现少量数值差异，最终参数以共识搜索为准。
 - 数据集未声明许可证；当前仓库已提交全部 740 张截图与统一标注，标注来源见 [统一数据集](docs/datasets.md)。
 
