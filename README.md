@@ -78,25 +78,25 @@ SigLIP base 的 absolute 配置仅漏 `301.jpg` 的一个轮椅格（预测 `[6]
 
 注意：代码里 SigLIP/SigLIP2 的初始默认值仍是 T=10、absolute 0.003，未按这些结果更新；直接使用默认值分别只有 6/45 和 10/45。接入服务时必须通过显式配置或新的模型默认值使用已验证的温度/阈值。
 
-数据集未声明许可证；当前仓库已按用户要求提交全部 691 张 raw 截图与 `raw_images.json`，并补充 691 张全量标注 `labels_full.json`，用于离线复现与全量测试。参考运行：[Actions #52659087617](https://github.com/Dremous/geetest-v3-grid/actions/runs/52659087617)。
+数据集未声明许可证；当前仓库已按用户要求提交全部 691 张 raw 截图、`raw_images.json` 与 691 张全量标注 `labels_full.json`。
 
-## raw 全量样本测试
+## raw 全量样本评测
 
-`tests/external/hf-geetest-v3-nine/raw/` 收录了 `raw.zip` 的全部 691 张原始截图（`0–689.jpg` 及无元数据记录的 `690.jpg`）和 `raw_images.json`；`labels_full.json` 提供覆盖 `raw/0.jpg–raw/690.jpg` 的全部 691 条 `matches` 标注。`eval-raw-grid` 工作流（`eval_raw.py`）仍读取 `labels.json` 的 45 张留出集作为有标注基准，并在全部 691 张上检查解码、几何检测、编码与推理覆盖率；每个模型使用 49 张真实样本上的推荐配置：
+`tests/external/hf-geetest-v3-nine/raw/` 收录了 `raw.zip` 的全部 691 张原始截图（`0–689.jpg` 及无元数据记录的 `690.jpg`）和 `raw_images.json`；`labels_full.json` 提供覆盖 `raw/0.jpg–raw/690.jpg` 的全部 691 条 `matches` 标注。`eval-dataset-grid` 工作流在同一作业内依次运行 `eval_holdout.py`（45 张留出集）和 `eval_raw.py`（读取 `labels_full.json` 评测全部 691 张）；每个模型使用 49 张真实样本上的推荐配置：
 
-| 模型 | 配置 | 解码 / 几何 / 编码 / 推理 | 平均耗时 | 45 张有标注：精确匹配 | F1 | TopK 全中 |
-| --- | --- | ---: | ---: | ---: | ---: | ---: |
-| `clip-vit-base-patch32` | `dot` T=200，absolute 0.004 | 691/691 | 160.9 ms/张 | 39/45 | 0.924 | 41/45 |
-| `siglip-base-patch16-224` | `dot` T=150，relative 0.1268 | 691/691 | 1118.9 ms/张 | 44/45 | 0.995 | 45/45 |
-| `siglip2-base-patch16-224` | `dot` T=200，absolute 0.002 | 691/691 | 2160.0 ms/张 | **45/45** | **1.000** | 45/45 |
+| 模型 | 配置 | 精确匹配 | P | R | F1 | 平均点击 | TopK 全中 | TopK 格子命中 | 平均耗时 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `clip-vit-base-patch32` | `dot` T=200，absolute 0.004 | 494/691 | 0.894 | 0.832 | 0.862 | 2.39 | 576/691 | 1596/1772 | 330.9 ms/张 |
+| `siglip-base-patch16-224` | `dot` T=150，relative 0.1268 | 597/691 | 0.945 | 0.944 | 0.944 | 2.56 | 666/691 | 1724/1772 | 1249.9 ms/张 |
+| `siglip2-base-patch16-224` | `dot` T=200，absolute 0.002 | **650/691** | **0.972** | **0.971** | **0.971** | 2.56 | **672/691** | **1731/1772** | 1856.4 ms/张 |
 
-- 三个模型在 691 张图片上均通过图片解码、九宫格几何检测与 9 格切分、模型编码和推理选格，无失败样本。
+- 三个模型在 691 张图片上均无推理失败样本；SigLIP2 有 41 张未完全匹配，SigLIP 有 94 张，CLIP 有 197 张。
+- 阈值仍来自 49 张真实样本，未在这 691 张数据上重新扫描或选优。
 - `labels_full.json` 的 691 张标注来源：499 张由 HF `option_{label}_{cid}_{cell}.jpg` 正例文件名还原，其中 12 张经人工复核修正；另 192 张原本无可用标注（188 张无任何标注、3 张仅有 hint、以及无元数据的 `690.jpg`），逐张看图复核。最终 487 条为 `hf_positive_files`、12 条为 `audit_corrected`、192 条为 `visual_review`；答案格数分布（1/2/3/4 格）为 169/160/165/197，与既有 `labels.json` 的 45 条记录完全一致。
 - 耗时包含原图解码、几何检测、编码和打分，受共享 runner 负载影响，绝对值不宜与仅计视觉编码的“速度对比”表直接比较。
-- SigLIP base 唯一未完全匹配为 `raw/246.jpg`（预测 `[1, 2, 3]`，答案 `[1, 2, 3, 8]`）；CLIP 有 6 张未完全匹配，详见运行摘要。
-- 全量 691 张图片的预测点击分布（1/2/3/4/5 格）：CLIP 240/144/132/150/25，SigLIP 168/167/174/164/18，SigLIP2 173/156/166/192/4。
+- 691 张全量评测的预测点击分布（1/2/3/4/5 格）：CLIP 240/144/132/150/25，SigLIP 168/167/174/164/18，SigLIP2 173/156/166/192/4。
 
-参考运行：[Actions #53089686383](https://github.com/Dremous/geetest-v3-grid/actions/runs/53089686383)。
+参考运行：[Actions #53100657151](https://github.com/Dremous/geetest-v3-grid/actions/runs/53100657151)。
 
 ## 模型配置
 
@@ -109,8 +109,7 @@ SigLIP base 的 absolute 配置仅漏 `301.jpg` 的一个轮椅格（预测 `[6]
 通过 GitHub Actions 手动触发：
 
 - `eval-grid`：当前 45 张真实样本评测，可选择模型；
-- `eval-hf-grid`：下载并还原 HF 45 张留出集，三个模型并行评测；
-- `eval-raw-grid`：在仓库内置的 691 张 raw 截图上检查全量覆盖率，并评测 45 张有标注子集（全量 691 张标注见 `labels_full.json`）；
+- `eval-dataset-grid`：在同一工作流内评测 HF 45 张留出集与 691 张 raw 全量样本（`labels_full.json`），三个模型并行；
 - `search-clip`：CLIP 细粒度参数搜索与稳健性复核；
 - `benchmark-grid`：同一作业内顺序对比 CPU 速度。
 
@@ -124,6 +123,11 @@ python prepare_hf_dataset.py
 python eval_holdout.py \
   --model siglip2-base-patch16-224 \
   --data-dir tests/external/hf-geetest-v3-nine
+
+python eval_raw.py \
+  --model siglip2-base-patch16-224 \
+  --data-dir tests/external/hf-geetest-v3-nine \
+  --labels-file labels_full.json
 ```
 
 真实样本标注在 `tests/samples/grid/labels.json`；HF 留出集的完整标注在 `tests/external/hf-geetest-v3-nine/labels.json`，691 张 raw 截图的全量标注在 `tests/external/hf-geetest-v3-nine/labels_full.json`；691 张原始截图、`raw_images.json` 同目录随仓库分发。`tests/external/` 在运行时仍可由 `prepare_hf_dataset.py` 补充下载。
