@@ -361,9 +361,9 @@ MODEL_SPECS: dict[str, dict] = {
         "batch_size": 10,
         "feature_dim": 91,
         "default_temperature": 10.0,
-        "default_threshold": 0.5,
+        "default_threshold": 0.6452,
         "default_method": "direct",
-        "default_threshold_mode": "absolute",
+        "default_threshold_mode": "relative_max",
         "default_max_matches": 5,
     },
 }
