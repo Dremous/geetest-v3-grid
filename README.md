@@ -24,7 +24,7 @@
 
 ## 模型参数搜索
 
-`search-clip` 工作流（`search_clip.py`）支持通过 `model` 输入选择要搜索参数的模型：`clip-vit-base-patch32`（默认）、`siglip-base-patch16-224`、`siglip2-base-patch16-224`；搜索默认使用统一数据集 `tests/samples/nine/labels.json` 的全部 740 张样本（1899 个正确格），也可以通过脚本参数 `--dataset all|grid|hf-geetest-v3-nine` 过滤来源。搜索范围为 `dot`/`hist`/`sigmoid` 温度 5–500 共 43 档 + `direct`；选格规则 `absolute`/`relative_max`/`gap`；`max_matches` 固定 5。阈值扫描使用事件扫描实现，结果与逐候选阈值全量评估一致。
+`search-clip` 工作流（`search_clip.py`）支持通过 `model` 输入选择要搜索参数的模型：`clip-vit-base-patch32`（默认）、`siglip-base-patch16-224`、`siglip2-base-patch16-224`；搜索默认使用统一数据集 `tests/samples/nine/labels.json` 的全部 740 张样本（1899 个正确格），也可以通过脚本参数 `--dataset all|grid|hf-geetest-v3-nine` 过滤来源。搜索范围为 `dot`/`hist`/`sigmoid` 温度 5–500 共 43 档 + `direct`；选格规则 `absolute`/`relative_max`/`gap`；`absolute` 阈值按当前样本全部原始分数的相邻中点动态扫描，覆盖 min−0.01 至 max+0.01 的完整区间，阈值保留 6 位小数；`max_matches` 固定 5。阈值扫描使用事件扫描实现，结果与逐候选阈值全量评估一致。
 
 手动触发时可通过 `model` 指定模型，不传时默认使用 `clip-vit-base-patch32`：
 

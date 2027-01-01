@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import sys
 from pathlib import Path
 
@@ -73,22 +74,37 @@ def threshold_metrics(
     }
 
 
+def absolute_threshold_candidates(scores_list: list[np.ndarray]) -> list[float]:
+    """按原始分数生成覆盖完整区间的 absolute 候选阈值，避免 4 位小数合并邻近分数。"""
+    all_scores = sorted({float(v) for scores in scores_list for v in scores})
+    if not all_scores:
+        return [0.0]
+    candidates = [all_scores[0] - 0.01]
+    for a, b in zip(all_scores, all_scores[1:]):
+        midpoint = a + (b - a) / 2.0
+        if not (a < midpoint <= b):
+            midpoint = math.nextafter(a, b)
+        candidates.append(midpoint)
+    candidates.append(all_scores[-1] + 0.01)
+    return candidates
+
+
 def sweep_threshold(
     samples: list[dict], scores_list: list[np.ndarray], max_matches: int = 5
 ) -> dict:
-    all_scores = sorted({round(float(v), 4) for scores in scores_list for v in scores})
-    candidates = [round(all_scores[0] - 0.01, 4)] if all_scores else [0.0]
-    for a, b in zip(all_scores, all_scores[1:]):
-        candidates.append(round((a + b) / 2.0, 4))
-    if all_scores:
-        candidates.append(round(all_scores[-1] + 0.01, 4))
+    candidates = absolute_threshold_candidates(scores_list)
     best = None
     for th in candidates:
         m = threshold_metrics(samples, scores_list, th, max_matches=max_matches)
         key = (m["exact"], round(m["f1"], 4), -abs(th - 0.5))
         if best is None or key > best[0]:
             best = (key, m)
-    return best[1]
+    best_metrics = best[1]
+    final_th = round(float(best_metrics["threshold"]), 6)
+    if final_th != best_metrics["threshold"]:
+        best_metrics = threshold_metrics(samples, scores_list, final_th, max_matches=max_matches)
+    best_metrics["threshold"] = final_th
+    return best_metrics
 
 
 def topk_metrics(samples: list[dict], scores_list: list[np.ndarray]) -> tuple[int, int, int]:

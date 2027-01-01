@@ -20,7 +20,15 @@ from typing import Any
 
 import numpy as np
 
-from eval_grid import _cells_text, compute_scores, gap_metrics, gap_select, topk_metrics
+from eval_grid import (
+    _cells_text,
+    absolute_threshold_candidates,
+    compute_scores,
+    gap_metrics,
+    gap_select,
+    threshold_metrics,
+    topk_metrics,
+)
 from grid_solver import MODEL_SPECS, GridSolver, select_matches
 
 DEFAULT_MODEL = "clip-vit-base-patch32"
@@ -123,12 +131,7 @@ def sweep_threshold_fast(
     samples: list[dict], scores_list: list[np.ndarray], max_matches: int = MAX_MATCHES
 ) -> dict:
     """与 sweep_threshold 结果一致的事件扫描实现，避免 691 张样本下反复全量评估候选阈值。"""
-    all_scores = sorted({round(float(v), 4) for scores in scores_list for v in scores})
-    candidates = [round(all_scores[0] - 0.01, 4)] if all_scores else [0.0]
-    for a, b in zip(all_scores, all_scores[1:]):
-        candidates.append(round((a + b) / 2.0, 4))
-    if all_scores:
-        candidates.append(round(all_scores[-1] + 0.01, 4))
+    candidates = absolute_threshold_candidates(scores_list)
 
     pred_sets: list[set[int]] = []
     events: list[tuple[float, int, int]] = []
@@ -168,13 +171,10 @@ def sweep_threshold_fast(
             best = (key, th, metrics)
 
     assert best is not None
-    _, best_th, metrics = best
-    metrics["threshold"] = float(best_th)
-    metrics["max_matches"] = max_matches
-    metrics["predicted"] = [
-        set(select_matches(scores, float(best_th), max_matches=max_matches))
-        for scores in scores_list
-    ]
+    _, best_th, _ = best
+    final_th = round(float(best_th), 6)
+    metrics = threshold_metrics(samples, scores_list, final_th, max_matches=max_matches)
+    metrics["threshold"] = final_th
     return metrics
 
 
@@ -375,7 +375,7 @@ def fmt_rule(row: dict) -> str:
         return "gap"
     if row["mode"] == "relative_max":
         return f"relative_max {row['threshold']:.4f}"
-    return f"absolute {row['threshold']:.4f}"
+    return f"absolute {row['threshold']:.6f}"
 
 
 def fmt_config(row: dict) -> str:
@@ -459,7 +459,7 @@ def render_markdown(
         f"## {model} 参数搜索（{len(samples)} 张样本）",
         "",
         f"- 评测集：{len(samples)} 张 / {total_cells} 个正确格（`{labels_file}`，dataset=`{dataset}`）",
-        f"- 搜索范围：`dot`/`hist`/`sigmoid` T∈[5,500] 共 {len(TEMPERATURES)} 档 + `direct`；选格规则 `absolute`/`relative_max`/`gap`；`max_matches` 固定 5",
+        f"- 搜索范围：`dot`/`hist`/`sigmoid` T∈[5,500] 共 {len(TEMPERATURES)} 档 + `direct`；选格规则 `absolute`/`relative_max`/`gap`；`absolute` 按全部分数相邻中点动态扫描（min−0.01 至 max+0.01，6 位小数）；`max_matches` 固定 5",
         "- 排序：精确匹配优先，其次 F1，再平均点击更少",
         "",
         f"### {len(samples)} 张样本全量 Top 15",
