@@ -1,13 +1,9 @@
 #!/usr/bin/env python3
-"""为 CLIP 九宫格求解器做细粒度参数搜索与稳健性复核。
+"""在 691 张 raw 九宫格样本上为 CLIP 求解器做细粒度参数搜索与稳健性复核。
 
 搜索维度：method（dot/hist/direct）、temperature、选格规则（absolute / relative_max / gap）。
-max_matches 固定为 5，遵循项目安全上限。
-
-除全量 45 张样本的最优配置外，还输出：
-- 仅用旧 38 张调参、在新增 7 张上验证的结果；
-- 5 折交叉验证（每折重扫阈值）；
-- 最优方法/规则附近的温度稳定性曲线。
+max_matches 固定为 5，遵循项目安全上限。数据读取 labels_full.json 的全部
+691 条完整标注；除全量 691 张的最优配置外，还输出 5 折交叉验证与温度稳定性曲线。
 """
 
 from __future__ import annotations
@@ -15,28 +11,16 @@ from __future__ import annotations
 import argparse
 import json
 import random
-import statistics
 from pathlib import Path
 from typing import Any
 
 import numpy as np
 
-from eval_grid import (
-    _cells_text,
-    compute_scores,
-    gap_metrics,
-    gap_select,
-    sweep_relative,
-    sweep_threshold,
-    threshold_metrics,
-    relative_threshold_metrics,
-    topk_metrics,
-)
-from grid_solver import MODEL_SPECS, GridSolver, select_matches
+from eval_grid import _cells_text, compute_scores, gap_metrics, gap_select, topk_metrics
+from grid_solver import GridSolver, select_matches
 
 MODEL = "clip-vit-base-patch32"
 MAX_MATCHES = 5
-NEW_PREFIX = "20261230-"
 
 TEMPERATURES = [
     50.0,
@@ -67,8 +51,8 @@ TEMPERATURES = [
 ]
 
 
-def load_samples(data_dir: Path) -> list[dict]:
-    entries = json.loads((data_dir / "labels.json").read_text(encoding="utf-8"))
+def load_samples(data_dir: Path, labels_file: str) -> list[dict]:
+    entries = json.loads((data_dir / labels_file).read_text(encoding="utf-8"))
     for entry in entries:
         entry["path"] = data_dir / entry["file"]
         entry["matches"] = {int(x) for x in entry["matches"]}
@@ -82,6 +66,167 @@ def build_variants() -> list[tuple[str, float]]:
             variants.append((method, temp))
     variants.append(("direct", 10.0))
     return variants
+
+
+def _metric_fields(exact: int, tp: int, fp: int, fn: int, clicks: int, n: int) -> dict:
+    precision = tp / (tp + fp) if tp + fp else 0.0
+    recall = tp / (tp + fn) if tp + fn else 0.0
+    f1 = 2 * precision * recall / (precision + recall) if precision + recall else 0.0
+    return {
+        "exact": exact,
+        "precision": precision,
+        "recall": recall,
+        "f1": f1,
+        "avg_clicks": clicks / n if n else 0.0,
+    }
+
+
+def _initial_counts(samples: list[dict], pred_sets: list[set[int]]) -> tuple[int, int, int, int, int]:
+    exact = tp = fp = fn = clicks = 0
+    for sample, pred in zip(samples, pred_sets):
+        true = sample["matches"]
+        exact += int(pred == true)
+        tp += len(pred & true)
+        fp += len(pred - true)
+        fn += len(true - pred)
+        clicks += len(pred)
+    return exact, tp, fp, fn, clicks
+
+
+def sweep_threshold_fast(
+    samples: list[dict], scores_list: list[np.ndarray], max_matches: int = MAX_MATCHES
+) -> dict:
+    """与 sweep_threshold 结果一致的事件扫描实现，避免 691 张样本下反复全量评估候选阈值。"""
+    all_scores = sorted({round(float(v), 4) for scores in scores_list for v in scores})
+    candidates = [round(all_scores[0] - 0.01, 4)] if all_scores else [0.0]
+    for a, b in zip(all_scores, all_scores[1:]):
+        candidates.append(round((a + b) / 2.0, 4))
+    if all_scores:
+        candidates.append(round(all_scores[-1] + 0.01, 4))
+
+    pred_sets: list[set[int]] = []
+    events: list[tuple[float, int, int]] = []
+    for i, (sample, scores) in enumerate(zip(samples, scores_list)):
+        pred_sets.append(set(select_matches(scores, float(candidates[0]), max_matches=max_matches)))
+        order = sorted(range(len(scores)), key=lambda j: float(scores[j]), reverse=True)
+        for r in range(1, min(max_matches, len(order))):
+            cell = order[r]
+            events.append((float(scores[cell]), i, cell))
+
+    events.sort(key=lambda item: item[0])
+    exact, tp, fp, fn, clicks = _initial_counts(samples, pred_sets)
+
+    best = None
+    event_idx = 0
+    for th in candidates:
+        while event_idx < len(events) and events[event_idx][0] < th:
+            _, sample_idx, cell = events[event_idx]
+            event_idx += 1
+            pred = pred_sets[sample_idx]
+            if cell not in pred:
+                continue
+            true = samples[sample_idx]["matches"]
+            old_exact = pred == true
+            pred.remove(cell)
+            clicks -= 1
+            if cell in true:
+                tp -= 1
+                fn += 1
+            else:
+                fp -= 1
+            exact += int(pred == true) - int(old_exact)
+
+        metrics = _metric_fields(exact, tp, fp, fn, clicks, len(samples))
+        key = (exact, round(metrics["f1"], 4), -abs(th - 0.5))
+        if best is None or key > best[0]:
+            best = (key, th, metrics)
+
+    assert best is not None
+    _, best_th, metrics = best
+    metrics["threshold"] = float(best_th)
+    metrics["max_matches"] = max_matches
+    metrics["predicted"] = [
+        set(select_matches(scores, float(best_th), max_matches=max_matches))
+        for scores in scores_list
+    ]
+    return metrics
+
+
+def sweep_relative_fast(
+    samples: list[dict], scores_list: list[np.ndarray], max_matches: int = MAX_MATCHES
+) -> dict:
+    """与 sweep_relative 结果一致的事件扫描实现。"""
+    ratios = {0.0}
+    for scores in scores_list:
+        top = float(max(scores))
+        if top > 0:
+            ratios.update(round(float(x) / top, 4) for x in scores)
+    ratios_sorted = sorted(ratios)
+    cands = [(ratios_sorted[i] + ratios_sorted[i + 1]) / 2 for i in range(len(ratios_sorted) - 1)]
+    if ratios_sorted:
+        cands.append(ratios_sorted[-1])
+    candidates = sorted(set(round(x, 4) for x in cands))
+
+    pred_sets: list[set[int]] = []
+    events: list[tuple[float, int, int]] = []
+    for i, (sample, scores) in enumerate(zip(samples, scores_list)):
+        pred_sets.append(
+            set(
+                select_matches(
+                    scores, float(candidates[0]), max_matches=max_matches, mode="relative_max"
+                )
+            )
+        )
+        values = [float(x) for x in scores]
+        top = max(values) if values else 0.0
+        order = sorted(range(len(values)), key=lambda j: values[j], reverse=True)
+        for r in range(1, min(max_matches, len(order))):
+            cell = order[r]
+            value = values[cell]
+            event_value = value / top if top > 0 else value
+            events.append((event_value, i, cell))
+
+    events.sort(key=lambda item: item[0])
+    exact, tp, fp, fn, clicks = _initial_counts(samples, pred_sets)
+
+    best = None
+    event_idx = 0
+    for ratio in candidates:
+        while event_idx < len(events) and events[event_idx][0] < ratio:
+            _, sample_idx, cell = events[event_idx]
+            event_idx += 1
+            pred = pred_sets[sample_idx]
+            if cell not in pred:
+                continue
+            true = samples[sample_idx]["matches"]
+            old_exact = pred == true
+            pred.remove(cell)
+            clicks -= 1
+            if cell in true:
+                tp -= 1
+                fn += 1
+            else:
+                fp -= 1
+            exact += int(pred == true) - int(old_exact)
+
+        metrics = _metric_fields(exact, tp, fp, fn, clicks, len(samples))
+        key = (exact, round(metrics["f1"], 4), ratio)
+        if best is None or key > best[0]:
+            best = (key, ratio, metrics)
+
+    assert best is not None
+    _, best_ratio, metrics = best
+    metrics["threshold"] = float(best_ratio)
+    metrics["max_matches"] = max_matches
+    metrics["predicted"] = [
+        set(
+            select_matches(
+                scores, float(best_ratio), max_matches=max_matches, mode="relative_max"
+            )
+        )
+        for scores in scores_list
+    ]
+    return metrics
 
 
 def evaluate_detailed(
@@ -160,8 +305,8 @@ def search_candidates(
 ) -> list[dict]:
     candidates: list[dict] = []
     for (method, temp), scores_list in scores_by_variant.items():
-        abs_best = sweep_threshold(samples, scores_list, max_matches=MAX_MATCHES)
-        rel_best = sweep_relative(samples, scores_list, max_matches=MAX_MATCHES)
+        abs_best = sweep_threshold_fast(samples, scores_list)
+        rel_best = sweep_relative_fast(samples, scores_list)
         gap_best = gap_metrics(samples, scores_list, max_matches=MAX_MATCHES)
         topk_exact, topk_hit, topk_total = topk_metrics(samples, scores_list)
 
@@ -238,9 +383,9 @@ def cv_evaluate(
         if mode == "gap":
             threshold = None
         elif mode == "absolute":
-            threshold = sweep_threshold(train_samples, train_scores, max_matches=MAX_MATCHES)["threshold"]
+            threshold = sweep_threshold_fast(train_samples, train_scores)["threshold"]
         else:
-            threshold = sweep_relative(train_samples, train_scores, max_matches=MAX_MATCHES)["threshold"]
+            threshold = sweep_relative_fast(train_samples, train_scores)["threshold"]
 
         for i in test_idx:
             sample = samples[i]
@@ -274,25 +419,22 @@ def cv_evaluate(
 
 def render_markdown(
     *,
-    main_samples: list[dict],
-    new_samples: list[dict],
+    samples: list[dict],
+    labels_file: str,
     top: list[dict],
-    old38_best: dict,
-    old38_fit: dict,
-    old38_new7: dict,
-    best_new7: dict,
+    best: dict,
     temp_curve: list[dict],
     cv_results: list[dict],
 ) -> str:
-    total_cells = sum(len(s["matches"]) for s in main_samples)
+    total_cells = sum(len(s["matches"]) for s in samples)
     lines = [
-        "## CLIP base patch32 参数搜索",
+        f"## CLIP base patch32 参数搜索（{len(samples)} 张 raw 样本）",
         "",
-        f"- 主评测集：{len(main_samples)} 张 / {total_cells} 个正确格（原 {len(main_samples)-len(new_samples)} 张 + 新增 {len(new_samples)} 张）",
+        f"- 评测集：{len(samples)} 张 / {total_cells} 个正确格（`{labels_file}`）",
         "- 搜索范围：`dot`/`hist` T∈[50,300] 共 25 档 + `direct`；选格规则 `absolute`/`relative_max`/`gap`；`max_matches` 固定 5",
         "- 排序：精确匹配优先，其次 F1，再平均点击更少",
         "",
-        "### 主评测集（45 张）Top 15",
+        f"### {len(samples)} 张全量 Top 15",
         "",
         "| # | 配置 | 精确匹配 | P | R | F1 | 平均点击 | TopK 全中 |",
         "| ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: |",
@@ -304,20 +446,16 @@ def render_markdown(
             f"{row['avg_clicks']:.2f} | {row['topk_exact']}/{row['n']} |"
         )
 
-    best = top[0]
     lines.extend(
         [
             "",
             "### 推荐配置复核",
             "",
             f"- 推荐配置：{fmt_config(best)}",
-            f"- 主 45 张：exact={best['exact']}/{best['n']}，F1={best['f1']:.3f}",
-            f"- 新增 7 张：exact={best_new7['exact']}/{best_new7['n']}，F1={best_new7['f1']:.3f}",
-            "",
-            "### 旧 38 张调参 → 新 7 张验证",
-            "",
-            f"- 旧 38 张最优：{fmt_config(old38_best)}（旧 38 张 exact={old38_fit['exact']}/{old38_fit['n']}，F1={old38_fit['f1']:.3f}）",
-            f"- 新 7 张：exact={old38_new7['exact']}/{old38_new7['n']}，F1={old38_new7['f1']:.3f}",
+            f"- 精确匹配：{best['exact']}/{best['n']}，P={best['precision']:.3f}，"
+            f"R={best['recall']:.3f}，F1={best['f1']:.3f}，平均点击={best['avg_clicks']:.2f}",
+            f"- TopK 全中：{best['topk_exact']}/{best['n']}，"
+            f"TopK 格子命中：{best['topk_hit']}/{best['topk_total']}",
             "",
             "### 5 折交叉验证（固定 method/T/mode，每折重扫阈值）",
             "",
@@ -346,7 +484,7 @@ def render_markdown(
     lines.extend(
         [
             "",
-            f"### 推荐配置在主 45 张上的失败样本（{len(failures)} 张）",
+            f"### 推荐配置在 {len(samples)} 张上的失败样本（{len(failures)} 张）",
             "",
             "| 样本 | 正确答案 | 预测 |",
             "| --- | --- | --- |",
@@ -365,35 +503,25 @@ def render_markdown(
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--data-dir", default="tests/samples/grid")
+    parser.add_argument("--data-dir", default="tests/external/hf-geetest-v3-nine")
+    parser.add_argument("--labels-file", default="labels_full.json")
     parser.add_argument("--model-dir", default=None)
     parser.add_argument("--summary-file", default="clip-search-summary.md")
     parser.add_argument("--json-file", default="clip-search.json")
     args = parser.parse_args()
 
-    main_samples = load_samples(Path(args.data_dir))
-    new_indices = [i for i, s in enumerate(main_samples) if s["file"].startswith(NEW_PREFIX)]
-    old_indices = [i for i, s in enumerate(main_samples) if not s["file"].startswith(NEW_PREFIX)]
-    new_samples = [main_samples[i] for i in new_indices]
-    old_samples = [main_samples[i] for i in old_indices]
-
-    print(f"样本: 主 {len(main_samples)}（旧 {len(old_samples)} + 新 {len(new_samples)}）")
+    samples = load_samples(Path(args.data_dir), args.labels_file)
+    print(f"样本: {len(samples)}（{args.labels_file}）")
     model_dir = args.model_dir or str(Path.home() / ".cache" / "grid-models" / MODEL)
     solver = GridSolver(model_name=MODEL, model_dir=model_dir, auto_download=True)
 
-    encoded = [solver.encode_grid(s["path"].read_bytes()) for s in main_samples]
+    encoded = [solver.encode_grid(s["path"].read_bytes()) for s in samples]
 
     variants = build_variants()
     print(f"评估 {len(variants)} 个 method/T 组合 ...", flush=True)
-    scores_all = scores_for(main_samples, encoded, variants)
-    scores_old = {
-        key: [scores[i] for i in old_indices] for key, scores in scores_all.items()
-    }
-    scores_new = {
-        key: [scores[i] for i in new_indices] for key, scores in scores_all.items()
-    }
+    scores_all = scores_for(samples, encoded, variants)
 
-    top = search_candidates(main_samples, scores_all)
+    top = search_candidates(samples, scores_all)
     print("Top 5:")
     for row in top[:5]:
         print(
@@ -403,7 +531,7 @@ def main() -> int:
 
     best = top[0]
     best_main = evaluate_detailed(
-        main_samples,
+        samples,
         encoded,
         method=best["method"],
         temperature=best["temperature"],
@@ -411,32 +539,6 @@ def main() -> int:
         threshold=best["threshold"],
     )
     best["failures"] = best_main["failures"]
-    best_new7 = evaluate_detailed(
-        new_samples,
-        [encoded[i] for i in new_indices],
-        method=best["method"],
-        temperature=best["temperature"],
-        mode=best["mode"],
-        threshold=best["threshold"],
-    )
-
-    old38 = search_candidates(old_samples, scores_old)[0]
-    old38_fit = evaluate_detailed(
-        old_samples,
-        [encoded[i] for i in old_indices],
-        method=old38["method"],
-        temperature=old38["temperature"],
-        mode=old38["mode"],
-        threshold=old38["threshold"],
-    )
-    old38_new7 = evaluate_detailed(
-        new_samples,
-        [encoded[i] for i in new_indices],
-        method=old38["method"],
-        temperature=old38["temperature"],
-        mode=old38["mode"],
-        threshold=old38["threshold"],
-    )
 
     # 5 折交叉验证：取前 8 个去重后的 (method,T,mode) 配置，每折在训练折重扫阈值。
     cv_results = []
@@ -447,7 +549,7 @@ def main() -> int:
             continue
         seen_cv.add(k)
         cv_results.append(
-            {"config": row, "cv": cv_evaluate(main_samples, scores_all, row)}
+            {"config": row, "cv": cv_evaluate(samples, scores_all, row)}
         )
         if len(cv_results) >= 8:
             break
@@ -465,27 +567,24 @@ def main() -> int:
         if key not in scores_all:
             continue
         if curve_mode == "absolute":
-            b = sweep_threshold(main_samples, scores_all[key], max_matches=MAX_MATCHES)
+            b = sweep_threshold_fast(samples, scores_all[key])
         else:
-            b = sweep_relative(main_samples, scores_all[key], max_matches=MAX_MATCHES)
+            b = sweep_relative_fast(samples, scores_all[key])
         curve.append(
             {
                 "temperature": temp,
                 "exact": int(b["exact"]),
                 "f1": float(b["f1"]),
-                "n": len(main_samples),
+                "n": len(samples),
                 "threshold": float(b["threshold"]),
             }
         )
 
     markdown = render_markdown(
-        main_samples=main_samples,
-        new_samples=new_samples,
+        samples=samples,
+        labels_file=args.labels_file,
         top=top,
-        old38_best=old38,
-        old38_fit=old38_fit,
-        old38_new7=old38_new7,
-        best_new7=best_new7,
+        best=best,
         temp_curve=curve,
         cv_results=cv_results,
     )
@@ -494,16 +593,13 @@ def main() -> int:
 
     payload = {
         "model": MODEL,
-        "main_samples": len(main_samples),
-        "old_samples": len(old_samples),
-        "new_samples": len(new_samples),
+        "data_dir": args.data_dir,
+        "labels_file": args.labels_file,
+        "samples": len(samples),
+        "total_cells": sum(len(s["matches"]) for s in samples),
         "variants": [list(v) for v in variants],
         "top": top[:30],
         "recommended": best,
-        "recommended_new7": best_new7,
-        "old38_best": old38,
-        "old38_fit": old38_fit,
-        "old38_new7": old38_new7,
         "cv": cv_results,
         "temperature_curve": curve,
     }

@@ -6,7 +6,7 @@ on:
 jobs:
   search-clip:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     env:
       GRID_ORT_THREADS: "2"
     steps:
@@ -27,7 +27,8 @@ jobs:
       - name: Search CLIP parameters
         run: |
           python search_clip.py \
-            --data-dir tests/samples/grid \
+            --data-dir tests/external/hf-geetest-v3-nine \
+            --labels-file labels_full.json \
             --summary-file clip-search-summary.md \
             --json-file clip-search.json
 
