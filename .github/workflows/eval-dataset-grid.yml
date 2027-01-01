@@ -39,12 +39,12 @@ jobs:
           path: ~/.cache/grid-models
           key: grid-hf-${{ matrix.model }}-v2
 
-      - name: Evaluate all 691 raw samples
+      - name: Evaluate all merged samples
         run: |
           python eval_raw.py \
             --model "${{ matrix.model }}" \
-            --data-dir tests/external/hf-geetest-v3-nine \
-            --labels-file labels_full.json \
+            --data-dir tests/samples/nine \
+            --labels-file labels.json \
             --summary-file full-summary.md \
             --json-file full-results.json
 
@@ -67,7 +67,7 @@ jobs:
             if [ -f full-summary.md ]; then
               cat full-summary.md
             else
-              echo "## HF raw 691 张全量评测失败"
+              echo "## 合并数据集评测失败"
               echo "未生成摘要，请查看作业日志。"
             fi
             echo ""

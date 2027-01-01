@@ -1,5 +1,475 @@
 [
   {
+    "file": "real/082516_click_01.jpg",
+    "prompt": "ambulance",
+    "matches": [
+      2,
+      3,
+      7
+    ],
+    "dataset": "grid"
+  },
+  {
+    "file": "real/082531_click_01.jpg",
+    "prompt": "necktie",
+    "matches": [
+      0,
+      1,
+      4
+    ],
+    "dataset": "grid"
+  },
+  {
+    "file": "real/082539_click_01.jpg",
+    "prompt": "telescope",
+    "matches": [
+      1,
+      2,
+      6,
+      7
+    ],
+    "dataset": "grid"
+  },
+  {
+    "file": "real/082548_click_01.jpg",
+    "prompt": "motorcycle",
+    "matches": [
+      4,
+      5
+    ],
+    "dataset": "grid"
+  },
+  {
+    "file": "real/083217_click_01.jpg",
+    "prompt": "drill",
+    "matches": [
+      4
+    ],
+    "dataset": "grid"
+  },
+  {
+    "file": "real/083217_click_02.jpg",
+    "prompt": "soccer ball",
+    "matches": [
+      7,
+      8
+    ],
+    "dataset": "grid"
+  },
+  {
+    "file": "real/083225_click_01.jpg",
+    "prompt": "motorcycle",
+    "matches": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "dataset": "grid"
+  },
+  {
+    "file": "real/083810_click_01.jpg",
+    "prompt": "hat",
+    "matches": [
+      0
+    ],
+    "dataset": "grid"
+  },
+  {
+    "file": "real/083816_click_01.jpg",
+    "prompt": "kangaroo",
+    "matches": [
+      3,
+      5,
+      8
+    ],
+    "dataset": "grid"
+  },
+  {
+    "file": "real/091003_click_01.jpg",
+    "prompt": "drill",
+    "matches": [
+      0,
+      4,
+      7
+    ],
+    "dataset": "grid"
+  },
+  {
+    "file": "real/091003_click_02.jpg",
+    "prompt": "giraffe",
+    "matches": [
+      0,
+      3,
+      5,
+      8
+    ],
+    "dataset": "grid"
+  },
+  {
+    "file": "real/091003_click_03.jpg",
+    "prompt": "watch",
+    "matches": [
+      1,
+      4,
+      5
+    ],
+    "dataset": "grid"
+  },
+  {
+    "file": "real/091008_click_01.jpg",
+    "prompt": "helmet",
+    "matches": [
+      6
+    ],
+    "dataset": "grid"
+  },
+  {
+    "file": "real/091008_click_02.jpg",
+    "prompt": "butterfly",
+    "matches": [
+      2,
+      3,
+      5
+    ],
+    "dataset": "grid"
+  },
+  {
+    "file": "real/091008_click_03.jpg",
+    "prompt": "spatula",
+    "matches": [
+      0
+    ],
+    "dataset": "grid"
+  },
+  {
+    "file": "real/091013_click_01.jpg",
+    "prompt": "crocodile",
+    "matches": [
+      0,
+      4,
+      6
+    ],
+    "dataset": "grid"
+  },
+  {
+    "file": "real/091013_click_02.jpg",
+    "prompt": "fork",
+    "matches": [
+      3,
+      4,
+      5
+    ],
+    "dataset": "grid"
+  },
+  {
+    "file": "real/091013_click_03.jpg",
+    "prompt": "helmet",
+    "matches": [
+      2,
+      7
+    ],
+    "dataset": "grid"
+  },
+  {
+    "file": "real/091909_click_01.jpg",
+    "prompt": "wallet",
+    "matches": [
+      3,
+      4
+    ],
+    "dataset": "grid"
+  },
+  {
+    "file": "real/095311_click_01.jpg",
+    "prompt": "traffic_light",
+    "matches": [
+      1,
+      2,
+      5,
+      8
+    ],
+    "dataset": "grid"
+  },
+  {
+    "file": "real/095311_click_02.jpg",
+    "prompt": "fountain",
+    "matches": [
+      4,
+      5,
+      6
+    ],
+    "dataset": "grid"
+  },
+  {
+    "file": "real/095311_click_03.jpg",
+    "prompt": "camera",
+    "matches": [
+      3
+    ],
+    "dataset": "grid"
+  },
+  {
+    "file": "real/095317_click_01.jpg",
+    "prompt": "gear",
+    "matches": [
+      2
+    ],
+    "dataset": "grid"
+  },
+  {
+    "file": "real/095317_click_02.jpg",
+    "prompt": "gloves",
+    "matches": [
+      3,
+      4,
+      7,
+      8
+    ],
+    "dataset": "grid"
+  },
+  {
+    "file": "real/095317_click_03.jpg",
+    "prompt": "umbrella",
+    "matches": [
+      0,
+      1,
+      7
+    ],
+    "dataset": "grid"
+  },
+  {
+    "file": "real/095324_click_01.jpg",
+    "prompt": "boat",
+    "matches": [
+      4,
+      8
+    ],
+    "dataset": "grid"
+  },
+  {
+    "file": "real/095324_click_02.jpg",
+    "prompt": "pipe",
+    "matches": [
+      0,
+      3,
+      6,
+      7
+    ],
+    "dataset": "grid"
+  },
+  {
+    "file": "real/102617_click_01.jpg",
+    "prompt": "ambulance",
+    "matches": [
+      1
+    ],
+    "dataset": "grid"
+  },
+  {
+    "file": "real/110315_click_01.jpg",
+    "prompt": "calculator",
+    "matches": [
+      2,
+      5,
+      8
+    ],
+    "dataset": "grid"
+  },
+  {
+    "file": "real/110427_click_01.jpg",
+    "prompt": "pot",
+    "matches": [
+      2,
+      3,
+      5,
+      7
+    ],
+    "dataset": "grid"
+  },
+  {
+    "file": "real/110438_click_01.jpg",
+    "prompt": "bowl",
+    "matches": [
+      1,
+      7
+    ],
+    "dataset": "grid"
+  },
+  {
+    "file": "real/110447_click_01.jpg",
+    "prompt": "keyboard",
+    "matches": [
+      3,
+      8
+    ],
+    "dataset": "grid"
+  },
+  {
+    "file": "real/110603_click_01.jpg",
+    "prompt": "tiger",
+    "matches": [
+      1,
+      5,
+      6,
+      7
+    ],
+    "dataset": "grid"
+  },
+  {
+    "file": "real/112700_click_01.jpg",
+    "prompt": "zipper",
+    "matches": [
+      1,
+      2,
+      3,
+      8
+    ],
+    "dataset": "grid"
+  },
+  {
+    "file": "real/112735_click_01.jpg",
+    "prompt": "suitcase",
+    "matches": [
+      1,
+      3
+    ],
+    "dataset": "grid"
+  },
+  {
+    "file": "real/112741_click_01.jpg",
+    "prompt": "table",
+    "matches": [
+      1,
+      2,
+      3,
+      6
+    ],
+    "dataset": "grid"
+  },
+  {
+    "file": "real/112749_click_01.jpg",
+    "prompt": "hairbrush",
+    "matches": [
+      3,
+      7
+    ],
+    "dataset": "grid"
+  },
+  {
+    "file": "real/112757_click_01.jpg",
+    "prompt": "zipper",
+    "matches": [
+      4,
+      7
+    ],
+    "dataset": "grid"
+  },
+  {
+    "file": "real/20261230-083507_click_01.jpg",
+    "prompt": "dog",
+    "matches": [
+      5
+    ],
+    "dataset": "grid"
+  },
+  {
+    "file": "real/20261230-083521_click_01.jpg",
+    "prompt": "pot",
+    "matches": [
+      0,
+      1,
+      3
+    ],
+    "dataset": "grid"
+  },
+  {
+    "file": "real/20261230-083529_click_01.jpg",
+    "prompt": "necktie",
+    "matches": [
+      3
+    ],
+    "dataset": "grid"
+  },
+  {
+    "file": "real/20261230-083541_click_01.jpg",
+    "prompt": "socks",
+    "matches": [
+      4,
+      6
+    ],
+    "dataset": "grid"
+  },
+  {
+    "file": "real/20261230-093201_click_01.jpg",
+    "prompt": "stapler",
+    "matches": [
+      1
+    ],
+    "dataset": "grid"
+  },
+  {
+    "file": "real/20261230-093206_click_01.jpg",
+    "prompt": "railroad_track",
+    "matches": [
+      5
+    ],
+    "dataset": "grid"
+  },
+  {
+    "file": "real/20261230-093211_click_01.jpg",
+    "prompt": "gear",
+    "matches": [
+      0,
+      3,
+      6,
+      8
+    ],
+    "dataset": "grid"
+  },
+  {
+    "file": "real/20261231-083019_click_01.jpg",
+    "prompt": "rabbit",
+    "matches": [
+      0,
+      1,
+      5,
+      8
+    ],
+    "dataset": "grid"
+  },
+  {
+    "file": "real/20261231-083034_click_01.jpg",
+    "prompt": "bridge",
+    "matches": [
+      3,
+      4,
+      6,
+      8
+    ],
+    "dataset": "grid"
+  },
+  {
+    "file": "real/20261231-083042_click_01.jpg",
+    "prompt": "gloves",
+    "matches": [
+      0,
+      6,
+      8
+    ],
+    "dataset": "grid"
+  },
+  {
+    "file": "real/20261231-093320_click_01.jpg",
+    "prompt": "bowl",
+    "matches": [
+      0,
+      2,
+      5
+    ],
+    "dataset": "grid"
+  },
+  {
     "file": "raw/0.jpg",
     "matches": [
       0
@@ -9,7 +479,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "0",
     "annotation_source": "visual_review",
-    "category_id": 0
+    "category_id": 0,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/1.jpg",
@@ -22,7 +493,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "1",
     "annotation_source": "visual_review",
-    "category_id": 1
+    "category_id": 1,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/2.jpg",
@@ -36,7 +508,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "2",
     "annotation_source": "visual_review",
-    "category_id": 2
+    "category_id": 2,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/3.jpg",
@@ -49,7 +522,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "3",
     "annotation_source": "visual_review",
-    "category_id": 3
+    "category_id": 3,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/4.jpg",
@@ -64,7 +538,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "4",
     "annotation_source": "visual_review",
-    "category_id": 4
+    "category_id": 4,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/5.jpg",
@@ -77,7 +552,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "5",
     "annotation_source": "visual_review",
-    "category_id": 5
+    "category_id": 5,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/6.jpg",
@@ -90,7 +566,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "6",
     "annotation_source": "visual_review",
-    "category_id": 1
+    "category_id": 1,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/7.jpg",
@@ -102,7 +579,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "7",
     "annotation_source": "visual_review",
-    "category_id": 6
+    "category_id": 6,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/8.jpg",
@@ -115,7 +593,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "8",
     "annotation_source": "visual_review",
-    "category_id": 7
+    "category_id": 7,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/9.jpg",
@@ -130,7 +609,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "9",
     "annotation_source": "visual_review",
-    "category_id": 8
+    "category_id": 8,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/10.jpg",
@@ -144,7 +624,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "10",
     "annotation_source": "visual_review",
-    "category_id": 9
+    "category_id": 9,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/11.jpg",
@@ -157,7 +638,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "11",
     "annotation_source": "visual_review",
-    "category_id": 10
+    "category_id": 10,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/12.jpg",
@@ -172,7 +654,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "12",
     "annotation_source": "visual_review",
-    "category_id": 11
+    "category_id": 11,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/13.jpg",
@@ -185,7 +668,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "13",
     "annotation_source": "visual_review",
-    "category_id": 12
+    "category_id": 12,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/14.jpg",
@@ -197,7 +681,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "14",
     "annotation_source": "visual_review",
-    "category_id": 13
+    "category_id": 13,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/15.jpg",
@@ -212,7 +697,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "15",
     "annotation_source": "visual_review",
-    "category_id": 14
+    "category_id": 14,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/16.jpg",
@@ -224,7 +710,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "16",
     "annotation_source": "visual_review",
-    "category_id": 10
+    "category_id": 10,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/17.jpg",
@@ -238,7 +725,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "17",
     "annotation_source": "visual_review",
-    "category_id": 10
+    "category_id": 10,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/18.jpg",
@@ -252,7 +740,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "18",
     "annotation_source": "visual_review",
-    "category_id": 15
+    "category_id": 15,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/19.jpg",
@@ -265,7 +754,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "19",
     "annotation_source": "visual_review",
-    "category_id": 16
+    "category_id": 16,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/20.jpg",
@@ -280,7 +770,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "20",
     "annotation_source": "visual_review",
-    "category_id": 11
+    "category_id": 11,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/21.jpg",
@@ -295,7 +786,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "21",
     "annotation_source": "visual_review",
-    "category_id": 17
+    "category_id": 17,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/22.jpg",
@@ -307,7 +799,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "22",
     "annotation_source": "visual_review",
-    "category_id": 17
+    "category_id": 17,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/23.jpg",
@@ -322,7 +815,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "23",
     "annotation_source": "visual_review",
-    "category_id": 1
+    "category_id": 1,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/24.jpg",
@@ -336,7 +830,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "24",
     "annotation_source": "visual_review",
-    "category_id": 18
+    "category_id": 18,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/25.jpg",
@@ -349,7 +844,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "25",
     "annotation_source": "visual_review",
-    "category_id": 19
+    "category_id": 19,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/26.jpg",
@@ -363,7 +859,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "26",
     "annotation_source": "visual_review",
-    "category_id": 20
+    "category_id": 20,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/27.jpg",
@@ -378,7 +875,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "27",
     "annotation_source": "visual_review",
-    "category_id": 21
+    "category_id": 21,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/28.jpg",
@@ -393,7 +891,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "28",
     "annotation_source": "visual_review",
-    "category_id": 0
+    "category_id": 0,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/29.jpg",
@@ -407,7 +906,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "29",
     "annotation_source": "visual_review",
-    "category_id": 22
+    "category_id": 22,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/30.jpg",
@@ -422,7 +922,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "30",
     "annotation_source": "visual_review",
-    "category_id": 23
+    "category_id": 23,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/31.jpg",
@@ -434,7 +935,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "31",
     "annotation_source": "visual_review",
-    "category_id": 24
+    "category_id": 24,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/32.jpg",
@@ -446,7 +948,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "32",
     "annotation_source": "visual_review",
-    "category_id": 25
+    "category_id": 25,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/33.jpg",
@@ -460,7 +963,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "33",
     "annotation_source": "visual_review",
-    "category_id": 0
+    "category_id": 0,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/34.jpg",
@@ -472,7 +976,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "34",
     "annotation_source": "visual_review",
-    "category_id": 26
+    "category_id": 26,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/35.jpg",
@@ -484,7 +989,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "35",
     "annotation_source": "visual_review",
-    "category_id": 27
+    "category_id": 27,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/36.jpg",
@@ -496,7 +1002,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "36",
     "annotation_source": "visual_review",
-    "category_id": 26
+    "category_id": 26,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/37.jpg",
@@ -510,7 +1017,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "37",
     "annotation_source": "visual_review",
-    "category_id": 28
+    "category_id": 28,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/38.jpg",
@@ -523,7 +1031,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "38",
     "annotation_source": "visual_review",
-    "category_id": 29
+    "category_id": 29,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/39.jpg",
@@ -537,7 +1046,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "39",
     "annotation_source": "visual_review",
-    "category_id": 24
+    "category_id": 24,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/40.jpg",
@@ -552,7 +1062,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "40",
     "annotation_source": "visual_review",
-    "category_id": 16
+    "category_id": 16,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/41.jpg",
@@ -564,7 +1075,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "41",
     "annotation_source": "visual_review",
-    "category_id": 30
+    "category_id": 30,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/42.jpg",
@@ -578,7 +1090,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "42",
     "annotation_source": "visual_review",
-    "category_id": 31
+    "category_id": 31,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/43.jpg",
@@ -590,7 +1103,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "43",
     "annotation_source": "visual_review",
-    "category_id": 32
+    "category_id": 32,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/44.jpg",
@@ -605,7 +1119,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "44",
     "annotation_source": "visual_review",
-    "category_id": 33
+    "category_id": 33,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/45.jpg",
@@ -620,7 +1135,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "45",
     "annotation_source": "visual_review",
-    "category_id": 5
+    "category_id": 5,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/46.jpg",
@@ -635,7 +1151,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "46",
     "annotation_source": "visual_review",
-    "category_id": 9
+    "category_id": 9,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/47.jpg",
@@ -650,7 +1167,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "47",
     "annotation_source": "visual_review",
-    "category_id": 23
+    "category_id": 23,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/48.jpg",
@@ -662,7 +1180,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "48",
     "annotation_source": "visual_review",
-    "category_id": 34
+    "category_id": 34,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/49.jpg",
@@ -674,7 +1193,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "49",
     "annotation_source": "visual_review",
-    "category_id": 25
+    "category_id": 25,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/50.jpg",
@@ -686,7 +1206,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "50",
     "annotation_source": "visual_review",
-    "category_id": 35
+    "category_id": 35,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/51.jpg",
@@ -699,7 +1220,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "51",
     "annotation_source": "visual_review",
-    "category_id": 36
+    "category_id": 36,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/52.jpg",
@@ -711,7 +1233,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "52",
     "annotation_source": "visual_review",
-    "category_id": 37
+    "category_id": 37,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/53.jpg",
@@ -724,7 +1247,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "53",
     "annotation_source": "visual_review",
-    "category_id": 38
+    "category_id": 38,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/54.jpg",
@@ -739,7 +1263,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "54",
     "annotation_source": "visual_review",
-    "category_id": 18
+    "category_id": 18,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/55.jpg",
@@ -751,7 +1276,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "55",
     "annotation_source": "visual_review",
-    "category_id": 39
+    "category_id": 39,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/56.jpg",
@@ -763,7 +1289,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "56",
     "annotation_source": "visual_review",
-    "category_id": 40
+    "category_id": 40,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/57.jpg",
@@ -775,7 +1302,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "57",
     "annotation_source": "visual_review",
-    "category_id": 41
+    "category_id": 41,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/58.jpg",
@@ -790,7 +1318,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "58",
     "annotation_source": "visual_review",
-    "category_id": 42
+    "category_id": 42,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/59.jpg",
@@ -802,7 +1331,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "59",
     "annotation_source": "visual_review",
-    "category_id": 43
+    "category_id": 43,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/60.jpg",
@@ -817,7 +1347,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "60",
     "annotation_source": "visual_review",
-    "category_id": 36
+    "category_id": 36,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/61.jpg",
@@ -829,7 +1360,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "61",
     "annotation_source": "visual_review",
-    "category_id": 44
+    "category_id": 44,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/62.jpg",
@@ -844,7 +1376,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "62",
     "annotation_source": "visual_review",
-    "category_id": 30
+    "category_id": 30,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/63.jpg",
@@ -856,7 +1389,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "63",
     "annotation_source": "visual_review",
-    "category_id": 22
+    "category_id": 22,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/64.jpg",
@@ -869,7 +1403,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "64",
     "annotation_source": "visual_review",
-    "category_id": 7
+    "category_id": 7,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/65.jpg",
@@ -884,7 +1419,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "65",
     "annotation_source": "visual_review",
-    "category_id": 0
+    "category_id": 0,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/66.jpg",
@@ -897,7 +1433,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "66",
     "annotation_source": "visual_review",
-    "category_id": 35
+    "category_id": 35,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/67.jpg",
@@ -912,7 +1449,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "67",
     "annotation_source": "visual_review",
-    "category_id": 45
+    "category_id": 45,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/68.jpg",
@@ -926,7 +1464,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "68",
     "annotation_source": "visual_review",
-    "category_id": 32
+    "category_id": 32,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/69.jpg",
@@ -939,7 +1478,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "69",
     "annotation_source": "visual_review",
-    "category_id": 34
+    "category_id": 34,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/70.jpg",
@@ -951,7 +1491,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "70",
     "annotation_source": "visual_review",
-    "category_id": 46
+    "category_id": 46,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/71.jpg",
@@ -965,7 +1506,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "71",
     "annotation_source": "visual_review",
-    "category_id": 47
+    "category_id": 47,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/72.jpg",
@@ -978,7 +1520,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "72",
     "annotation_source": "visual_review",
-    "category_id": 8
+    "category_id": 8,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/73.jpg",
@@ -991,7 +1534,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "73",
     "annotation_source": "visual_review",
-    "category_id": 48
+    "category_id": 48,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/74.jpg",
@@ -1003,7 +1547,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "74",
     "annotation_source": "visual_review",
-    "category_id": 37
+    "category_id": 37,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/75.jpg",
@@ -1018,7 +1563,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "75",
     "annotation_source": "visual_review",
-    "category_id": 11
+    "category_id": 11,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/76.jpg",
@@ -1033,7 +1579,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "76",
     "annotation_source": "visual_review",
-    "category_id": 23
+    "category_id": 23,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/77.jpg",
@@ -1047,7 +1594,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "77",
     "annotation_source": "visual_review",
-    "category_id": 49
+    "category_id": 49,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/78.jpg",
@@ -1059,7 +1607,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "78",
     "annotation_source": "visual_review",
-    "category_id": 50
+    "category_id": 50,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/79.jpg",
@@ -1074,7 +1623,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "79",
     "annotation_source": "visual_review",
-    "category_id": 51
+    "category_id": 51,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/80.jpg",
@@ -1086,7 +1636,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "80",
     "annotation_source": "visual_review",
-    "category_id": 48
+    "category_id": 48,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/81.jpg",
@@ -1100,7 +1651,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "81",
     "annotation_source": "visual_review",
-    "category_id": 39
+    "category_id": 39,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/82.jpg",
@@ -1115,7 +1667,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "82",
     "annotation_source": "visual_review",
-    "category_id": 51
+    "category_id": 51,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/83.jpg",
@@ -1127,7 +1680,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "83",
     "annotation_source": "visual_review",
-    "category_id": 52
+    "category_id": 52,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/84.jpg",
@@ -1141,7 +1695,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "84",
     "annotation_source": "visual_review",
-    "category_id": 42
+    "category_id": 42,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/85.jpg",
@@ -1153,7 +1708,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "85",
     "annotation_source": "visual_review",
-    "category_id": 53
+    "category_id": 53,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/86.jpg",
@@ -1168,7 +1724,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "86",
     "annotation_source": "visual_review",
-    "category_id": 54
+    "category_id": 54,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/87.jpg",
@@ -1182,7 +1739,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "87",
     "annotation_source": "visual_review",
-    "category_id": 3
+    "category_id": 3,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/88.jpg",
@@ -1196,7 +1754,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "88",
     "annotation_source": "visual_review",
-    "category_id": 55
+    "category_id": 55,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/89.jpg",
@@ -1209,7 +1768,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "89",
     "annotation_source": "visual_review",
-    "category_id": 56
+    "category_id": 56,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/90.jpg",
@@ -1223,7 +1783,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "90",
     "annotation_source": "visual_review",
-    "category_id": 57
+    "category_id": 57,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/91.jpg",
@@ -1235,7 +1796,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "91",
     "annotation_source": "visual_review",
-    "category_id": 58
+    "category_id": 58,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/92.jpg",
@@ -1248,7 +1810,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "92",
     "annotation_source": "visual_review",
-    "category_id": 48
+    "category_id": 48,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/93.jpg",
@@ -1263,7 +1826,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "93",
     "annotation_source": "visual_review",
-    "category_id": 59
+    "category_id": 59,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/94.jpg",
@@ -1278,7 +1842,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "94",
     "annotation_source": "visual_review",
-    "category_id": 60
+    "category_id": 60,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/95.jpg",
@@ -1293,7 +1858,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "95",
     "annotation_source": "visual_review",
-    "category_id": 5
+    "category_id": 5,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/96.jpg",
@@ -1307,7 +1873,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "96",
     "annotation_source": "visual_review",
-    "category_id": 61
+    "category_id": 61,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/97.jpg",
@@ -1322,7 +1889,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "97",
     "annotation_source": "visual_review",
-    "category_id": 62
+    "category_id": 62,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/98.jpg",
@@ -1335,7 +1903,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "98",
     "annotation_source": "visual_review",
-    "category_id": 2
+    "category_id": 2,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/99.jpg",
@@ -1350,7 +1919,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "99",
     "annotation_source": "visual_review",
-    "category_id": 57
+    "category_id": 57,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/100.jpg",
@@ -1363,7 +1933,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "100",
     "annotation_source": "visual_review",
-    "category_id": 3
+    "category_id": 3,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/101.jpg",
@@ -1378,7 +1949,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "101",
     "annotation_source": "visual_review",
-    "category_id": 60
+    "category_id": 60,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/102.jpg",
@@ -1392,7 +1964,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "102",
     "annotation_source": "visual_review",
-    "category_id": 63
+    "category_id": 63,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/103.jpg",
@@ -1405,7 +1978,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "103",
     "annotation_source": "visual_review",
-    "category_id": 49
+    "category_id": 49,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/104.jpg",
@@ -1417,7 +1991,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "104",
     "annotation_source": "visual_review",
-    "category_id": 45
+    "category_id": 45,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/105.jpg",
@@ -1430,7 +2005,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "105",
     "annotation_source": "visual_review",
-    "category_id": 64
+    "category_id": 64,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/106.jpg",
@@ -1445,7 +2021,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "106",
     "annotation_source": "visual_review",
-    "category_id": 32
+    "category_id": 32,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/107.jpg",
@@ -1457,7 +2034,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "107",
     "annotation_source": "visual_review",
-    "category_id": 43
+    "category_id": 43,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/108.jpg",
@@ -1471,7 +2049,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "108",
     "annotation_source": "visual_review",
-    "category_id": 11
+    "category_id": 11,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/109.jpg",
@@ -1486,7 +2065,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "109",
     "annotation_source": "visual_review",
-    "category_id": 65
+    "category_id": 65,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/110.jpg",
@@ -1500,7 +2080,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "110",
     "annotation_source": "visual_review",
-    "category_id": 42
+    "category_id": 42,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/111.jpg",
@@ -1515,7 +2096,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "111",
     "annotation_source": "visual_review",
-    "category_id": 41
+    "category_id": 41,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/112.jpg",
@@ -1528,7 +2110,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "112",
     "annotation_source": "visual_review",
-    "category_id": 0
+    "category_id": 0,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/113.jpg",
@@ -1541,7 +2124,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "113",
     "annotation_source": "visual_review",
-    "category_id": 66
+    "category_id": 66,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/114.jpg",
@@ -1553,7 +2137,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "114",
     "annotation_source": "visual_review",
-    "category_id": 42
+    "category_id": 42,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/115.jpg",
@@ -1566,7 +2151,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "115",
     "annotation_source": "visual_review",
-    "category_id": 9
+    "category_id": 9,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/116.jpg",
@@ -1580,7 +2166,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "116",
     "annotation_source": "visual_review",
-    "category_id": 39
+    "category_id": 39,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/117.jpg",
@@ -1593,7 +2180,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "117",
     "annotation_source": "visual_review",
-    "category_id": 67
+    "category_id": 67,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/118.jpg",
@@ -1608,7 +2196,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "118",
     "annotation_source": "visual_review",
-    "category_id": 59
+    "category_id": 59,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/119.jpg",
@@ -1622,7 +2211,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "119",
     "annotation_source": "visual_review",
-    "category_id": 68
+    "category_id": 68,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/120.jpg",
@@ -1637,7 +2227,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "120",
     "annotation_source": "visual_review",
-    "category_id": 63
+    "category_id": 63,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/121.jpg",
@@ -1649,7 +2240,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "121",
     "annotation_source": "visual_review",
-    "category_id": 59
+    "category_id": 59,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/122.jpg",
@@ -1661,7 +2253,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "122",
     "annotation_source": "visual_review",
-    "category_id": 57
+    "category_id": 57,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/123.jpg",
@@ -1676,7 +2269,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "123",
     "annotation_source": "visual_review",
-    "category_id": 40
+    "category_id": 40,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/124.jpg",
@@ -1688,7 +2282,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "124",
     "annotation_source": "visual_review",
-    "category_id": 40
+    "category_id": 40,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/125.jpg",
@@ -1700,7 +2295,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "125",
     "annotation_source": "visual_review",
-    "category_id": 36
+    "category_id": 36,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/126.jpg",
@@ -1714,7 +2310,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "126",
     "annotation_source": "visual_review",
-    "category_id": 4
+    "category_id": 4,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/127.jpg",
@@ -1728,7 +2325,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "127",
     "annotation_source": "visual_review",
-    "category_id": 63
+    "category_id": 63,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/128.jpg",
@@ -1743,7 +2341,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "128",
     "annotation_source": "visual_review",
-    "category_id": 13
+    "category_id": 13,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/129.jpg",
@@ -1756,7 +2355,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "129",
     "annotation_source": "visual_review",
-    "category_id": 35
+    "category_id": 35,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/130.jpg",
@@ -1768,7 +2368,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "130",
     "annotation_source": "visual_review",
-    "category_id": 14
+    "category_id": 14,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/131.jpg",
@@ -1783,7 +2384,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "131",
     "annotation_source": "visual_review",
-    "category_id": 46
+    "category_id": 46,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/132.jpg",
@@ -1797,7 +2399,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "132",
     "annotation_source": "visual_review",
-    "category_id": 39
+    "category_id": 39,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/133.jpg",
@@ -1810,7 +2413,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "133",
     "annotation_source": "visual_review",
-    "category_id": 58
+    "category_id": 58,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/134.jpg",
@@ -1825,7 +2429,8 @@
     "challenge_id": "134",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/48/hint_48_134.jpg",
-    "category_id": 48
+    "category_id": 48,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/135.jpg",
@@ -1841,7 +2446,8 @@
     "challenge_id": "135",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/52/hint_52_135.jpg",
-    "category_id": 52
+    "category_id": 52,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/136.jpg",
@@ -1856,7 +2462,8 @@
     "challenge_id": "136",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/45/hint_45_136.jpg",
-    "category_id": 45
+    "category_id": 45,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/137.jpg",
@@ -1871,7 +2478,8 @@
     "challenge_id": "137",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/69/hint_69_137.jpg",
-    "category_id": 69
+    "category_id": 69,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/138.jpg",
@@ -1885,7 +2493,8 @@
     "challenge_id": "138",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/51/hint_51_138.jpg",
-    "category_id": 51
+    "category_id": 51,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/139.jpg",
@@ -1900,7 +2509,8 @@
     "challenge_id": "139",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/70/hint_70_139.jpg",
-    "category_id": 70
+    "category_id": 70,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/140.jpg",
@@ -1914,7 +2524,8 @@
     "challenge_id": "140",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/31/hint_31_140.jpg",
-    "category_id": 31
+    "category_id": 31,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/141.jpg",
@@ -1927,7 +2538,8 @@
     "challenge_id": "141",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/38/hint_38_141.jpg",
-    "category_id": 38
+    "category_id": 38,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/142.jpg",
@@ -1941,7 +2553,8 @@
     "challenge_id": "142",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/47/hint_47_142.jpg",
-    "category_id": 47
+    "category_id": 47,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/143.jpg",
@@ -1957,7 +2570,8 @@
     "challenge_id": "143",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/59/hint_59_143.jpg",
-    "category_id": 59
+    "category_id": 59,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/144.jpg",
@@ -1972,7 +2586,8 @@
     "challenge_id": "144",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/30/hint_30_144.jpg",
-    "category_id": 30
+    "category_id": 30,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/145.jpg",
@@ -1987,7 +2602,8 @@
     "challenge_id": "145",
     "annotation_source": "audit_corrected",
     "hint_file": "annoted/71/hint_71_145.jpg",
-    "category_id": 71
+    "category_id": 71,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/146.jpg",
@@ -2001,7 +2617,8 @@
     "challenge_id": "146",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/17/hint_17_146.jpg",
-    "category_id": 17
+    "category_id": 17,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/147.jpg",
@@ -2017,7 +2634,8 @@
     "challenge_id": "147",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/66/hint_66_147.jpg",
-    "category_id": 66
+    "category_id": 66,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/148.jpg",
@@ -2032,7 +2650,8 @@
     "challenge_id": "148",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/15/hint_15_148.jpg",
-    "category_id": 15
+    "category_id": 15,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/149.jpg",
@@ -2045,7 +2664,8 @@
     "challenge_id": "149",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/33/hint_33_149.jpg",
-    "category_id": 33
+    "category_id": 33,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/150.jpg",
@@ -2060,7 +2680,8 @@
     "challenge_id": "150",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/61/hint_61_150.jpg",
-    "category_id": 61
+    "category_id": 61,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/151.jpg",
@@ -2073,7 +2694,8 @@
     "challenge_id": "151",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/20/hint_20_151.jpg",
-    "category_id": 20
+    "category_id": 20,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/152.jpg",
@@ -2087,7 +2709,8 @@
     "challenge_id": "152",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/47/hint_47_152.jpg",
-    "category_id": 47
+    "category_id": 47,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/153.jpg",
@@ -2103,7 +2726,8 @@
     "challenge_id": "153",
     "annotation_source": "audit_corrected",
     "hint_file": "annoted/0/hint_0_153.jpg",
-    "category_id": 0
+    "category_id": 0,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/154.jpg",
@@ -2118,7 +2742,8 @@
     "challenge_id": "154",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/39/hint_39_154.jpg",
-    "category_id": 39
+    "category_id": 39,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/155.jpg",
@@ -2134,7 +2759,8 @@
     "challenge_id": "155",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/33/hint_33_155.jpg",
-    "category_id": 33
+    "category_id": 33,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/156.jpg",
@@ -2148,7 +2774,8 @@
     "challenge_id": "156",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/60/hint_60_156.jpg",
-    "category_id": 60
+    "category_id": 60,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/157.jpg",
@@ -2163,7 +2790,8 @@
     "challenge_id": "157",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/21/hint_21_157.jpg",
-    "category_id": 21
+    "category_id": 21,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/158.jpg",
@@ -2176,7 +2804,8 @@
     "challenge_id": "158",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/72/hint_72_158.jpg",
-    "category_id": 72
+    "category_id": 72,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/159.jpg",
@@ -2192,7 +2821,8 @@
     "challenge_id": "159",
     "annotation_source": "audit_corrected",
     "hint_file": "annoted/73/hint_73_159.jpg",
-    "category_id": 73
+    "category_id": 73,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/160.jpg",
@@ -2205,7 +2835,8 @@
     "challenge_id": "160",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/41/hint_41_160.jpg",
-    "category_id": 41
+    "category_id": 41,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/161.jpg",
@@ -2220,7 +2851,8 @@
     "challenge_id": "161",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/70/hint_70_161.jpg",
-    "category_id": 70
+    "category_id": 70,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/162.jpg",
@@ -2236,7 +2868,8 @@
     "challenge_id": "162",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/70/hint_70_162.jpg",
-    "category_id": 70
+    "category_id": 70,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/163.jpg",
@@ -2252,7 +2885,8 @@
     "challenge_id": "163",
     "annotation_source": "audit_corrected",
     "hint_file": "annoted/57/hint_57_163.jpg",
-    "category_id": 57
+    "category_id": 57,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/164.jpg",
@@ -2265,7 +2899,8 @@
     "challenge_id": "164",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/74/hint_74_164.jpg",
-    "category_id": 74
+    "category_id": 74,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/165.jpg",
@@ -2281,7 +2916,8 @@
     "challenge_id": "165",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/21/hint_21_165.jpg",
-    "category_id": 21
+    "category_id": 21,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/166.jpg",
@@ -2295,7 +2931,8 @@
     "challenge_id": "166",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/7/hint_7_166.jpg",
-    "category_id": 7
+    "category_id": 7,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/167.jpg",
@@ -2310,7 +2947,8 @@
     "challenge_id": "167",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/26/hint_26_167.jpg",
-    "category_id": 26
+    "category_id": 26,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/168.jpg",
@@ -2324,7 +2962,8 @@
     "challenge_id": "168",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/8/hint_8_168.jpg",
-    "category_id": 8
+    "category_id": 8,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/169.jpg",
@@ -2338,7 +2977,8 @@
     "challenge_id": "169",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/11/hint_11_169.jpg",
-    "category_id": 11
+    "category_id": 11,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/170.jpg",
@@ -2351,7 +2991,8 @@
     "challenge_id": "170",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/29/hint_29_170.jpg",
-    "category_id": 29
+    "category_id": 29,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/171.jpg",
@@ -2366,7 +3007,8 @@
     "challenge_id": "171",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/49/hint_49_171.jpg",
-    "category_id": 49
+    "category_id": 49,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/172.jpg",
@@ -2382,7 +3024,8 @@
     "challenge_id": "172",
     "annotation_source": "audit_corrected",
     "hint_file": "annoted/9/hint_9_172.jpg",
-    "category_id": 9
+    "category_id": 9,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/173.jpg",
@@ -2397,7 +3040,8 @@
     "challenge_id": "173",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/75/hint_75_173.jpg",
-    "category_id": 75
+    "category_id": 75,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/174.jpg",
@@ -2411,7 +3055,8 @@
     "challenge_id": "174",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/72/hint_72_174.jpg",
-    "category_id": 72
+    "category_id": 72,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/175.jpg",
@@ -2424,7 +3069,8 @@
     "challenge_id": "175",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/76/hint_76_175.jpg",
-    "category_id": 76
+    "category_id": 76,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/176.jpg",
@@ -2437,7 +3083,8 @@
     "challenge_id": "176",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/19/hint_19_176.jpg",
-    "category_id": 19
+    "category_id": 19,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/177.jpg",
@@ -2450,7 +3097,8 @@
     "challenge_id": "177",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/24/hint_24_177.jpg",
-    "category_id": 24
+    "category_id": 24,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/178.jpg",
@@ -2466,7 +3114,8 @@
     "challenge_id": "178",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/14/hint_14_178.jpg",
-    "category_id": 14
+    "category_id": 14,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/179.jpg",
@@ -2482,7 +3131,8 @@
     "challenge_id": "179",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/45/hint_45_179.jpg",
-    "category_id": 45
+    "category_id": 45,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/180.jpg",
@@ -2496,7 +3146,8 @@
     "challenge_id": "180",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/77/hint_77_180.jpg",
-    "category_id": 77
+    "category_id": 77,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/181.jpg",
@@ -2512,7 +3163,8 @@
     "challenge_id": "181",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/78/hint_78_181.jpg",
-    "category_id": 78
+    "category_id": 78,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/182.jpg",
@@ -2525,7 +3177,8 @@
     "challenge_id": "182",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/25/hint_25_182.jpg",
-    "category_id": 25
+    "category_id": 25,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/183.jpg",
@@ -2539,7 +3192,8 @@
     "challenge_id": "183",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/44/hint_44_183.jpg",
-    "category_id": 44
+    "category_id": 44,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/184.jpg",
@@ -2552,7 +3206,8 @@
     "challenge_id": "184",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/18/hint_18_184.jpg",
-    "category_id": 18
+    "category_id": 18,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/185.jpg",
@@ -2566,7 +3221,8 @@
     "challenge_id": "185",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/62/hint_62_185.jpg",
-    "category_id": 62
+    "category_id": 62,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/186.jpg",
@@ -2579,7 +3235,8 @@
     "challenge_id": "186",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/50/hint_50_186.jpg",
-    "category_id": 50
+    "category_id": 50,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/187.jpg",
@@ -2595,7 +3252,8 @@
     "challenge_id": "187",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/52/hint_52_187.jpg",
-    "category_id": 52
+    "category_id": 52,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/188.jpg",
@@ -2608,7 +3266,8 @@
     "challenge_id": "188",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/79/hint_79_188.jpg",
-    "category_id": 79
+    "category_id": 79,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/189.jpg",
@@ -2624,7 +3283,8 @@
     "challenge_id": "189",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/26/hint_26_189.jpg",
-    "category_id": 26
+    "category_id": 26,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/190.jpg",
@@ -2637,7 +3297,8 @@
     "challenge_id": "190",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/68/hint_68_190.jpg",
-    "category_id": 68
+    "category_id": 68,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/191.jpg",
@@ -2652,7 +3313,8 @@
     "challenge_id": "191",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/70/hint_70_191.jpg",
-    "category_id": 70
+    "category_id": 70,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/192.jpg",
@@ -2665,7 +3327,8 @@
     "challenge_id": "192",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/57/hint_57_192.jpg",
-    "category_id": 57
+    "category_id": 57,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/193.jpg",
@@ -2681,7 +3344,8 @@
     "challenge_id": "193",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/54/hint_54_193.jpg",
-    "category_id": 54
+    "category_id": 54,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/194.jpg",
@@ -2697,7 +3361,8 @@
     "challenge_id": "194",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/75/hint_75_194.jpg",
-    "category_id": 75
+    "category_id": 75,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/195.jpg",
@@ -2712,7 +3377,8 @@
     "challenge_id": "195",
     "annotation_source": "audit_corrected",
     "hint_file": "annoted/13/hint_13_195.jpg",
-    "category_id": 13
+    "category_id": 13,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/196.jpg",
@@ -2727,7 +3393,8 @@
     "challenge_id": "196",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/35/hint_35_196.jpg",
-    "category_id": 35
+    "category_id": 35,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/197.jpg",
@@ -2742,7 +3409,8 @@
     "challenge_id": "197",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/24/hint_24_197.jpg",
-    "category_id": 24
+    "category_id": 24,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/198.jpg",
@@ -2757,7 +3425,8 @@
     "challenge_id": "198",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/47/hint_47_198.jpg",
-    "category_id": 47
+    "category_id": 47,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/199.jpg",
@@ -2772,7 +3441,8 @@
     "challenge_id": "199",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/80/hint_80_199.jpg",
-    "category_id": 80
+    "category_id": 80,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/200.jpg",
@@ -2787,7 +3457,8 @@
     "challenge_id": "200",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/57/hint_57_200.jpg",
-    "category_id": 57
+    "category_id": 57,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/201.jpg",
@@ -2801,7 +3472,8 @@
     "challenge_id": "201",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/81/hint_81_201.jpg",
-    "category_id": 81
+    "category_id": 81,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/202.jpg",
@@ -2816,7 +3488,8 @@
     "challenge_id": "202",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/54/hint_54_202.jpg",
-    "category_id": 54
+    "category_id": 54,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/203.jpg",
@@ -2831,7 +3504,8 @@
     "challenge_id": "203",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/78/hint_78_203.jpg",
-    "category_id": 78
+    "category_id": 78,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/204.jpg",
@@ -2845,7 +3519,8 @@
     "challenge_id": "204",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/28/hint_28_204.jpg",
-    "category_id": 28
+    "category_id": 28,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/205.jpg",
@@ -2858,7 +3533,8 @@
     "challenge_id": "205",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/71/hint_71_205.jpg",
-    "category_id": 71
+    "category_id": 71,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/206.jpg",
@@ -2871,7 +3547,8 @@
     "challenge_id": "206",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/36/hint_36_206.jpg",
-    "category_id": 36
+    "category_id": 36,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/207.jpg",
@@ -2885,7 +3562,8 @@
     "challenge_id": "207",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/17/hint_17_207.jpg",
-    "category_id": 17
+    "category_id": 17,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/208.jpg",
@@ -2898,7 +3576,8 @@
     "challenge_id": "208",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/25/hint_25_208.jpg",
-    "category_id": 25
+    "category_id": 25,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/209.jpg",
@@ -2912,7 +3591,8 @@
     "challenge_id": "209",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/61/hint_61_209.jpg",
-    "category_id": 61
+    "category_id": 61,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/210.jpg",
@@ -2927,7 +3607,8 @@
     "challenge_id": "210",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/9/hint_9_210.jpg",
-    "category_id": 9
+    "category_id": 9,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/211.jpg",
@@ -2940,7 +3621,8 @@
     "challenge_id": "211",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/57/hint_57_211.jpg",
-    "category_id": 57
+    "category_id": 57,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/212.jpg",
@@ -2953,7 +3635,8 @@
     "challenge_id": "212",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/74/hint_74_212.jpg",
-    "category_id": 74
+    "category_id": 74,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/213.jpg",
@@ -2969,7 +3652,8 @@
     "challenge_id": "213",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/24/hint_24_213.jpg",
-    "category_id": 24
+    "category_id": 24,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/214.jpg",
@@ -2984,7 +3668,8 @@
     "challenge_id": "214",
     "annotation_source": "audit_corrected",
     "hint_file": "annoted/82/hint_82_214.jpg",
-    "category_id": 82
+    "category_id": 82,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/215.jpg",
@@ -2999,7 +3684,8 @@
     "challenge_id": "215",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/80/hint_80_215.jpg",
-    "category_id": 80
+    "category_id": 80,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/216.jpg",
@@ -3014,7 +3700,8 @@
     "challenge_id": "216",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/71/hint_71_216.jpg",
-    "category_id": 71
+    "category_id": 71,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/217.jpg",
@@ -3028,7 +3715,8 @@
     "challenge_id": "217",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/53/hint_53_217.jpg",
-    "category_id": 53
+    "category_id": 53,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/218.jpg",
@@ -3044,7 +3732,8 @@
     "challenge_id": "218",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/45/hint_45_218.jpg",
-    "category_id": 45
+    "category_id": 45,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/219.jpg",
@@ -3058,7 +3747,8 @@
     "challenge_id": "219",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/7/hint_7_219.jpg",
-    "category_id": 7
+    "category_id": 7,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/220.jpg",
@@ -3071,7 +3761,8 @@
     "challenge_id": "220",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/83/hint_83_220.jpg",
-    "category_id": 83
+    "category_id": 83,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/221.jpg",
@@ -3085,7 +3776,8 @@
     "challenge_id": "221",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/84/hint_84_221.jpg",
-    "category_id": 84
+    "category_id": 84,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/222.jpg",
@@ -3100,7 +3792,8 @@
     "challenge_id": "222",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/2/hint_2_222.jpg",
-    "category_id": 2
+    "category_id": 2,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/223.jpg",
@@ -3113,7 +3806,8 @@
     "challenge_id": "223",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/63/hint_63_223.jpg",
-    "category_id": 63
+    "category_id": 63,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/224.jpg",
@@ -3129,7 +3823,8 @@
     "challenge_id": "224",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/0/hint_0_224.jpg",
-    "category_id": 0
+    "category_id": 0,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/225.jpg",
@@ -3144,7 +3839,8 @@
     "challenge_id": "225",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/32/hint_32_225.jpg",
-    "category_id": 32
+    "category_id": 32,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/226.jpg",
@@ -3159,7 +3855,8 @@
     "challenge_id": "226",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/24/hint_24_226.jpg",
-    "category_id": 24
+    "category_id": 24,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/227.jpg",
@@ -3173,7 +3870,8 @@
     "challenge_id": "227",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/83/hint_83_227.jpg",
-    "category_id": 83
+    "category_id": 83,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/228.jpg",
@@ -3187,7 +3885,8 @@
     "challenge_id": "228",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/36/hint_36_228.jpg",
-    "category_id": 36
+    "category_id": 36,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/229.jpg",
@@ -3203,7 +3902,8 @@
     "challenge_id": "229",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/44/hint_44_229.jpg",
-    "category_id": 44
+    "category_id": 44,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/230.jpg",
@@ -3219,7 +3919,8 @@
     "challenge_id": "230",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/79/hint_79_230.jpg",
-    "category_id": 79
+    "category_id": 79,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/231.jpg",
@@ -3235,7 +3936,8 @@
     "challenge_id": "231",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/63/hint_63_231.jpg",
-    "category_id": 63
+    "category_id": 63,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/232.jpg",
@@ -3251,7 +3953,8 @@
     "challenge_id": "232",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/5/hint_5_232.jpg",
-    "category_id": 5
+    "category_id": 5,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/233.jpg",
@@ -3264,7 +3967,8 @@
     "challenge_id": "233",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/39/hint_39_233.jpg",
-    "category_id": 39
+    "category_id": 39,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/234.jpg",
@@ -3277,7 +3981,8 @@
     "challenge_id": "234",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/62/hint_62_234.jpg",
-    "category_id": 62
+    "category_id": 62,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/235.jpg",
@@ -3290,7 +3995,8 @@
     "challenge_id": "235",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/56/hint_56_235.jpg",
-    "category_id": 56
+    "category_id": 56,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/236.jpg",
@@ -3304,7 +4010,8 @@
     "challenge_id": "236",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/85/hint_85_236.jpg",
-    "category_id": 85
+    "category_id": 85,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/237.jpg",
@@ -3320,7 +4027,8 @@
     "challenge_id": "237",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/42/hint_42_237.jpg",
-    "category_id": 42
+    "category_id": 42,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/238.jpg",
@@ -3335,7 +4043,8 @@
     "challenge_id": "238",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/10/hint_10_238.jpg",
-    "category_id": 10
+    "category_id": 10,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/239.jpg",
@@ -3351,7 +4060,8 @@
     "challenge_id": "239",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/56/hint_56_239.jpg",
-    "category_id": 56
+    "category_id": 56,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/240.jpg",
@@ -3367,7 +4077,8 @@
     "challenge_id": "240",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/32/hint_32_240.jpg",
-    "category_id": 32
+    "category_id": 32,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/241.jpg",
@@ -3381,7 +4092,8 @@
     "challenge_id": "241",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/1/hint_1_241.jpg",
-    "category_id": 1
+    "category_id": 1,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/242.jpg",
@@ -3397,7 +4109,8 @@
     "challenge_id": "242",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/26/hint_26_242.jpg",
-    "category_id": 26
+    "category_id": 26,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/243.jpg",
@@ -3411,7 +4124,8 @@
     "challenge_id": "243",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/2/hint_2_243.jpg",
-    "category_id": 2
+    "category_id": 2,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/244.jpg",
@@ -3425,7 +4139,8 @@
     "challenge_id": "244",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/26/hint_26_244.jpg",
-    "category_id": 26
+    "category_id": 26,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/245.jpg",
@@ -3441,7 +4156,8 @@
     "challenge_id": "245",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/1/hint_1_245.jpg",
-    "category_id": 1
+    "category_id": 1,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/246.jpg",
@@ -3457,7 +4173,8 @@
     "challenge_id": "246",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/77/hint_77_246.jpg",
-    "category_id": 77
+    "category_id": 77,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/247.jpg",
@@ -3471,7 +4188,8 @@
     "challenge_id": "247",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/24/hint_24_247.jpg",
-    "category_id": 24
+    "category_id": 24,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/248.jpg",
@@ -3487,7 +4205,8 @@
     "challenge_id": "248",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/86/hint_86_248.jpg",
-    "category_id": 86
+    "category_id": 86,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/249.jpg",
@@ -3500,7 +4219,8 @@
     "challenge_id": "249",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/8/hint_8_249.jpg",
-    "category_id": 8
+    "category_id": 8,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/250.jpg",
@@ -3514,7 +4234,8 @@
     "challenge_id": "250",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/14/hint_14_250.jpg",
-    "category_id": 14
+    "category_id": 14,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/251.jpg",
@@ -3529,7 +4250,8 @@
     "challenge_id": "251",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/53/hint_53_251.jpg",
-    "category_id": 53
+    "category_id": 53,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/252.jpg",
@@ -3545,7 +4267,8 @@
     "challenge_id": "252",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/31/hint_31_252.jpg",
-    "category_id": 31
+    "category_id": 31,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/253.jpg",
@@ -3560,7 +4283,8 @@
     "challenge_id": "253",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/27/hint_27_253.jpg",
-    "category_id": 27
+    "category_id": 27,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/254.jpg",
@@ -3574,7 +4298,8 @@
     "challenge_id": "254",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/26/hint_26_254.jpg",
-    "category_id": 26
+    "category_id": 26,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/255.jpg",
@@ -3590,7 +4315,8 @@
     "challenge_id": "255",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/60/hint_60_255.jpg",
-    "category_id": 60
+    "category_id": 60,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/256.jpg",
@@ -3605,7 +4331,8 @@
     "challenge_id": "256",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/85/hint_85_256.jpg",
-    "category_id": 85
+    "category_id": 85,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/257.jpg",
@@ -3620,7 +4347,8 @@
     "challenge_id": "257",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/42/hint_42_257.jpg",
-    "category_id": 42
+    "category_id": 42,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/258.jpg",
@@ -3636,7 +4364,8 @@
     "challenge_id": "258",
     "annotation_source": "audit_corrected",
     "hint_file": "annoted/28/hint_28_258.jpg",
-    "category_id": 28
+    "category_id": 28,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/259.jpg",
@@ -3650,7 +4379,8 @@
     "challenge_id": "259",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/87/hint_87_259.jpg",
-    "category_id": 87
+    "category_id": 87,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/260.jpg",
@@ -3664,7 +4394,8 @@
     "challenge_id": "260",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/2/hint_2_260.jpg",
-    "category_id": 2
+    "category_id": 2,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/261.jpg",
@@ -3680,7 +4411,8 @@
     "challenge_id": "261",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/73/hint_73_261.jpg",
-    "category_id": 73
+    "category_id": 73,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/262.jpg",
@@ -3693,7 +4425,8 @@
     "challenge_id": "262",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/53/hint_53_262.jpg",
-    "category_id": 53
+    "category_id": 53,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/263.jpg",
@@ -3708,7 +4441,8 @@
     "challenge_id": "263",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/32/hint_32_263.jpg",
-    "category_id": 32
+    "category_id": 32,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/264.jpg",
@@ -3721,7 +4455,8 @@
     "challenge_id": "264",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/79/hint_79_264.jpg",
-    "category_id": 79
+    "category_id": 79,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/265.jpg",
@@ -3737,7 +4472,8 @@
     "challenge_id": "265",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/69/hint_69_265.jpg",
-    "category_id": 69
+    "category_id": 69,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/266.jpg",
@@ -3751,7 +4487,8 @@
     "challenge_id": "266",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/87/hint_87_266.jpg",
-    "category_id": 87
+    "category_id": 87,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/267.jpg",
@@ -3764,7 +4501,8 @@
     "challenge_id": "267",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/38/hint_38_267.jpg",
-    "category_id": 38
+    "category_id": 38,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/268.jpg",
@@ -3778,7 +4516,8 @@
     "challenge_id": "268",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/82/hint_82_268.jpg",
-    "category_id": 82
+    "category_id": 82,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/269.jpg",
@@ -3791,7 +4530,8 @@
     "challenge_id": "269",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/0/hint_0_269.jpg",
-    "category_id": 0
+    "category_id": 0,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/270.jpg",
@@ -3806,7 +4546,8 @@
     "challenge_id": "270",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/55/hint_55_270.jpg",
-    "category_id": 55
+    "category_id": 55,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/271.jpg",
@@ -3819,7 +4560,8 @@
     "challenge_id": "271",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/49/hint_49_271.jpg",
-    "category_id": 49
+    "category_id": 49,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/272.jpg",
@@ -3832,7 +4574,8 @@
     "challenge_id": "272",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/18/hint_18_272.jpg",
-    "category_id": 18
+    "category_id": 18,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/273.jpg",
@@ -3845,7 +4588,8 @@
     "challenge_id": "273",
     "annotation_source": "audit_corrected",
     "hint_file": "annoted/65/hint_65_273.jpg",
-    "category_id": 65
+    "category_id": 65,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/274.jpg",
@@ -3860,7 +4604,8 @@
     "challenge_id": "274",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/19/hint_19_274.jpg",
-    "category_id": 19
+    "category_id": 19,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/275.jpg",
@@ -3874,7 +4619,8 @@
     "challenge_id": "275",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/88/hint_88_275.jpg",
-    "category_id": 88
+    "category_id": 88,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/276.jpg",
@@ -3889,7 +4635,8 @@
     "challenge_id": "276",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/24/hint_24_276.jpg",
-    "category_id": 24
+    "category_id": 24,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/277.jpg",
@@ -3905,7 +4652,8 @@
     "challenge_id": "277",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/0/hint_0_277.jpg",
-    "category_id": 0
+    "category_id": 0,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/278.jpg",
@@ -3921,7 +4669,8 @@
     "challenge_id": "278",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/60/hint_60_278.jpg",
-    "category_id": 60
+    "category_id": 60,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/279.jpg",
@@ -3936,7 +4685,8 @@
     "challenge_id": "279",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/89/hint_89_279.jpg",
-    "category_id": 89
+    "category_id": 89,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/280.jpg",
@@ -3952,7 +4702,8 @@
     "challenge_id": "280",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/25/hint_25_280.jpg",
-    "category_id": 25
+    "category_id": 25,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/281.jpg",
@@ -3966,7 +4717,8 @@
     "challenge_id": "281",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/0/hint_0_281.jpg",
-    "category_id": 0
+    "category_id": 0,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/282.jpg",
@@ -3980,7 +4732,8 @@
     "challenge_id": "282",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/25/hint_25_282.jpg",
-    "category_id": 25
+    "category_id": 25,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/283.jpg",
@@ -3996,7 +4749,8 @@
     "challenge_id": "283",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/59/hint_59_283.jpg",
-    "category_id": 59
+    "category_id": 59,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/284.jpg",
@@ -4012,7 +4766,8 @@
     "challenge_id": "284",
     "annotation_source": "audit_corrected",
     "hint_file": "annoted/39/hint_39_284.jpg",
-    "category_id": 39
+    "category_id": 39,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/285.jpg",
@@ -4028,7 +4783,8 @@
     "challenge_id": "285",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/53/hint_53_285.jpg",
-    "category_id": 53
+    "category_id": 53,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/286.jpg",
@@ -4044,7 +4800,8 @@
     "challenge_id": "286",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/48/hint_48_286.jpg",
-    "category_id": 48
+    "category_id": 48,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/287.jpg",
@@ -4058,7 +4815,8 @@
     "challenge_id": "287",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/41/hint_41_287.jpg",
-    "category_id": 41
+    "category_id": 41,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/288.jpg",
@@ -4074,7 +4832,8 @@
     "challenge_id": "288",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/34/hint_34_288.jpg",
-    "category_id": 34
+    "category_id": 34,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/289.jpg",
@@ -4089,7 +4848,8 @@
     "challenge_id": "289",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/24/hint_24_289.jpg",
-    "category_id": 24
+    "category_id": 24,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/290.jpg",
@@ -4104,7 +4864,8 @@
     "challenge_id": "290",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/21/hint_21_290.jpg",
-    "category_id": 21
+    "category_id": 21,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/291.jpg",
@@ -4119,7 +4880,8 @@
     "challenge_id": "291",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/36/hint_36_291.jpg",
-    "category_id": 36
+    "category_id": 36,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/292.jpg",
@@ -4134,7 +4896,8 @@
     "challenge_id": "292",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/17/hint_17_292.jpg",
-    "category_id": 17
+    "category_id": 17,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/293.jpg",
@@ -4150,7 +4913,8 @@
     "challenge_id": "293",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/33/hint_33_293.jpg",
-    "category_id": 33
+    "category_id": 33,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/294.jpg",
@@ -4165,7 +4929,8 @@
     "challenge_id": "294",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/64/hint_64_294.jpg",
-    "category_id": 64
+    "category_id": 64,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/295.jpg",
@@ -4178,7 +4943,8 @@
     "challenge_id": "295",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/9/hint_9_295.jpg",
-    "category_id": 9
+    "category_id": 9,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/296.jpg",
@@ -4193,7 +4959,8 @@
     "challenge_id": "296",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/75/hint_75_296.jpg",
-    "category_id": 75
+    "category_id": 75,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/297.jpg",
@@ -4208,7 +4975,8 @@
     "challenge_id": "297",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/25/hint_25_297.jpg",
-    "category_id": 25
+    "category_id": 25,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/298.jpg",
@@ -4224,7 +4992,8 @@
     "challenge_id": "298",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/51/hint_51_298.jpg",
-    "category_id": 51
+    "category_id": 51,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/299.jpg",
@@ -4239,7 +5008,8 @@
     "challenge_id": "299",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/70/hint_70_299.jpg",
-    "category_id": 70
+    "category_id": 70,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/300.jpg",
@@ -4254,7 +5024,8 @@
     "challenge_id": "300",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/6/hint_6_300.jpg",
-    "category_id": 6
+    "category_id": 6,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/301.jpg",
@@ -4268,7 +5039,8 @@
     "challenge_id": "301",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/38/hint_38_301.jpg",
-    "category_id": 38
+    "category_id": 38,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/302.jpg",
@@ -4282,7 +5054,8 @@
     "challenge_id": "302",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/56/hint_56_302.jpg",
-    "category_id": 56
+    "category_id": 56,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/303.jpg",
@@ -4297,7 +5070,8 @@
     "challenge_id": "303",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/88/hint_88_303.jpg",
-    "category_id": 88
+    "category_id": 88,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/304.jpg",
@@ -4311,7 +5085,8 @@
     "challenge_id": "304",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/24/hint_24_304.jpg",
-    "category_id": 24
+    "category_id": 24,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/305.jpg",
@@ -4327,7 +5102,8 @@
     "challenge_id": "305",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/74/hint_74_305.jpg",
-    "category_id": 74
+    "category_id": 74,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/306.jpg",
@@ -4343,7 +5119,8 @@
     "challenge_id": "306",
     "annotation_source": "audit_corrected",
     "hint_file": "annoted/13/hint_13_306.jpg",
-    "category_id": 13
+    "category_id": 13,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/307.jpg",
@@ -4359,7 +5136,8 @@
     "challenge_id": "307",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/28/hint_28_307.jpg",
-    "category_id": 28
+    "category_id": 28,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/308.jpg",
@@ -4373,7 +5151,8 @@
     "challenge_id": "308",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/65/hint_65_308.jpg",
-    "category_id": 65
+    "category_id": 65,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/309.jpg",
@@ -4388,7 +5167,8 @@
     "challenge_id": "309",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/84/hint_84_309.jpg",
-    "category_id": 84
+    "category_id": 84,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/310.jpg",
@@ -4401,7 +5181,8 @@
     "challenge_id": "310",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/78/hint_78_310.jpg",
-    "category_id": 78
+    "category_id": 78,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/311.jpg",
@@ -4416,7 +5197,8 @@
     "challenge_id": "311",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/88/hint_88_311.jpg",
-    "category_id": 88
+    "category_id": 88,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/312.jpg",
@@ -4431,7 +5213,8 @@
     "challenge_id": "312",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/74/hint_74_312.jpg",
-    "category_id": 74
+    "category_id": 74,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/313.jpg",
@@ -4446,7 +5229,8 @@
     "challenge_id": "313",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/37/hint_37_313.jpg",
-    "category_id": 37
+    "category_id": 37,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/314.jpg",
@@ -4462,7 +5246,8 @@
     "challenge_id": "314",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/0/hint_0_314.jpg",
-    "category_id": 0
+    "category_id": 0,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/315.jpg",
@@ -4478,7 +5263,8 @@
     "challenge_id": "315",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/12/hint_12_315.jpg",
-    "category_id": 12
+    "category_id": 12,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/316.jpg",
@@ -4492,7 +5278,8 @@
     "challenge_id": "316",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/19/hint_19_316.jpg",
-    "category_id": 19
+    "category_id": 19,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/317.jpg",
@@ -4506,7 +5293,8 @@
     "challenge_id": "317",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/9/hint_9_317.jpg",
-    "category_id": 9
+    "category_id": 9,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/318.jpg",
@@ -4522,7 +5310,8 @@
     "challenge_id": "318",
     "annotation_source": "audit_corrected",
     "hint_file": "annoted/72/hint_72_318.jpg",
-    "category_id": 72
+    "category_id": 72,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/319.jpg",
@@ -4538,7 +5327,8 @@
     "challenge_id": "319",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/3/hint_3_319.jpg",
-    "category_id": 3
+    "category_id": 3,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/320.jpg",
@@ -4553,7 +5343,8 @@
     "challenge_id": "320",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/78/hint_78_320.jpg",
-    "category_id": 78
+    "category_id": 78,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/321.jpg",
@@ -4568,7 +5359,8 @@
     "challenge_id": "321",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/55/hint_55_321.jpg",
-    "category_id": 55
+    "category_id": 55,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/322.jpg",
@@ -4584,7 +5376,8 @@
     "challenge_id": "322",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/55/hint_55_322.jpg",
-    "category_id": 55
+    "category_id": 55,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/323.jpg",
@@ -4598,7 +5391,8 @@
     "challenge_id": "323",
     "annotation_source": "visual_review",
     "hint_file": "annoted/8/hint_8_323.jpg",
-    "category_id": 8
+    "category_id": 8,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/324.jpg",
@@ -4613,7 +5407,8 @@
     "challenge_id": "324",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/22/hint_22_324.jpg",
-    "category_id": 22
+    "category_id": 22,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/325.jpg",
@@ -4628,7 +5423,8 @@
     "challenge_id": "325",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/86/hint_86_325.jpg",
-    "category_id": 86
+    "category_id": 86,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/326.jpg",
@@ -4641,7 +5437,8 @@
     "challenge_id": "326",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/66/hint_66_326.jpg",
-    "category_id": 66
+    "category_id": 66,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/327.jpg",
@@ -4656,7 +5453,8 @@
     "challenge_id": "327",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/63/hint_63_327.jpg",
-    "category_id": 63
+    "category_id": 63,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/328.jpg",
@@ -4669,7 +5467,8 @@
     "challenge_id": "328",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/71/hint_71_328.jpg",
-    "category_id": 71
+    "category_id": 71,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/329.jpg",
@@ -4685,7 +5484,8 @@
     "challenge_id": "329",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/2/hint_2_329.jpg",
-    "category_id": 2
+    "category_id": 2,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/330.jpg",
@@ -4701,7 +5501,8 @@
     "challenge_id": "330",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/30/hint_30_330.jpg",
-    "category_id": 30
+    "category_id": 30,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/331.jpg",
@@ -4717,7 +5518,8 @@
     "challenge_id": "331",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/24/hint_24_331.jpg",
-    "category_id": 24
+    "category_id": 24,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/332.jpg",
@@ -4733,7 +5535,8 @@
     "challenge_id": "332",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/41/hint_41_332.jpg",
-    "category_id": 41
+    "category_id": 41,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/333.jpg",
@@ -4748,7 +5551,8 @@
     "challenge_id": "333",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/75/hint_75_333.jpg",
-    "category_id": 75
+    "category_id": 75,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/334.jpg",
@@ -4762,7 +5566,8 @@
     "challenge_id": "334",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/68/hint_68_334.jpg",
-    "category_id": 68
+    "category_id": 68,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/335.jpg",
@@ -4775,7 +5580,8 @@
     "challenge_id": "335",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/7/hint_7_335.jpg",
-    "category_id": 7
+    "category_id": 7,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/336.jpg",
@@ -4788,7 +5594,8 @@
     "challenge_id": "336",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/60/hint_60_336.jpg",
-    "category_id": 60
+    "category_id": 60,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/337.jpg",
@@ -4803,7 +5610,8 @@
     "challenge_id": "337",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/11/hint_11_337.jpg",
-    "category_id": 11
+    "category_id": 11,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/338.jpg",
@@ -4819,7 +5627,8 @@
     "challenge_id": "338",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/54/hint_54_338.jpg",
-    "category_id": 54
+    "category_id": 54,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/339.jpg",
@@ -4833,7 +5642,8 @@
     "challenge_id": "339",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/16/hint_16_339.jpg",
-    "category_id": 16
+    "category_id": 16,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/340.jpg",
@@ -4849,7 +5659,8 @@
     "challenge_id": "340",
     "annotation_source": "visual_review",
     "hint_file": "annoted/1/hint_1_340.jpg",
-    "category_id": 1
+    "category_id": 1,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/341.jpg",
@@ -4863,7 +5674,8 @@
     "challenge_id": "341",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/18/hint_18_341.jpg",
-    "category_id": 18
+    "category_id": 18,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/342.jpg",
@@ -4876,7 +5688,8 @@
     "challenge_id": "342",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/66/hint_66_342.jpg",
-    "category_id": 66
+    "category_id": 66,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/343.jpg",
@@ -4890,7 +5703,8 @@
     "challenge_id": "343",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/16/hint_16_343.jpg",
-    "category_id": 16
+    "category_id": 16,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/344.jpg",
@@ -4903,7 +5717,8 @@
     "challenge_id": "344",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/16/hint_16_344.jpg",
-    "category_id": 16
+    "category_id": 16,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/345.jpg",
@@ -4919,7 +5734,8 @@
     "challenge_id": "345",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/71/hint_71_345.jpg",
-    "category_id": 71
+    "category_id": 71,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/346.jpg",
@@ -4933,7 +5749,8 @@
     "challenge_id": "346",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/75/hint_75_346.jpg",
-    "category_id": 75
+    "category_id": 75,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/347.jpg",
@@ -4947,7 +5764,8 @@
     "challenge_id": "347",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/14/hint_14_347.jpg",
-    "category_id": 14
+    "category_id": 14,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/348.jpg",
@@ -4961,7 +5779,8 @@
     "challenge_id": "348",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/12/hint_12_348.jpg",
-    "category_id": 12
+    "category_id": 12,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/349.jpg",
@@ -4976,7 +5795,8 @@
     "challenge_id": "349",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/42/hint_42_349.jpg",
-    "category_id": 42
+    "category_id": 42,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/350.jpg",
@@ -4992,7 +5812,8 @@
     "challenge_id": "350",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/85/hint_85_350.jpg",
-    "category_id": 85
+    "category_id": 85,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/351.jpg",
@@ -5007,7 +5828,8 @@
     "challenge_id": "351",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/60/hint_60_351.jpg",
-    "category_id": 60
+    "category_id": 60,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/352.jpg",
@@ -5022,7 +5844,8 @@
     "challenge_id": "352",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/46/hint_46_352.jpg",
-    "category_id": 46
+    "category_id": 46,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/353.jpg",
@@ -5038,7 +5861,8 @@
     "challenge_id": "353",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/1/hint_1_353.jpg",
-    "category_id": 1
+    "category_id": 1,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/354.jpg",
@@ -5054,7 +5878,8 @@
     "challenge_id": "354",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/27/hint_27_354.jpg",
-    "category_id": 27
+    "category_id": 27,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/355.jpg",
@@ -5067,7 +5892,8 @@
     "challenge_id": "355",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/58/hint_58_355.jpg",
-    "category_id": 58
+    "category_id": 58,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/356.jpg",
@@ -5083,7 +5909,8 @@
     "challenge_id": "356",
     "annotation_source": "visual_review",
     "hint_file": "annoted/76/hint_76_356.jpg",
-    "category_id": 76
+    "category_id": 76,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/357.jpg",
@@ -5099,7 +5926,8 @@
     "challenge_id": "357",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/14/hint_14_357.jpg",
-    "category_id": 14
+    "category_id": 14,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/358.jpg",
@@ -5114,7 +5942,8 @@
     "challenge_id": "358",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/37/hint_37_358.jpg",
-    "category_id": 37
+    "category_id": 37,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/359.jpg",
@@ -5128,7 +5957,8 @@
     "challenge_id": "359",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/30/hint_30_359.jpg",
-    "category_id": 30
+    "category_id": 30,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/360.jpg",
@@ -5142,7 +5972,8 @@
     "challenge_id": "360",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/18/hint_18_360.jpg",
-    "category_id": 18
+    "category_id": 18,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/361.jpg",
@@ -5158,7 +5989,8 @@
     "challenge_id": "361",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/29/hint_29_361.jpg",
-    "category_id": 29
+    "category_id": 29,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/362.jpg",
@@ -5171,7 +6003,8 @@
     "challenge_id": "362",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/32/hint_32_362.jpg",
-    "category_id": 32
+    "category_id": 32,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/363.jpg",
@@ -5184,7 +6017,8 @@
     "challenge_id": "363",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/78/hint_78_363.jpg",
-    "category_id": 78
+    "category_id": 78,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/364.jpg",
@@ -5198,7 +6032,8 @@
     "challenge_id": "364",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/1/hint_1_364.jpg",
-    "category_id": 1
+    "category_id": 1,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/365.jpg",
@@ -5212,7 +6047,8 @@
     "challenge_id": "365",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/55/hint_55_365.jpg",
-    "category_id": 55
+    "category_id": 55,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/366.jpg",
@@ -5226,7 +6062,8 @@
     "challenge_id": "366",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/70/hint_70_366.jpg",
-    "category_id": 70
+    "category_id": 70,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/367.jpg",
@@ -5240,7 +6077,8 @@
     "challenge_id": "367",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/62/hint_62_367.jpg",
-    "category_id": 62
+    "category_id": 62,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/368.jpg",
@@ -5253,7 +6091,8 @@
     "challenge_id": "368",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/36/hint_36_368.jpg",
-    "category_id": 36
+    "category_id": 36,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/369.jpg",
@@ -5267,7 +6106,8 @@
     "challenge_id": "369",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/42/hint_42_369.jpg",
-    "category_id": 42
+    "category_id": 42,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/370.jpg",
@@ -5281,7 +6121,8 @@
     "challenge_id": "370",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/34/hint_34_370.jpg",
-    "category_id": 34
+    "category_id": 34,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/371.jpg",
@@ -5296,7 +6137,8 @@
     "challenge_id": "371",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/21/hint_21_371.jpg",
-    "category_id": 21
+    "category_id": 21,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/372.jpg",
@@ -5311,7 +6153,8 @@
     "challenge_id": "372",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/37/hint_37_372.jpg",
-    "category_id": 37
+    "category_id": 37,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/373.jpg",
@@ -5327,7 +6170,8 @@
     "challenge_id": "373",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/51/hint_51_373.jpg",
-    "category_id": 51
+    "category_id": 51,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/374.jpg",
@@ -5342,7 +6186,8 @@
     "challenge_id": "374",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/54/hint_54_374.jpg",
-    "category_id": 54
+    "category_id": 54,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/375.jpg",
@@ -5356,7 +6201,8 @@
     "challenge_id": "375",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/53/hint_53_375.jpg",
-    "category_id": 53
+    "category_id": 53,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/376.jpg",
@@ -5371,7 +6217,8 @@
     "challenge_id": "376",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/52/hint_52_376.jpg",
-    "category_id": 52
+    "category_id": 52,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/377.jpg",
@@ -5387,7 +6234,8 @@
     "challenge_id": "377",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/72/hint_72_377.jpg",
-    "category_id": 72
+    "category_id": 72,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/378.jpg",
@@ -5400,7 +6248,8 @@
     "challenge_id": "378",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/74/hint_74_378.jpg",
-    "category_id": 74
+    "category_id": 74,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/379.jpg",
@@ -5415,7 +6264,8 @@
     "challenge_id": "379",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/2/hint_2_379.jpg",
-    "category_id": 2
+    "category_id": 2,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/380.jpg",
@@ -5429,7 +6279,8 @@
     "challenge_id": "380",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/25/hint_25_380.jpg",
-    "category_id": 25
+    "category_id": 25,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/381.jpg",
@@ -5444,7 +6295,8 @@
     "challenge_id": "381",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/43/hint_43_381.jpg",
-    "category_id": 43
+    "category_id": 43,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/382.jpg",
@@ -5460,7 +6312,8 @@
     "challenge_id": "382",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/49/hint_49_382.jpg",
-    "category_id": 49
+    "category_id": 49,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/383.jpg",
@@ -5475,7 +6328,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "383",
     "annotation_source": "visual_review",
-    "category_id": 50
+    "category_id": 50,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/384.jpg",
@@ -5489,7 +6343,8 @@
     "challenge_id": "384",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/20/hint_20_384.jpg",
-    "category_id": 20
+    "category_id": 20,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/385.jpg",
@@ -5503,7 +6358,8 @@
     "challenge_id": "385",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/74/hint_74_385.jpg",
-    "category_id": 74
+    "category_id": 74,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/386.jpg",
@@ -5519,7 +6375,8 @@
     "challenge_id": "386",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/66/hint_66_386.jpg",
-    "category_id": 66
+    "category_id": 66,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/387.jpg",
@@ -5532,7 +6389,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "387",
     "annotation_source": "visual_review",
-    "category_id": 30
+    "category_id": 30,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/388.jpg",
@@ -5546,7 +6404,8 @@
     "challenge_id": "388",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/25/hint_25_388.jpg",
-    "category_id": 25
+    "category_id": 25,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/389.jpg",
@@ -5561,7 +6420,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "389",
     "annotation_source": "visual_review",
-    "category_id": 32
+    "category_id": 32,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/390.jpg",
@@ -5576,7 +6436,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "390",
     "annotation_source": "visual_review",
-    "category_id": 31
+    "category_id": 31,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/391.jpg",
@@ -5589,7 +6450,8 @@
     "challenge_id": "391",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/66/hint_66_391.jpg",
-    "category_id": 66
+    "category_id": 66,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/392.jpg",
@@ -5604,7 +6466,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "392",
     "annotation_source": "visual_review",
-    "category_id": 22
+    "category_id": 22,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/393.jpg",
@@ -5618,7 +6481,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "393",
     "annotation_source": "visual_review",
-    "category_id": 53
+    "category_id": 53,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/394.jpg",
@@ -5633,7 +6497,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "394",
     "annotation_source": "visual_review",
-    "category_id": 52
+    "category_id": 52,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/395.jpg",
@@ -5648,7 +6513,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "395",
     "annotation_source": "visual_review",
-    "category_id": 21
+    "category_id": 21,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/396.jpg",
@@ -5661,7 +6527,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "396",
     "annotation_source": "visual_review",
-    "category_id": 12
+    "category_id": 12,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/397.jpg",
@@ -5674,7 +6541,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "397",
     "annotation_source": "visual_review",
-    "category_id": 15
+    "category_id": 15,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/398.jpg",
@@ -5687,7 +6555,8 @@
     "challenge_id": "398",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/26/hint_26_398.jpg",
-    "category_id": 26
+    "category_id": 26,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/399.jpg",
@@ -5700,7 +6569,8 @@
     "challenge_id": "399",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/78/hint_78_399.jpg",
-    "category_id": 78
+    "category_id": 78,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/400.jpg",
@@ -5713,7 +6583,8 @@
     "challenge_id": "400",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/43/hint_43_400.jpg",
-    "category_id": 43
+    "category_id": 43,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/401.jpg",
@@ -5727,7 +6598,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "401",
     "annotation_source": "visual_review",
-    "category_id": 22
+    "category_id": 22,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/402.jpg",
@@ -5743,7 +6615,8 @@
     "challenge_id": "402",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/66/hint_66_402.jpg",
-    "category_id": 66
+    "category_id": 66,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/403.jpg",
@@ -5756,7 +6629,8 @@
     "challenge_id": "403",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/63/hint_63_403.jpg",
-    "category_id": 63
+    "category_id": 63,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/404.jpg",
@@ -5768,7 +6642,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "404",
     "annotation_source": "visual_review",
-    "category_id": 50
+    "category_id": 50,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/405.jpg",
@@ -5782,7 +6657,8 @@
     "challenge_id": "405",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/23/hint_23_405.jpg",
-    "category_id": 23
+    "category_id": 23,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/406.jpg",
@@ -5797,7 +6673,8 @@
     "challenge_id": "406",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/56/hint_56_406.jpg",
-    "category_id": 56
+    "category_id": 56,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/407.jpg",
@@ -5812,7 +6689,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "407",
     "annotation_source": "visual_review",
-    "category_id": 9
+    "category_id": 9,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/408.jpg",
@@ -5827,7 +6705,8 @@
     "challenge_id": "408",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/73/hint_73_408.jpg",
-    "category_id": 73
+    "category_id": 73,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/409.jpg",
@@ -5840,7 +6719,8 @@
     "challenge_id": "409",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/11/hint_11_409.jpg",
-    "category_id": 11
+    "category_id": 11,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/410.jpg",
@@ -5856,7 +6736,8 @@
     "challenge_id": "410",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/33/hint_33_410.jpg",
-    "category_id": 33
+    "category_id": 33,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/411.jpg",
@@ -5871,7 +6752,8 @@
     "challenge_id": "411",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/41/hint_41_411.jpg",
-    "category_id": 41
+    "category_id": 41,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/412.jpg",
@@ -5885,7 +6767,8 @@
     "challenge_id": "412",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/33/hint_33_412.jpg",
-    "category_id": 33
+    "category_id": 33,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/413.jpg",
@@ -5899,7 +6782,8 @@
     "challenge_id": "413",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/88/hint_88_413.jpg",
-    "category_id": 88
+    "category_id": 88,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/414.jpg",
@@ -5913,7 +6797,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "414",
     "annotation_source": "visual_review",
-    "category_id": 84
+    "category_id": 84,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/415.jpg",
@@ -5926,7 +6811,8 @@
     "challenge_id": "415",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/10/hint_10_415.jpg",
-    "category_id": 10
+    "category_id": 10,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/416.jpg",
@@ -5939,7 +6825,8 @@
     "challenge_id": "416",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/19/hint_19_416.jpg",
-    "category_id": 19
+    "category_id": 19,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/417.jpg",
@@ -5952,7 +6839,8 @@
     "challenge_id": "417",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/85/hint_85_417.jpg",
-    "category_id": 85
+    "category_id": 85,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/418.jpg",
@@ -5966,7 +6854,8 @@
     "challenge_id": "418",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/33/hint_33_418.jpg",
-    "category_id": 33
+    "category_id": 33,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/419.jpg",
@@ -5981,7 +6870,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "419",
     "annotation_source": "visual_review",
-    "category_id": 36
+    "category_id": 36,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/420.jpg",
@@ -5995,7 +6885,8 @@
     "challenge_id": "420",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/31/hint_31_420.jpg",
-    "category_id": 31
+    "category_id": 31,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/421.jpg",
@@ -6010,7 +6901,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "421",
     "annotation_source": "visual_review",
-    "category_id": 30
+    "category_id": 30,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/422.jpg",
@@ -6026,7 +6918,8 @@
     "challenge_id": "422",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/32/hint_32_422.jpg",
-    "category_id": 32
+    "category_id": 32,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/423.jpg",
@@ -6042,7 +6935,8 @@
     "challenge_id": "423",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/34/hint_34_423.jpg",
-    "category_id": 34
+    "category_id": 34,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/424.jpg",
@@ -6055,7 +6949,8 @@
     "challenge_id": "424",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/23/hint_23_424.jpg",
-    "category_id": 23
+    "category_id": 23,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/425.jpg",
@@ -6069,7 +6964,8 @@
     "challenge_id": "425",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/23/hint_23_425.jpg",
-    "category_id": 23
+    "category_id": 23,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/426.jpg",
@@ -6083,7 +6979,8 @@
     "challenge_id": "426",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/40/hint_40_426.jpg",
-    "category_id": 40
+    "category_id": 40,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/427.jpg",
@@ -6099,7 +6996,8 @@
     "challenge_id": "427",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/31/hint_31_427.jpg",
-    "category_id": 31
+    "category_id": 31,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/428.jpg",
@@ -6113,7 +7011,8 @@
     "challenge_id": "428",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/71/hint_71_428.jpg",
-    "category_id": 71
+    "category_id": 71,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/429.jpg",
@@ -6128,7 +7027,8 @@
     "challenge_id": "429",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/83/hint_83_429.jpg",
-    "category_id": 83
+    "category_id": 83,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/430.jpg",
@@ -6142,7 +7042,8 @@
     "challenge_id": "430",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/78/hint_78_430.jpg",
-    "category_id": 78
+    "category_id": 78,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/431.jpg",
@@ -6154,7 +7055,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "431",
     "annotation_source": "visual_review",
-    "category_id": 60
+    "category_id": 60,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/432.jpg",
@@ -6168,7 +7070,8 @@
     "challenge_id": "432",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/16/hint_16_432.jpg",
-    "category_id": 16
+    "category_id": 16,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/433.jpg",
@@ -6181,7 +7084,8 @@
     "challenge_id": "433",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/26/hint_26_433.jpg",
-    "category_id": 26
+    "category_id": 26,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/434.jpg",
@@ -6197,7 +7101,8 @@
     "challenge_id": "434",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/24/hint_24_434.jpg",
-    "category_id": 24
+    "category_id": 24,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/435.jpg",
@@ -6210,7 +7115,8 @@
     "challenge_id": "435",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/73/hint_73_435.jpg",
-    "category_id": 73
+    "category_id": 73,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/436.jpg",
@@ -6223,7 +7129,8 @@
     "challenge_id": "436",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/72/hint_72_436.jpg",
-    "category_id": 72
+    "category_id": 72,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/437.jpg",
@@ -6236,7 +7143,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "437",
     "annotation_source": "visual_review",
-    "category_id": 80
+    "category_id": 80,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/438.jpg",
@@ -6251,7 +7159,8 @@
     "challenge_id": "438",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/26/hint_26_438.jpg",
-    "category_id": 26
+    "category_id": 26,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/439.jpg",
@@ -6266,7 +7175,8 @@
     "challenge_id": "439",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/35/hint_35_439.jpg",
-    "category_id": 35
+    "category_id": 35,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/440.jpg",
@@ -6279,7 +7189,8 @@
     "challenge_id": "440",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/40/hint_40_440.jpg",
-    "category_id": 40
+    "category_id": 40,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/441.jpg",
@@ -6291,7 +7202,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "441",
     "annotation_source": "visual_review",
-    "category_id": 6
+    "category_id": 6,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/442.jpg",
@@ -6305,7 +7217,8 @@
     "challenge_id": "442",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/79/hint_79_442.jpg",
-    "category_id": 79
+    "category_id": 79,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/443.jpg",
@@ -6318,7 +7231,8 @@
     "challenge_id": "443",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/89/hint_89_443.jpg",
-    "category_id": 89
+    "category_id": 89,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/444.jpg",
@@ -6331,7 +7245,8 @@
     "challenge_id": "444",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/22/hint_22_444.jpg",
-    "category_id": 22
+    "category_id": 22,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/445.jpg",
@@ -6346,7 +7261,8 @@
     "challenge_id": "445",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/73/hint_73_445.jpg",
-    "category_id": 73
+    "category_id": 73,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/446.jpg",
@@ -6360,7 +7276,8 @@
     "challenge_id": "446",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/86/hint_86_446.jpg",
-    "category_id": 86
+    "category_id": 86,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/447.jpg",
@@ -6373,7 +7290,8 @@
     "challenge_id": "447",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/8/hint_8_447.jpg",
-    "category_id": 8
+    "category_id": 8,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/448.jpg",
@@ -6388,7 +7306,8 @@
     "challenge_id": "448",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/16/hint_16_448.jpg",
-    "category_id": 16
+    "category_id": 16,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/449.jpg",
@@ -6404,7 +7323,8 @@
     "challenge_id": "449",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/49/hint_49_449.jpg",
-    "category_id": 49
+    "category_id": 49,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/450.jpg",
@@ -6418,7 +7338,8 @@
     "challenge_id": "450",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/46/hint_46_450.jpg",
-    "category_id": 46
+    "category_id": 46,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/451.jpg",
@@ -6434,7 +7355,8 @@
     "challenge_id": "451",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/84/hint_84_451.jpg",
-    "category_id": 84
+    "category_id": 84,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/452.jpg",
@@ -6448,7 +7370,8 @@
     "challenge_id": "452",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/27/hint_27_452.jpg",
-    "category_id": 27
+    "category_id": 27,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/453.jpg",
@@ -6464,7 +7387,8 @@
     "challenge_id": "453",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/32/hint_32_453.jpg",
-    "category_id": 32
+    "category_id": 32,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/454.jpg",
@@ -6479,7 +7403,8 @@
     "challenge_id": "454",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/77/hint_77_454.jpg",
-    "category_id": 77
+    "category_id": 77,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/455.jpg",
@@ -6495,7 +7420,8 @@
     "challenge_id": "455",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/11/hint_11_455.jpg",
-    "category_id": 11
+    "category_id": 11,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/456.jpg",
@@ -6509,7 +7435,8 @@
     "challenge_id": "456",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/27/hint_27_456.jpg",
-    "category_id": 27
+    "category_id": 27,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/457.jpg",
@@ -6524,7 +7451,8 @@
     "challenge_id": "457",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/6/hint_6_457.jpg",
-    "category_id": 6
+    "category_id": 6,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/458.jpg",
@@ -6537,7 +7465,8 @@
     "challenge_id": "458",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/75/hint_75_458.jpg",
-    "category_id": 75
+    "category_id": 75,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/459.jpg",
@@ -6551,7 +7480,8 @@
     "challenge_id": "459",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/44/hint_44_459.jpg",
-    "category_id": 44
+    "category_id": 44,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/460.jpg",
@@ -6566,7 +7496,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "460",
     "annotation_source": "visual_review",
-    "category_id": 76
+    "category_id": 76,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/461.jpg",
@@ -6579,7 +7510,8 @@
     "challenge_id": "461",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/34/hint_34_461.jpg",
-    "category_id": 34
+    "category_id": 34,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/462.jpg",
@@ -6593,7 +7525,8 @@
     "challenge_id": "462",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/68/hint_68_462.jpg",
-    "category_id": 68
+    "category_id": 68,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/463.jpg",
@@ -6609,7 +7542,8 @@
     "challenge_id": "463",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/50/hint_50_463.jpg",
-    "category_id": 50
+    "category_id": 50,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/464.jpg",
@@ -6624,7 +7558,8 @@
     "challenge_id": "464",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/53/hint_53_464.jpg",
-    "category_id": 53
+    "category_id": 53,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/465.jpg",
@@ -6640,7 +7575,8 @@
     "challenge_id": "465",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/56/hint_56_465.jpg",
-    "category_id": 56
+    "category_id": 56,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/466.jpg",
@@ -6656,7 +7592,8 @@
     "challenge_id": "466",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/42/hint_42_466.jpg",
-    "category_id": 42
+    "category_id": 42,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/467.jpg",
@@ -6672,7 +7609,8 @@
     "challenge_id": "467",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/29/hint_29_467.jpg",
-    "category_id": 29
+    "category_id": 29,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/468.jpg",
@@ -6688,7 +7626,8 @@
     "challenge_id": "468",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/19/hint_19_468.jpg",
-    "category_id": 19
+    "category_id": 19,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/469.jpg",
@@ -6701,7 +7640,8 @@
     "challenge_id": "469",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/20/hint_20_469.jpg",
-    "category_id": 20
+    "category_id": 20,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/470.jpg",
@@ -6713,7 +7653,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "470",
     "annotation_source": "visual_review",
-    "category_id": 0
+    "category_id": 0,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/471.jpg",
@@ -6728,7 +7669,8 @@
     "challenge_id": "471",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/10/hint_10_471.jpg",
-    "category_id": 10
+    "category_id": 10,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/472.jpg",
@@ -6743,7 +7685,8 @@
     "challenge_id": "472",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/30/hint_30_472.jpg",
-    "category_id": 30
+    "category_id": 30,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/473.jpg",
@@ -6758,7 +7701,8 @@
     "challenge_id": "473",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/59/hint_59_473.jpg",
-    "category_id": 59
+    "category_id": 59,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/474.jpg",
@@ -6773,7 +7717,8 @@
     "challenge_id": "474",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/77/hint_77_474.jpg",
-    "category_id": 77
+    "category_id": 77,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/475.jpg",
@@ -6787,7 +7732,8 @@
     "challenge_id": "475",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/23/hint_23_475.jpg",
-    "category_id": 23
+    "category_id": 23,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/476.jpg",
@@ -6803,7 +7749,8 @@
     "challenge_id": "476",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/62/hint_62_476.jpg",
-    "category_id": 62
+    "category_id": 62,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/477.jpg",
@@ -6818,7 +7765,8 @@
     "challenge_id": "477",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/21/hint_21_477.jpg",
-    "category_id": 21
+    "category_id": 21,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/478.jpg",
@@ -6834,7 +7782,8 @@
     "challenge_id": "478",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/15/hint_15_478.jpg",
-    "category_id": 15
+    "category_id": 15,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/479.jpg",
@@ -6847,7 +7796,8 @@
     "challenge_id": "479",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/11/hint_11_479.jpg",
-    "category_id": 11
+    "category_id": 11,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/480.jpg",
@@ -6863,7 +7813,8 @@
     "challenge_id": "480",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/49/hint_49_480.jpg",
-    "category_id": 49
+    "category_id": 49,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/481.jpg",
@@ -6878,7 +7829,8 @@
     "challenge_id": "481",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/87/hint_87_481.jpg",
-    "category_id": 87
+    "category_id": 87,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/482.jpg",
@@ -6892,7 +7844,8 @@
     "challenge_id": "482",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/54/hint_54_482.jpg",
-    "category_id": 54
+    "category_id": 54,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/483.jpg",
@@ -6907,7 +7860,8 @@
     "challenge_id": "483",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/45/hint_45_483.jpg",
-    "category_id": 45
+    "category_id": 45,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/484.jpg",
@@ -6920,7 +7874,8 @@
     "challenge_id": "484",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/0/hint_0_484.jpg",
-    "category_id": 0
+    "category_id": 0,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/485.jpg",
@@ -6933,7 +7888,8 @@
     "challenge_id": "485",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/65/hint_65_485.jpg",
-    "category_id": 65
+    "category_id": 65,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/486.jpg",
@@ -6947,7 +7903,8 @@
     "challenge_id": "486",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/45/hint_45_486.jpg",
-    "category_id": 45
+    "category_id": 45,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/487.jpg",
@@ -6960,7 +7917,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "487",
     "annotation_source": "visual_review",
-    "category_id": 76
+    "category_id": 76,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/488.jpg",
@@ -6975,7 +7933,8 @@
     "challenge_id": "488",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/47/hint_47_488.jpg",
-    "category_id": 47
+    "category_id": 47,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/489.jpg",
@@ -6989,7 +7948,8 @@
     "challenge_id": "489",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/52/hint_52_489.jpg",
-    "category_id": 52
+    "category_id": 52,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/490.jpg",
@@ -7005,7 +7965,8 @@
     "challenge_id": "490",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/16/hint_16_490.jpg",
-    "category_id": 16
+    "category_id": 16,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/491.jpg",
@@ -7018,7 +7979,8 @@
     "challenge_id": "491",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/49/hint_49_491.jpg",
-    "category_id": 49
+    "category_id": 49,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/492.jpg",
@@ -7034,7 +7996,8 @@
     "challenge_id": "492",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/19/hint_19_492.jpg",
-    "category_id": 19
+    "category_id": 19,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/493.jpg",
@@ -7048,7 +8011,8 @@
     "challenge_id": "493",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/24/hint_24_493.jpg",
-    "category_id": 24
+    "category_id": 24,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/494.jpg",
@@ -7063,7 +8027,8 @@
     "challenge_id": "494",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/2/hint_2_494.jpg",
-    "category_id": 2
+    "category_id": 2,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/495.jpg",
@@ -7079,7 +8044,8 @@
     "challenge_id": "495",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/61/hint_61_495.jpg",
-    "category_id": 61
+    "category_id": 61,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/496.jpg",
@@ -7093,7 +8059,8 @@
     "challenge_id": "496",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/79/hint_79_496.jpg",
-    "category_id": 79
+    "category_id": 79,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/497.jpg",
@@ -7106,7 +8073,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "497",
     "annotation_source": "visual_review",
-    "category_id": 15
+    "category_id": 15,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/498.jpg",
@@ -7120,7 +8088,8 @@
     "challenge_id": "498",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/61/hint_61_498.jpg",
-    "category_id": 61
+    "category_id": 61,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/499.jpg",
@@ -7133,7 +8102,8 @@
     "challenge_id": "499",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/28/hint_28_499.jpg",
-    "category_id": 28
+    "category_id": 28,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/500.jpg",
@@ -7149,7 +8119,8 @@
     "challenge_id": "500",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/16/hint_16_500.jpg",
-    "category_id": 16
+    "category_id": 16,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/501.jpg",
@@ -7164,7 +8135,8 @@
     "challenge_id": "501",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/47/hint_47_501.jpg",
-    "category_id": 47
+    "category_id": 47,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/502.jpg",
@@ -7177,7 +8149,8 @@
     "challenge_id": "502",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/43/hint_43_502.jpg",
-    "category_id": 43
+    "category_id": 43,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/503.jpg",
@@ -7190,7 +8163,8 @@
     "challenge_id": "503",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/43/hint_43_503.jpg",
-    "category_id": 43
+    "category_id": 43,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/504.jpg",
@@ -7205,7 +8179,8 @@
     "challenge_id": "504",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/47/hint_47_504.jpg",
-    "category_id": 47
+    "category_id": 47,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/505.jpg",
@@ -7219,7 +8194,8 @@
     "challenge_id": "505",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/6/hint_6_505.jpg",
-    "category_id": 6
+    "category_id": 6,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/506.jpg",
@@ -7232,7 +8208,8 @@
     "challenge_id": "506",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/86/hint_86_506.jpg",
-    "category_id": 86
+    "category_id": 86,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/507.jpg",
@@ -7245,7 +8222,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "507",
     "annotation_source": "visual_review",
-    "category_id": 60
+    "category_id": 60,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/508.jpg",
@@ -7260,7 +8238,8 @@
     "challenge_id": "508",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/46/hint_46_508.jpg",
-    "category_id": 46
+    "category_id": 46,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/509.jpg",
@@ -7275,7 +8254,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "509",
     "annotation_source": "visual_review",
-    "category_id": 80
+    "category_id": 80,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/510.jpg",
@@ -7288,7 +8268,8 @@
     "challenge_id": "510",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/31/hint_31_510.jpg",
-    "category_id": 31
+    "category_id": 31,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/511.jpg",
@@ -7304,7 +8285,8 @@
     "challenge_id": "511",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/30/hint_30_511.jpg",
-    "category_id": 30
+    "category_id": 30,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/512.jpg",
@@ -7320,7 +8302,8 @@
     "challenge_id": "512",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/19/hint_19_512.jpg",
-    "category_id": 19
+    "category_id": 19,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/513.jpg",
@@ -7335,7 +8318,8 @@
     "challenge_id": "513",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/46/hint_46_513.jpg",
-    "category_id": 46
+    "category_id": 46,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/514.jpg",
@@ -7349,7 +8333,8 @@
     "challenge_id": "514",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/68/hint_68_514.jpg",
-    "category_id": 68
+    "category_id": 68,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/515.jpg",
@@ -7363,7 +8348,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "515",
     "annotation_source": "visual_review",
-    "category_id": 22
+    "category_id": 22,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/516.jpg",
@@ -7379,7 +8365,8 @@
     "challenge_id": "516",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/50/hint_50_516.jpg",
-    "category_id": 50
+    "category_id": 50,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/517.jpg",
@@ -7392,7 +8379,8 @@
     "challenge_id": "517",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/7/hint_7_517.jpg",
-    "category_id": 7
+    "category_id": 7,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/518.jpg",
@@ -7407,7 +8395,8 @@
     "challenge_id": "518",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/52/hint_52_518.jpg",
-    "category_id": 52
+    "category_id": 52,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/519.jpg",
@@ -7423,7 +8412,8 @@
     "challenge_id": "519",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/83/hint_83_519.jpg",
-    "category_id": 83
+    "category_id": 83,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/520.jpg",
@@ -7439,7 +8429,8 @@
     "challenge_id": "520",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/45/hint_45_520.jpg",
-    "category_id": 45
+    "category_id": 45,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/521.jpg",
@@ -7455,7 +8446,8 @@
     "challenge_id": "521",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/25/hint_25_521.jpg",
-    "category_id": 25
+    "category_id": 25,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/522.jpg",
@@ -7469,7 +8461,8 @@
     "challenge_id": "522",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/87/hint_87_522.jpg",
-    "category_id": 87
+    "category_id": 87,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/523.jpg",
@@ -7483,7 +8476,8 @@
     "challenge_id": "523",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/9/hint_9_523.jpg",
-    "category_id": 9
+    "category_id": 9,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/524.jpg",
@@ -7499,7 +8493,8 @@
     "challenge_id": "524",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/53/hint_53_524.jpg",
-    "category_id": 53
+    "category_id": 53,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/525.jpg",
@@ -7512,7 +8507,8 @@
     "challenge_id": "525",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/17/hint_17_525.jpg",
-    "category_id": 17
+    "category_id": 17,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/526.jpg",
@@ -7525,7 +8521,8 @@
     "challenge_id": "526",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/28/hint_28_526.jpg",
-    "category_id": 28
+    "category_id": 28,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/527.jpg",
@@ -7540,7 +8537,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "527",
     "annotation_source": "visual_review",
-    "category_id": 54
+    "category_id": 54,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/528.jpg",
@@ -7553,7 +8551,8 @@
     "challenge_id": "528",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/35/hint_35_528.jpg",
-    "category_id": 35
+    "category_id": 35,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/529.jpg",
@@ -7568,7 +8567,8 @@
     "challenge_id": "529",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/17/hint_17_529.jpg",
-    "category_id": 17
+    "category_id": 17,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/530.jpg",
@@ -7582,7 +8582,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "530",
     "annotation_source": "visual_review",
-    "category_id": 12
+    "category_id": 12,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/531.jpg",
@@ -7597,7 +8598,8 @@
     "challenge_id": "531",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/6/hint_6_531.jpg",
-    "category_id": 6
+    "category_id": 6,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/532.jpg",
@@ -7610,7 +8612,8 @@
     "challenge_id": "532",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/33/hint_33_532.jpg",
-    "category_id": 33
+    "category_id": 33,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/533.jpg",
@@ -7623,7 +8626,8 @@
     "challenge_id": "533",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/3/hint_3_533.jpg",
-    "category_id": 3
+    "category_id": 3,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/534.jpg",
@@ -7636,7 +8640,8 @@
     "challenge_id": "534",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/40/hint_40_534.jpg",
-    "category_id": 40
+    "category_id": 40,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/535.jpg",
@@ -7649,7 +8654,8 @@
     "challenge_id": "535",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/9/hint_9_535.jpg",
-    "category_id": 9
+    "category_id": 9,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/536.jpg",
@@ -7665,7 +8671,8 @@
     "challenge_id": "536",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/41/hint_41_536.jpg",
-    "category_id": 41
+    "category_id": 41,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/537.jpg",
@@ -7678,7 +8685,8 @@
     "challenge_id": "537",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/43/hint_43_537.jpg",
-    "category_id": 43
+    "category_id": 43,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/538.jpg",
@@ -7694,7 +8702,8 @@
     "challenge_id": "538",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/23/hint_23_538.jpg",
-    "category_id": 23
+    "category_id": 23,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/539.jpg",
@@ -7707,7 +8716,8 @@
     "challenge_id": "539",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/71/hint_71_539.jpg",
-    "category_id": 71
+    "category_id": 71,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/540.jpg",
@@ -7723,7 +8733,8 @@
     "challenge_id": "540",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/87/hint_87_540.jpg",
-    "category_id": 87
+    "category_id": 87,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/541.jpg",
@@ -7738,7 +8749,8 @@
     "challenge_id": "541",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/29/hint_29_541.jpg",
-    "category_id": 29
+    "category_id": 29,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/542.jpg",
@@ -7752,7 +8764,8 @@
     "challenge_id": "542",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/30/hint_30_542.jpg",
-    "category_id": 30
+    "category_id": 30,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/543.jpg",
@@ -7767,7 +8780,8 @@
     "challenge_id": "543",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/12/hint_12_543.jpg",
-    "category_id": 12
+    "category_id": 12,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/544.jpg",
@@ -7782,7 +8796,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "544",
     "annotation_source": "visual_review",
-    "category_id": 69
+    "category_id": 69,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/545.jpg",
@@ -7796,7 +8811,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "545",
     "annotation_source": "visual_review",
-    "category_id": 82
+    "category_id": 82,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/546.jpg",
@@ -7810,7 +8826,8 @@
     "challenge_id": "546",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/43/hint_43_546.jpg",
-    "category_id": 43
+    "category_id": 43,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/547.jpg",
@@ -7825,7 +8842,8 @@
     "challenge_id": "547",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/75/hint_75_547.jpg",
-    "category_id": 75
+    "category_id": 75,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/548.jpg",
@@ -7841,7 +8859,8 @@
     "challenge_id": "548",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/80/hint_80_548.jpg",
-    "category_id": 80
+    "category_id": 80,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/549.jpg",
@@ -7855,7 +8874,8 @@
     "challenge_id": "549",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/37/hint_37_549.jpg",
-    "category_id": 37
+    "category_id": 37,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/550.jpg",
@@ -7868,7 +8888,8 @@
     "challenge_id": "550",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/87/hint_87_550.jpg",
-    "category_id": 87
+    "category_id": 87,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/551.jpg",
@@ -7881,7 +8902,8 @@
     "challenge_id": "551",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/34/hint_34_551.jpg",
-    "category_id": 34
+    "category_id": 34,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/552.jpg",
@@ -7894,7 +8916,8 @@
     "challenge_id": "552",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/86/hint_86_552.jpg",
-    "category_id": 86
+    "category_id": 86,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/553.jpg",
@@ -7909,7 +8932,8 @@
     "challenge_id": "553",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/27/hint_27_553.jpg",
-    "category_id": 27
+    "category_id": 27,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/554.jpg",
@@ -7923,7 +8947,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "554",
     "annotation_source": "visual_review",
-    "category_id": 76
+    "category_id": 76,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/555.jpg",
@@ -7938,7 +8963,8 @@
     "challenge_id": "555",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/84/hint_84_555.jpg",
-    "category_id": 84
+    "category_id": 84,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/556.jpg",
@@ -7953,7 +8979,8 @@
     "challenge_id": "556",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/82/hint_82_556.jpg",
-    "category_id": 82
+    "category_id": 82,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/557.jpg",
@@ -7965,7 +8992,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "557",
     "annotation_source": "visual_review",
-    "category_id": 76
+    "category_id": 76,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/558.jpg",
@@ -7978,7 +9006,8 @@
     "challenge_id": "558",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/38/hint_38_558.jpg",
-    "category_id": 38
+    "category_id": 38,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/559.jpg",
@@ -7993,7 +9022,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "559",
     "annotation_source": "visual_review",
-    "category_id": 35
+    "category_id": 35,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/560.jpg",
@@ -8007,7 +9037,8 @@
     "challenge_id": "560",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/52/hint_52_560.jpg",
-    "category_id": 52
+    "category_id": 52,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/561.jpg",
@@ -8021,7 +9052,8 @@
     "challenge_id": "561",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/27/hint_27_561.jpg",
-    "category_id": 27
+    "category_id": 27,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/562.jpg",
@@ -8036,7 +9068,8 @@
     "challenge_id": "562",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/6/hint_6_562.jpg",
-    "category_id": 6
+    "category_id": 6,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/563.jpg",
@@ -8052,7 +9085,8 @@
     "challenge_id": "563",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/56/hint_56_563.jpg",
-    "category_id": 56
+    "category_id": 56,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/564.jpg",
@@ -8068,7 +9102,8 @@
     "challenge_id": "564",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/48/hint_48_564.jpg",
-    "category_id": 48
+    "category_id": 48,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/565.jpg",
@@ -8084,7 +9119,8 @@
     "challenge_id": "565",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/64/hint_64_565.jpg",
-    "category_id": 64
+    "category_id": 64,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/566.jpg",
@@ -8099,7 +9135,8 @@
     "challenge_id": "566",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/53/hint_53_566.jpg",
-    "category_id": 53
+    "category_id": 53,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/567.jpg",
@@ -8113,7 +9150,8 @@
     "challenge_id": "567",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/61/hint_61_567.jpg",
-    "category_id": 61
+    "category_id": 61,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/568.jpg",
@@ -8126,7 +9164,8 @@
     "challenge_id": "568",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/47/hint_47_568.jpg",
-    "category_id": 47
+    "category_id": 47,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/569.jpg",
@@ -8141,7 +9180,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "569",
     "annotation_source": "visual_review",
-    "category_id": 58
+    "category_id": 58,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/570.jpg",
@@ -8155,7 +9195,8 @@
     "challenge_id": "570",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/66/hint_66_570.jpg",
-    "category_id": 66
+    "category_id": 66,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/571.jpg",
@@ -8171,7 +9212,8 @@
     "challenge_id": "571",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/36/hint_36_571.jpg",
-    "category_id": 36
+    "category_id": 36,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/572.jpg",
@@ -8187,7 +9229,8 @@
     "challenge_id": "572",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/17/hint_17_572.jpg",
-    "category_id": 17
+    "category_id": 17,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/573.jpg",
@@ -8201,7 +9244,8 @@
     "challenge_id": "573",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/77/hint_77_573.jpg",
-    "category_id": 77
+    "category_id": 77,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/574.jpg",
@@ -8214,7 +9258,8 @@
     "challenge_id": "574",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/87/hint_87_574.jpg",
-    "category_id": 87
+    "category_id": 87,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/575.jpg",
@@ -8227,7 +9272,8 @@
     "challenge_id": "575",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/6/hint_6_575.jpg",
-    "category_id": 6
+    "category_id": 6,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/576.jpg",
@@ -8241,7 +9287,8 @@
     "challenge_id": "576",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/29/hint_29_576.jpg",
-    "category_id": 29
+    "category_id": 29,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/577.jpg",
@@ -8255,7 +9302,8 @@
     "challenge_id": "577",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/15/hint_15_577.jpg",
-    "category_id": 15
+    "category_id": 15,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/578.jpg",
@@ -8271,7 +9319,8 @@
     "challenge_id": "578",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/68/hint_68_578.jpg",
-    "category_id": 68
+    "category_id": 68,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/579.jpg",
@@ -8287,7 +9336,8 @@
     "challenge_id": "579",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/5/hint_5_579.jpg",
-    "category_id": 5
+    "category_id": 5,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/580.jpg",
@@ -8302,7 +9352,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "580",
     "annotation_source": "visual_review",
-    "category_id": 69
+    "category_id": 69,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/581.jpg",
@@ -8315,7 +9366,8 @@
     "challenge_id": "581",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/74/hint_74_581.jpg",
-    "category_id": 74
+    "category_id": 74,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/582.jpg",
@@ -8330,7 +9382,8 @@
     "challenge_id": "582",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/7/hint_7_582.jpg",
-    "category_id": 7
+    "category_id": 7,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/583.jpg",
@@ -8346,7 +9399,8 @@
     "challenge_id": "583",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/1/hint_1_583.jpg",
-    "category_id": 1
+    "category_id": 1,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/584.jpg",
@@ -8359,7 +9413,8 @@
     "challenge_id": "584",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/2/hint_2_584.jpg",
-    "category_id": 2
+    "category_id": 2,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/585.jpg",
@@ -8373,7 +9428,8 @@
     "challenge_id": "585",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/44/hint_44_585.jpg",
-    "category_id": 44
+    "category_id": 44,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/586.jpg",
@@ -8386,7 +9442,8 @@
     "challenge_id": "586",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/43/hint_43_586.jpg",
-    "category_id": 43
+    "category_id": 43,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/587.jpg",
@@ -8402,7 +9459,8 @@
     "challenge_id": "587",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/20/hint_20_587.jpg",
-    "category_id": 20
+    "category_id": 20,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/588.jpg",
@@ -8415,7 +9473,8 @@
     "challenge_id": "588",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/80/hint_80_588.jpg",
-    "category_id": 80
+    "category_id": 80,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/589.jpg",
@@ -8428,7 +9487,8 @@
     "challenge_id": "589",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/0/hint_0_589.jpg",
-    "category_id": 0
+    "category_id": 0,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/590.jpg",
@@ -8442,7 +9502,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "590",
     "annotation_source": "visual_review",
-    "category_id": 45
+    "category_id": 45,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/591.jpg",
@@ -8457,7 +9518,8 @@
     "challenge_id": "591",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/77/hint_77_591.jpg",
-    "category_id": 77
+    "category_id": 77,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/592.jpg",
@@ -8471,7 +9533,8 @@
     "challenge_id": "592",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/30/hint_30_592.jpg",
-    "category_id": 30
+    "category_id": 30,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/593.jpg",
@@ -8483,7 +9546,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "593",
     "annotation_source": "visual_review",
-    "category_id": 4
+    "category_id": 4,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/594.jpg",
@@ -8498,7 +9562,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "594",
     "annotation_source": "visual_review",
-    "category_id": 12
+    "category_id": 12,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/595.jpg",
@@ -8513,7 +9578,8 @@
     "challenge_id": "595",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/45/hint_45_595.jpg",
-    "category_id": 45
+    "category_id": 45,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/596.jpg",
@@ -8526,7 +9592,8 @@
     "challenge_id": "596",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/38/hint_38_596.jpg",
-    "category_id": 38
+    "category_id": 38,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/597.jpg",
@@ -8539,7 +9606,8 @@
     "challenge_id": "597",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/81/hint_81_597.jpg",
-    "category_id": 81
+    "category_id": 81,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/598.jpg",
@@ -8554,7 +9622,8 @@
     "challenge_id": "598",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/74/hint_74_598.jpg",
-    "category_id": 74
+    "category_id": 74,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/599.jpg",
@@ -8569,7 +9638,8 @@
     "challenge_id": "599",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/72/hint_72_599.jpg",
-    "category_id": 72
+    "category_id": 72,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/600.jpg",
@@ -8584,7 +9654,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "600",
     "annotation_source": "visual_review",
-    "category_id": 28
+    "category_id": 28,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/601.jpg",
@@ -8599,7 +9670,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "601",
     "annotation_source": "visual_review",
-    "category_id": 81
+    "category_id": 81,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/602.jpg",
@@ -8612,7 +9684,8 @@
     "challenge_id": "602",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/66/hint_66_602.jpg",
-    "category_id": 66
+    "category_id": 66,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/603.jpg",
@@ -8628,7 +9701,8 @@
     "challenge_id": "603",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/63/hint_63_603.jpg",
-    "category_id": 63
+    "category_id": 63,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/604.jpg",
@@ -8644,7 +9718,8 @@
     "challenge_id": "604",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/74/hint_74_604.jpg",
-    "category_id": 74
+    "category_id": 74,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/605.jpg",
@@ -8657,7 +9732,8 @@
     "challenge_id": "605",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/35/hint_35_605.jpg",
-    "category_id": 35
+    "category_id": 35,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/606.jpg",
@@ -8673,7 +9749,8 @@
     "challenge_id": "606",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/66/hint_66_606.jpg",
-    "category_id": 66
+    "category_id": 66,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/607.jpg",
@@ -8688,7 +9765,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "607",
     "annotation_source": "visual_review",
-    "category_id": 73
+    "category_id": 73,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/608.jpg",
@@ -8701,7 +9779,8 @@
     "challenge_id": "608",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/22/hint_22_608.jpg",
-    "category_id": 22
+    "category_id": 22,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/609.jpg",
@@ -8715,7 +9794,8 @@
     "challenge_id": "609",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/21/hint_21_609.jpg",
-    "category_id": 21
+    "category_id": 21,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/610.jpg",
@@ -8731,7 +9811,8 @@
     "challenge_id": "610",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/57/hint_57_610.jpg",
-    "category_id": 57
+    "category_id": 57,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/611.jpg",
@@ -8744,7 +9825,8 @@
     "challenge_id": "611",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/8/hint_8_611.jpg",
-    "category_id": 8
+    "category_id": 8,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/612.jpg",
@@ -8760,7 +9842,8 @@
     "challenge_id": "612",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/8/hint_8_612.jpg",
-    "category_id": 8
+    "category_id": 8,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/613.jpg",
@@ -8775,7 +9858,8 @@
     "challenge_id": "613",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/25/hint_25_613.jpg",
-    "category_id": 25
+    "category_id": 25,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/614.jpg",
@@ -8790,7 +9874,8 @@
     "challenge_id": "614",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/63/hint_63_614.jpg",
-    "category_id": 63
+    "category_id": 63,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/615.jpg",
@@ -8804,7 +9889,8 @@
     "challenge_id": "615",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/39/hint_39_615.jpg",
-    "category_id": 39
+    "category_id": 39,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/616.jpg",
@@ -8819,7 +9905,8 @@
     "challenge_id": "616",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/77/hint_77_616.jpg",
-    "category_id": 77
+    "category_id": 77,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/617.jpg",
@@ -8834,7 +9921,8 @@
     "challenge_id": "617",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/44/hint_44_617.jpg",
-    "category_id": 44
+    "category_id": 44,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/618.jpg",
@@ -8848,7 +9936,8 @@
     "challenge_id": "618",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/54/hint_54_618.jpg",
-    "category_id": 54
+    "category_id": 54,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/619.jpg",
@@ -8864,7 +9953,8 @@
     "challenge_id": "619",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/49/hint_49_619.jpg",
-    "category_id": 49
+    "category_id": 49,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/620.jpg",
@@ -8879,7 +9969,8 @@
     "challenge_id": "620",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/66/hint_66_620.jpg",
-    "category_id": 66
+    "category_id": 66,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/621.jpg",
@@ -8895,7 +9986,8 @@
     "challenge_id": "621",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/61/hint_61_621.jpg",
-    "category_id": 61
+    "category_id": 61,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/622.jpg",
@@ -8908,7 +10000,8 @@
     "challenge_id": "622",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/74/hint_74_622.jpg",
-    "category_id": 74
+    "category_id": 74,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/623.jpg",
@@ -8923,7 +10016,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "623",
     "annotation_source": "visual_review",
-    "category_id": 57
+    "category_id": 57,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/624.jpg",
@@ -8937,7 +10031,8 @@
     "challenge_id": "624",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/56/hint_56_624.jpg",
-    "category_id": 56
+    "category_id": 56,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/625.jpg",
@@ -8950,7 +10045,8 @@
     "challenge_id": "625",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/83/hint_83_625.jpg",
-    "category_id": 83
+    "category_id": 83,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/626.jpg",
@@ -8964,7 +10060,8 @@
     "challenge_id": "626",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/37/hint_37_626.jpg",
-    "category_id": 37
+    "category_id": 37,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/627.jpg",
@@ -8980,7 +10077,8 @@
     "challenge_id": "627",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/36/hint_36_627.jpg",
-    "category_id": 36
+    "category_id": 36,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/628.jpg",
@@ -8995,7 +10093,8 @@
     "challenge_id": "628",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/84/hint_84_628.jpg",
-    "category_id": 84
+    "category_id": 84,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/629.jpg",
@@ -9010,7 +10109,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "629",
     "annotation_source": "visual_review",
-    "category_id": 8
+    "category_id": 8,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/630.jpg",
@@ -9023,7 +10123,8 @@
     "challenge_id": "630",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/18/hint_18_630.jpg",
-    "category_id": 18
+    "category_id": 18,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/631.jpg",
@@ -9037,7 +10138,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "631",
     "annotation_source": "visual_review",
-    "category_id": 28
+    "category_id": 28,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/632.jpg",
@@ -9051,7 +10153,8 @@
     "challenge_id": "632",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/7/hint_7_632.jpg",
-    "category_id": 7
+    "category_id": 7,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/633.jpg",
@@ -9066,7 +10169,8 @@
     "challenge_id": "633",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/6/hint_6_633.jpg",
-    "category_id": 6
+    "category_id": 6,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/634.jpg",
@@ -9080,7 +10184,8 @@
     "challenge_id": "634",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/9/hint_9_634.jpg",
-    "category_id": 9
+    "category_id": 9,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/635.jpg",
@@ -9095,7 +10200,8 @@
     "challenge_id": "635",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/74/hint_74_635.jpg",
-    "category_id": 74
+    "category_id": 74,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/636.jpg",
@@ -9110,7 +10216,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "636",
     "annotation_source": "visual_review",
-    "category_id": 71
+    "category_id": 71,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/637.jpg",
@@ -9125,7 +10232,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "637",
     "annotation_source": "visual_review",
-    "category_id": 57
+    "category_id": 57,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/638.jpg",
@@ -9139,7 +10247,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "638",
     "annotation_source": "visual_review",
-    "category_id": 19
+    "category_id": 19,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/639.jpg",
@@ -9153,7 +10262,8 @@
     "challenge_id": "639",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/83/hint_83_639.jpg",
-    "category_id": 83
+    "category_id": 83,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/640.jpg",
@@ -9168,7 +10278,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "640",
     "annotation_source": "visual_review",
-    "category_id": 48
+    "category_id": 48,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/641.jpg",
@@ -9182,7 +10293,8 @@
     "challenge_id": "641",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/87/hint_87_641.jpg",
-    "category_id": 87
+    "category_id": 87,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/642.jpg",
@@ -9195,7 +10307,8 @@
     "challenge_id": "642",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/38/hint_38_642.jpg",
-    "category_id": 38
+    "category_id": 38,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/643.jpg",
@@ -9211,7 +10324,8 @@
     "challenge_id": "643",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/33/hint_33_643.jpg",
-    "category_id": 33
+    "category_id": 33,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/644.jpg",
@@ -9223,7 +10337,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "644",
     "annotation_source": "visual_review",
-    "category_id": 9
+    "category_id": 9,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/645.jpg",
@@ -9238,7 +10353,8 @@
     "challenge_id": "645",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/51/hint_51_645.jpg",
-    "category_id": 51
+    "category_id": 51,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/646.jpg",
@@ -9252,7 +10368,8 @@
     "challenge_id": "646",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/77/hint_77_646.jpg",
-    "category_id": 77
+    "category_id": 77,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/647.jpg",
@@ -9265,7 +10382,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "647",
     "annotation_source": "visual_review",
-    "category_id": 81
+    "category_id": 81,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/648.jpg",
@@ -9279,7 +10397,8 @@
     "challenge_id": "648",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/88/hint_88_648.jpg",
-    "category_id": 88
+    "category_id": 88,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/649.jpg",
@@ -9295,7 +10414,8 @@
     "challenge_id": "649",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/71/hint_71_649.jpg",
-    "category_id": 71
+    "category_id": 71,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/650.jpg",
@@ -9308,7 +10428,8 @@
     "challenge_id": "650",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/78/hint_78_650.jpg",
-    "category_id": 78
+    "category_id": 78,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/651.jpg",
@@ -9323,7 +10444,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "651",
     "annotation_source": "visual_review",
-    "category_id": 6
+    "category_id": 6,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/652.jpg",
@@ -9339,7 +10461,8 @@
     "challenge_id": "652",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/75/hint_75_652.jpg",
-    "category_id": 75
+    "category_id": 75,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/653.jpg",
@@ -9354,7 +10477,8 @@
     "challenge_id": "653",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/81/hint_81_653.jpg",
-    "category_id": 81
+    "category_id": 81,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/654.jpg",
@@ -9369,7 +10493,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "654",
     "annotation_source": "visual_review",
-    "category_id": 59
+    "category_id": 59,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/655.jpg",
@@ -9383,7 +10508,8 @@
     "challenge_id": "655",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/35/hint_35_655.jpg",
-    "category_id": 35
+    "category_id": 35,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/656.jpg",
@@ -9399,7 +10525,8 @@
     "challenge_id": "656",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/84/hint_84_656.jpg",
-    "category_id": 84
+    "category_id": 84,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/657.jpg",
@@ -9412,7 +10539,8 @@
     "challenge_id": "657",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/38/hint_38_657.jpg",
-    "category_id": 38
+    "category_id": 38,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/658.jpg",
@@ -9427,7 +10555,8 @@
     "challenge_id": "658",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/5/hint_5_658.jpg",
-    "category_id": 5
+    "category_id": 5,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/659.jpg",
@@ -9440,7 +10569,8 @@
     "challenge_id": "659",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/16/hint_16_659.jpg",
-    "category_id": 16
+    "category_id": 16,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/660.jpg",
@@ -9453,7 +10583,8 @@
     "challenge_id": "660",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/85/hint_85_660.jpg",
-    "category_id": 85
+    "category_id": 85,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/661.jpg",
@@ -9466,7 +10597,8 @@
     "challenge_id": "661",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/82/hint_82_661.jpg",
-    "category_id": 82
+    "category_id": 82,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/662.jpg",
@@ -9479,7 +10611,8 @@
     "challenge_id": "662",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/8/hint_8_662.jpg",
-    "category_id": 8
+    "category_id": 8,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/663.jpg",
@@ -9494,7 +10627,8 @@
     "challenge_id": "663",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/13/hint_13_663.jpg",
-    "category_id": 13
+    "category_id": 13,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/664.jpg",
@@ -9506,7 +10640,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "664",
     "annotation_source": "visual_review",
-    "category_id": 8
+    "category_id": 8,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/665.jpg",
@@ -9519,7 +10654,8 @@
     "challenge_id": "665",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/37/hint_37_665.jpg",
-    "category_id": 37
+    "category_id": 37,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/666.jpg",
@@ -9533,7 +10669,8 @@
     "challenge_id": "666",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/60/hint_60_666.jpg",
-    "category_id": 60
+    "category_id": 60,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/667.jpg",
@@ -9548,7 +10685,8 @@
     "challenge_id": "667",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/43/hint_43_667.jpg",
-    "category_id": 43
+    "category_id": 43,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/668.jpg",
@@ -9564,7 +10702,8 @@
     "challenge_id": "668",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/17/hint_17_668.jpg",
-    "category_id": 17
+    "category_id": 17,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/669.jpg",
@@ -9577,7 +10716,8 @@
     "challenge_id": "669",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/11/hint_11_669.jpg",
-    "category_id": 11
+    "category_id": 11,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/670.jpg",
@@ -9591,7 +10731,8 @@
     "challenge_id": "670",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/48/hint_48_670.jpg",
-    "category_id": 48
+    "category_id": 48,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/671.jpg",
@@ -9604,7 +10745,8 @@
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "671",
     "annotation_source": "visual_review",
-    "category_id": 10
+    "category_id": 10,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/672.jpg",
@@ -9618,7 +10760,8 @@
     "challenge_id": "672",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/31/hint_31_672.jpg",
-    "category_id": 31
+    "category_id": 31,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/673.jpg",
@@ -9631,7 +10774,8 @@
     "challenge_id": "673",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/18/hint_18_673.jpg",
-    "category_id": 18
+    "category_id": 18,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/674.jpg",
@@ -9645,7 +10789,8 @@
     "challenge_id": "674",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/66/hint_66_674.jpg",
-    "category_id": 66
+    "category_id": 66,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/675.jpg",
@@ -9658,7 +10803,8 @@
     "challenge_id": "675",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/10/hint_10_675.jpg",
-    "category_id": 10
+    "category_id": 10,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/676.jpg",
@@ -9673,7 +10819,8 @@
     "challenge_id": "676",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/67/hint_67_676.jpg",
-    "category_id": 67
+    "category_id": 67,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/677.jpg",
@@ -9689,7 +10836,8 @@
     "challenge_id": "677",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/27/hint_27_677.jpg",
-    "category_id": 27
+    "category_id": 27,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/678.jpg",
@@ -9702,7 +10850,8 @@
     "challenge_id": "678",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/89/hint_89_678.jpg",
-    "category_id": 89
+    "category_id": 89,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/679.jpg",
@@ -9715,7 +10864,8 @@
     "challenge_id": "679",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/1/hint_1_679.jpg",
-    "category_id": 1
+    "category_id": 1,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/680.jpg",
@@ -9728,7 +10878,8 @@
     "challenge_id": "680",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/77/hint_77_680.jpg",
-    "category_id": 77
+    "category_id": 77,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/681.jpg",
@@ -9742,7 +10893,8 @@
     "challenge_id": "681",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/53/hint_53_681.jpg",
-    "category_id": 53
+    "category_id": 53,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/682.jpg",
@@ -9755,7 +10907,8 @@
     "challenge_id": "682",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/72/hint_72_682.jpg",
-    "category_id": 72
+    "category_id": 72,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/683.jpg",
@@ -9770,7 +10923,8 @@
     "challenge_id": "683",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/45/hint_45_683.jpg",
-    "category_id": 45
+    "category_id": 45,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/684.jpg",
@@ -9786,7 +10940,8 @@
     "challenge_id": "684",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/46/hint_46_684.jpg",
-    "category_id": 46
+    "category_id": 46,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/685.jpg",
@@ -9800,7 +10955,8 @@
     "challenge_id": "685",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/82/hint_82_685.jpg",
-    "category_id": 82
+    "category_id": 82,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/686.jpg",
@@ -9816,7 +10972,8 @@
     "challenge_id": "686",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/44/hint_44_686.jpg",
-    "category_id": 44
+    "category_id": 44,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/687.jpg",
@@ -9829,7 +10986,8 @@
     "challenge_id": "687",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/84/hint_84_687.jpg",
-    "category_id": 84
+    "category_id": 84,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/688.jpg",
@@ -9844,7 +11002,8 @@
     "challenge_id": "688",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/82/hint_82_688.jpg",
-    "category_id": 82
+    "category_id": 82,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/689.jpg",
@@ -9857,7 +11016,8 @@
     "challenge_id": "689",
     "annotation_source": "hf_positive_files",
     "hint_file": "annoted/66/hint_66_689.jpg",
-    "category_id": 66
+    "category_id": 66,
+    "dataset": "hf-geetest-v3-nine"
   },
   {
     "file": "raw/690.jpg",
@@ -9871,6 +11031,7 @@
     "source": "Yiffyi/dataset-geetest-v3-nine-pic",
     "source_revision": "813831140ece61d4ef9d1420240757686d0e5945",
     "challenge_id": "690",
-    "annotation_source": "visual_review"
+    "annotation_source": "visual_review",
+    "dataset": "hf-geetest-v3-nine"
   }
 ]

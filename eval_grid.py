@@ -17,11 +17,13 @@ import numpy as np
 from grid_solver import GridSolver, MODEL_SPECS, _softmax, select_matches, sigmoid_profile_scores
 
 ROOT = Path(__file__).resolve().parent
-DATA_DIR = ROOT / "tests" / "samples" / "grid"
+DATA_DIR = ROOT / "tests" / "samples" / "nine"
 
 
-def load_samples(data_dir: Path) -> list[dict]:
+def load_samples(data_dir: Path, dataset: str = "grid") -> list[dict]:
     entries = json.loads((data_dir / "labels.json").read_text(encoding="utf-8"))
+    if dataset != "all":
+        entries = [e for e in entries if e.get("dataset") == dataset]
     for e in entries:
         e["path"] = data_dir / e["file"]
         e["matches"] = set(int(x) for x in e["matches"])
@@ -339,6 +341,12 @@ def main() -> int:
     parser.add_argument("--model", default="clip-vit-base-patch32", choices=sorted(MODEL_SPECS))
     parser.add_argument("--model-dir", default=None)
     parser.add_argument("--data-dir", default=str(DATA_DIR))
+    parser.add_argument(
+        "--dataset",
+        default="grid",
+        choices=["all", "grid", "hf-geetest-v3-nine"],
+        help="按来源过滤样本（默认 grid，即 49 张真实样本）",
+    )
     parser.add_argument("--single", default="", help="只评测指定分数方法，例如 hist:50")
     parser.add_argument("--template-exp", action="store_true", help="比较提示图标文本模板")
     parser.add_argument(
@@ -349,8 +357,10 @@ def main() -> int:
     args = parser.parse_args()
 
     model_dir = args.model_dir or str(Path.home() / ".cache" / "grid-models" / args.model)
-    samples = load_samples(Path(args.data_dir))
-    print(f"模型: {args.model}  目录: {model_dir}  样本数: {len(samples)}")
+    samples = load_samples(Path(args.data_dir), args.dataset)
+    print(
+        f"模型: {args.model}  目录: {model_dir}  数据集: {args.dataset}  样本数: {len(samples)}"
+    )
     solver = GridSolver(model_name=args.model, model_dir=model_dir, auto_download=True)
     print(
         f"标签数: {len(solver.labels)}  文本模板: "

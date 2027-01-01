@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""在 691 张 raw 九宫格样本上为九宫格模型做细粒度参数搜索与稳健性复核。
+"""在统一九宫格数据集（默认 740 张：49 张真实 + 691 张 HF raw）上做参数搜索与稳健性复核。
 
 支持通过 --model 选择 clip-vit-base-patch32 / siglip-base-patch16-224 /
-siglip2-base-patch16-224（默认 clip-vit-base-patch32）。
+siglip2-base-patch16-224（默认 clip-vit-base-patch32），通过 --dataset 选择
+all / grid / hf-geetest-v3-nine（默认 all）。
 搜索维度：method（dot/hist/direct）、temperature、选格规则（absolute / relative_max / gap）。
-max_matches 固定为 5，遵循项目安全上限。数据读取 labels_full.json 的全部
-691 条完整标注；除全量 691 张的最优配置外，还输出 5 折交叉验证与温度稳定性曲线。
+max_matches 固定为 5，遵循项目安全上限。数据读取统一 labels.json 的完整标注；
+除全量最优配置外，还输出 5 折交叉验证与温度稳定性曲线。
 """
 
 from __future__ import annotations
@@ -53,8 +54,12 @@ TEMPERATURES = [
 ]
 
 
-def load_samples(data_dir: Path, labels_file: str) -> list[dict]:
+def load_samples(data_dir: Path, labels_file: str, dataset: str = "all") -> list[dict]:
     entries = json.loads((data_dir / labels_file).read_text(encoding="utf-8"))
+    if dataset != "all":
+        entries = [entry for entry in entries if entry.get("dataset") == dataset]
+    if not entries:
+        raise SystemExit(f"没有可用样本：dataset={dataset}，labels_file={labels_file}")
     for entry in entries:
         entry["path"] = data_dir / entry["file"]
         entry["matches"] = {int(x) for x in entry["matches"]}
@@ -422,6 +427,7 @@ def cv_evaluate(
 def render_markdown(
     *,
     model: str,
+    dataset: str,
     samples: list[dict],
     labels_file: str,
     top: list[dict],
@@ -431,13 +437,13 @@ def render_markdown(
 ) -> str:
     total_cells = sum(len(s["matches"]) for s in samples)
     lines = [
-        f"## {model} 参数搜索（{len(samples)} 张 raw 样本）",
+        f"## {model} 参数搜索（{len(samples)} 张样本）",
         "",
-        f"- 评测集：{len(samples)} 张 / {total_cells} 个正确格（`{labels_file}`）",
+        f"- 评测集：{len(samples)} 张 / {total_cells} 个正确格（`{labels_file}`，dataset=`{dataset}`）",
         "- 搜索范围：`dot`/`hist` T∈[50,300] 共 25 档 + `direct`；选格规则 `absolute`/`relative_max`/`gap`；`max_matches` 固定 5",
         "- 排序：精确匹配优先，其次 F1，再平均点击更少",
         "",
-        f"### {len(samples)} 张全量 Top 15",
+        f"### {len(samples)} 张样本全量 Top 15",
         "",
         "| # | 配置 | 精确匹配 | P | R | F1 | 平均点击 | TopK 全中 |",
         "| ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: |",
@@ -506,8 +512,14 @@ def render_markdown(
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--data-dir", default="tests/external/hf-geetest-v3-nine")
-    parser.add_argument("--labels-file", default="labels_full.json")
+    parser.add_argument("--data-dir", default="tests/samples/nine")
+    parser.add_argument("--labels-file", default="labels.json")
+    parser.add_argument(
+        "--dataset",
+        default="all",
+        choices=["all", "grid", "hf-geetest-v3-nine"],
+        help="按来源过滤搜索样本（默认 all，即 740 张合并集）",
+    )
     parser.add_argument(
         "--model",
         default=DEFAULT_MODEL,
@@ -519,8 +531,8 @@ def main() -> int:
     parser.add_argument("--json-file", default="clip-search.json")
     args = parser.parse_args()
 
-    samples = load_samples(Path(args.data_dir), args.labels_file)
-    print(f"模型: {args.model}，样本: {len(samples)}（{args.labels_file}）")
+    samples = load_samples(Path(args.data_dir), args.labels_file, args.dataset)
+    print(f"模型: {args.model}，数据集: {args.dataset}，样本: {len(samples)}（{args.labels_file}）")
     model_dir = args.model_dir or str(Path.home() / ".cache" / "grid-models" / args.model)
     solver = GridSolver(model_name=args.model, model_dir=model_dir, auto_download=True)
 
@@ -591,6 +603,7 @@ def main() -> int:
 
     markdown = render_markdown(
         model=args.model,
+        dataset=args.dataset,
         samples=samples,
         labels_file=args.labels_file,
         top=top,
@@ -605,6 +618,7 @@ def main() -> int:
         "model": args.model,
         "data_dir": args.data_dir,
         "labels_file": args.labels_file,
+        "dataset": args.dataset,
         "samples": len(samples),
         "total_cells": sum(len(s["matches"]) for s in samples),
         "variants": [list(v) for v in variants],

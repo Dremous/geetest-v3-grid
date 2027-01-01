@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
-"""在 HuggingFace raw 九宫格全量截图（691 张）上评测模型。
+"""在统一九宫格数据集（默认 740 张：49 张真实 + 691 张 HF raw）上评测模型。
 
-读取 labels_full.json 的全部 691 条完整标注，用各模型在 49 张真实样本上
-选出的推荐配置计算精确匹配、P/R/F1、平均点击和 TopK 指标。不单独输出
-覆盖率统计；无法解码、检测或编码的样本按预测为空计入指标，并在结果中
-列出失败原因。
+读取 labels.json 的完整标注，可用 --dataset 按来源过滤；用各模型在 49 张真实样本上
+选出的推荐配置计算精确匹配、P/R/F1、平均点击和 TopK 指标，并输出分来源指标。
+无法解码、检测或编码的样本按预测为空计入指标，并在结果中列出失败原因。
 """
 
 from __future__ import annotations
@@ -112,11 +111,12 @@ def render_markdown(payload: dict) -> str:
     )
     m = payload["metrics"]
     lines = [
-        "## HF raw 691 张全量评测",
+        f"## 九宫格数据集评测（{m['n']} 张）",
         "",
         f"- **模型**：`{payload['model']}`",
         f"- **配置**：`{cfg['method']}` · T={cfg['temperature']:g} · {rule} · max_matches={payload['max_matches']}",
-        f"- **样本**：{m['n']} 张 / {m['true_cells']} 个正确格子（`{payload['labels_file']}` 全量标注）",
+        f"- **数据集过滤**：`{payload['dataset']}`",
+        f"- **样本**：{m['n']} 张 / {m['true_cells']} 个正确格子（`{payload['labels_file']}`）",
         f"- **预测点击分布**：{payload['click_distribution_text']}",
         f"- **平均耗时**：{payload['avg_ms_per_image']:.1f} ms/张（几何检测 + 编码 + 打分；模型初始化 {payload['init_seconds']:.1f} s 另计）",
         "",
@@ -125,6 +125,24 @@ def render_markdown(payload: dict) -> str:
         f"| {m['exact']}/{m['n']} | {m['precision']:.3f} | {m['recall']:.3f} | {m['f1']:.3f} | "
         f"{m['avg_clicks']:.2f} | {m['topk_exact']}/{m['n']} | {m['topk_hit']}/{m['topk_total']} |",
     ]
+
+    by_dataset = payload.get("metrics_by_dataset") or {}
+    if by_dataset:
+        lines.extend(
+            [
+                "",
+                "### 分来源指标",
+                "",
+                "| 数据集 | 样本 | 精确匹配 | P | R | F1 | 平均点击 | TopK 全中 |",
+                "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+            ]
+        )
+        for name, dm in by_dataset.items():
+            lines.append(
+                f"| `{name}` | {dm['n']} | {dm['exact']}/{dm['n']} | {dm['precision']:.3f} | "
+                f"{dm['recall']:.3f} | {dm['f1']:.3f} | {dm['avg_clicks']:.2f} | "
+                f"{dm['topk_exact']}/{dm['n']} |"
+            )
 
     if payload["inference_errors"]:
         lines.extend(["", f"### 推理失败（{len(payload['inference_errors'])}）", ""])
@@ -158,13 +176,19 @@ def main() -> int:
     parser.add_argument("--model", required=True, choices=sorted(MODEL_SPECS))
     parser.add_argument(
         "--data-dir",
-        default="tests/external/hf-geetest-v3-nine",
-        help="包含 raw/ 与 labels_full.json 的目录",
+        default="tests/samples/nine",
+        help="包含 raw/、real/ 与 labels.json 的统一数据集目录",
     )
     parser.add_argument(
         "--labels-file",
-        default="labels_full.json",
-        help="数据目录下的标注文件名（默认 labels_full.json）",
+        default="labels.json",
+        help="数据目录下的标注文件名（默认 labels.json）",
+    )
+    parser.add_argument(
+        "--dataset",
+        default="all",
+        choices=["all", "grid", "hf-geetest-v3-nine"],
+        help="按来源过滤评测样本（默认 all，即 740 张合并集）",
     )
     parser.add_argument("--model-dir", default=None)
     parser.add_argument("--summary-file", default="")
@@ -178,6 +202,10 @@ def main() -> int:
     labeled = json.loads(labeled_path.read_text(encoding="utf-8"))
     if not labeled:
         raise SystemExit(f"标注文件为空: {labeled_path}")
+    if args.dataset != "all":
+        labeled = [e for e in labeled if e.get("dataset") == args.dataset]
+        if not labeled:
+            raise SystemExit(f"过滤 dataset={args.dataset} 后没有样本")
 
     cfg = RECOMMENDED_CONFIGS[args.model]
     model_dir = args.model_dir or str(Path.home() / ".cache" / "grid-models" / args.model)
@@ -222,6 +250,12 @@ def main() -> int:
             )
 
     metrics = evaluate_labeled(labeled, predictions, scores_by_name)
+    metrics_by_dataset = {}
+    for dataset_name in sorted({e.get("dataset") for e in labeled if e.get("dataset")}):
+        subset = [e for e in labeled if e.get("dataset") == dataset_name]
+        sub_metrics = evaluate_labeled(subset, predictions, scores_by_name)
+        sub_metrics.pop("failures", None)
+        metrics_by_dataset[dataset_name] = sub_metrics
     click_distribution = {str(k): click_counter[k] for k in sorted(click_counter)}
     click_distribution_text = "，".join(f"{k} 格 {v} 张" for k, v in click_distribution.items()) or "无"
 
@@ -229,6 +263,7 @@ def main() -> int:
         "model": args.model,
         "data_dir": str(data_dir),
         "labels_file": args.labels_file,
+        "dataset": args.dataset,
         "config": cfg,
         "max_matches": solver.max_matches,
         "labeled_total": len(labeled),
@@ -238,6 +273,7 @@ def main() -> int:
         "total_seconds": total_seconds,
         "avg_ms_per_image": total_seconds / total * 1000 if total else 0.0,
         "metrics": metrics,
+        "metrics_by_dataset": metrics_by_dataset,
         "inference_errors": inference_errors,
         "predictions": [
             {

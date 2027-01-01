@@ -28,7 +28,7 @@ from grid_solver import (
 )
 
 ROOT = Path(__file__).resolve().parent
-DATA_DIR = ROOT / "tests" / "samples" / "grid"
+DATA_DIR = ROOT / "tests" / "samples" / "nine"
 
 
 def percentile(values: list[float], q: float) -> float:
@@ -45,6 +45,7 @@ def percentile(values: list[float], q: float) -> float:
 
 def load_samples(data_dir: Path) -> list[dict]:
     entries = json.loads((data_dir / "labels.json").read_text(encoding="utf-8"))
+    entries = [entry for entry in entries if entry.get("dataset") == "grid"]
     for entry in entries:
         entry["path"] = data_dir / entry["file"]
     return entries
