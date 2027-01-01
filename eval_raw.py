@@ -37,6 +37,12 @@ RECOMMENDED_CONFIGS: dict[str, dict] = {
         "mode": "absolute",
         "threshold": 0.002,
     },
+    "resnet18": {
+        "method": "direct",
+        "temperature": 10.0,
+        "mode": "absolute",
+        "threshold": 0.5,
+    },
 }
 
 

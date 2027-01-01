@@ -5,11 +5,14 @@
 
 实现：
 1. 从图片中识别 3x3 网格与左下角提示图标；
-2. 用 ONNX CLIP 把提示图标和 9 个格子映射到物体标签词表；
-3. 对提示图标和 9 个格子的 CLIP 标签概率分布做点积（dot，默认）打分；
+2. 用 ONNX CLIP / SigLIP 把提示图标和 9 个格子映射到物体标签词表，或用仓库内置
+   ResNet18 为提示图标和 9 个格子各输出 91 维特征；
+3. 对提示图标和 9 个格子的标签概率分布做点积（dot，默认）打分，ResNet18 默认比较
+   91 维特征的余弦相似度（direct）；
 4. 按校准后的阈值（默认绝对分数，兼容相对最高分比例模式）选出匹配格子（最多 5 个）并返回点击结果（含 0 基格子索引）。
 
-模型文件在 Docker 构建阶段下载并打包，运行时不访问外网。
+CLIP / SigLIP 模型文件在 Docker 构建阶段下载并打包；ResNet18 模型文件随仓库提供。
+运行时不访问外网。
 """
 
 from __future__ import annotations
@@ -19,6 +22,7 @@ import json
 import logging
 import math
 import os
+import shutil
 import threading
 import time
 import urllib.request
@@ -309,6 +313,29 @@ MODEL_SPECS: dict[str, dict] = {
         "default_threshold_mode": "absolute",
         "default_max_matches": 5,
     },
+    "resnet18": {
+        "architecture": "classifier",
+        "model_filename": "resnet18.onnx",
+        "files": {
+            "resnet18.onnx": {
+                "local": "models/resnet18.onnx",
+                "sha256": "2085490e5a44158600092114a6dd918d2862093caffbc2f7647c5374ce99bedc",
+                "size": 44931025,
+            },
+        },
+        "mean": [0.485, 0.456, 0.406],
+        "std": [0.229, 0.224, 0.225],
+        "image_size": 224,
+        "resample": 2,
+        "pad_to_square": False,
+        "batch_size": 10,
+        "feature_dim": 91,
+        "default_temperature": 10.0,
+        "default_threshold": 0.5,
+        "default_method": "direct",
+        "default_threshold_mode": "absolute",
+        "default_max_matches": 5,
+    },
 }
 
 
@@ -321,7 +348,7 @@ def _sha256_file(path: Path) -> str:
 
 
 def ensure_model_files(model_name: str, model_dir: str | Path) -> Path:
-    """下载并校验固定版本的模型文件；已存在且校验通过则跳过。"""
+    """准备并校验固定版本的模型文件；已存在且校验通过则跳过。"""
     spec = MODEL_SPECS[model_name]
     target = Path(model_dir)
     target.mkdir(parents=True, exist_ok=True)
@@ -329,6 +356,19 @@ def ensure_model_files(model_name: str, model_dir: str | Path) -> Path:
         path = target / local_name
         expected = meta.get("sha256")
         if path.exists() and (expected is None or _sha256_file(path) == expected):
+            continue
+        local_rel = meta.get("local")
+        if local_rel:
+            source = Path(__file__).resolve().parent / local_rel
+            if not source.exists():
+                raise FileNotFoundError(f"缺少仓库内置模型文件: {source}")
+            log.info("复制仓库内置九宫格模型 %s -> %s", source, path)
+            tmp = path.with_suffix(path.suffix + ".part")
+            shutil.copyfile(source, tmp)
+            if expected is not None and _sha256_file(tmp) != expected:
+                tmp.unlink(missing_ok=True)
+                raise RuntimeError(f"模型文件 sha256 校验失败: {local_name}")
+            tmp.replace(path)
             continue
         url = f"{HF_BASE}/{spec['repo']}/resolve/{spec['revision']}/{meta['remote']}"
         log.info("下载九宫格模型文件 %s -> %s", url, path)
@@ -376,16 +416,18 @@ def sigmoid_profile_scores(prompt_cos: np.ndarray, cell_cos: np.ndarray, tempera
 
 
 class ClipBackbone:
-    """CLIP 量化 ONNX 模型（vision + text），CPU 推理。"""
+    """九宫格视觉 ONNX 模型（CLIP/SigLIP vision + text，或 ResNet18 分类特征）。"""
 
     def __init__(self, model_name: str, model_dir: str | Path, *, auto_download: bool = False):
         spec = MODEL_SPECS[model_name]
         self.spec = spec
         self.model_name = model_name
         self.model_dir = Path(model_dir)
+        self.is_classifier = spec.get("architecture") == "classifier"
         if auto_download:
             ensure_model_files(model_name, self.model_dir)
-        vision_path = self.model_dir / "vision_model.onnx"
+        vision_name = spec.get("model_filename", "vision_model.onnx")
+        vision_path = self.model_dir / vision_name
         if not vision_path.exists():
             raise FileNotFoundError(f"缺少九宫格模型文件: {vision_path}")
 
@@ -445,8 +487,11 @@ class ClipBackbone:
         arrs = []
         size = int(self.spec.get("image_size", 224))
         resample = Image.Resampling(int(self.spec.get("resample", 3)))
+        pad_to_square = bool(self.spec.get("pad_to_square", True))
         for img in images:
-            img = _pad_to_square(img.convert("RGB"))
+            img = img.convert("RGB")
+            if pad_to_square:
+                img = _pad_to_square(img)
             img = img.resize((size, size), resample)
             arr = np.asarray(img, dtype=np.float32) / 255.0
             arr = (arr - self._mean) / self._std
@@ -479,18 +524,42 @@ class ClipBackbone:
         norm = np.linalg.norm(x, axis=1, keepdims=True)
         return x / np.maximum(norm, 1e-12)
 
+    def _run_vision(self, images: Sequence[Image.Image]) -> np.ndarray:
+        batch = self._preprocess(images)
+        input_name = self._vision.get_inputs()[0].name
+        feeds = {input_name: batch}
+        for inp in self._vision.get_inputs()[1:]:
+            if "pixel" in inp.name.lower():
+                feeds[inp.name] = batch
+        outputs = self._vision.run(None, feeds)
+        return self._pick_output(
+            self._vision, outputs, self.spec.get("output_keyword", "embed")
+        )
+
+    def embed_raw_images(self, images: Sequence[Image.Image]) -> np.ndarray:
+        """返回未经 L2 归一化的视觉输出。
+
+        ResNet18 的 ONNX 输入固定为 batch=10（1 张提示图 + 9 个格子），输出
+        10×91 分类特征；CLIP/SigLIP 按 batch_size=4 分批编码。
+        """
+        if self.is_classifier:
+            expected = int(self.spec.get("batch_size", 10))
+            if len(images) != expected:
+                raise ValueError(
+                    f"{self.model_name} expects exactly {expected} images, got {len(images)}"
+                )
+            return self._run_vision(images)
+        out = []
+        for start in range(0, len(images), 4):
+            out.append(self._run_vision(images[start:start + 4]))
+        return np.concatenate(out, axis=0)
+
     def embed_images(self, images: Sequence[Image.Image], batch_size: int = 4) -> np.ndarray:
+        if self.is_classifier:
+            return self._normalize(self.embed_raw_images(images))
         out = []
         for start in range(0, len(images), batch_size):
-            batch = self._preprocess(images[start:start + batch_size])
-            input_name = self._vision.get_inputs()[0].name
-            feeds = {input_name: batch}
-            for inp in self._vision.get_inputs()[1:]:
-                if "pixel" in inp.name.lower():
-                    feeds[inp.name] = batch
-            outputs = self._vision.run(None, feeds)
-            emb = self._pick_output(self._vision, outputs, self.spec.get("output_keyword", "embed"))
-            out.append(self._normalize(emb))
+            out.append(self._normalize(self._run_vision(images[start:start + batch_size])))
         return np.concatenate(out, axis=0)
 
     def _tokenize(
@@ -601,7 +670,11 @@ class GridSolver:
             model_dir = os.getenv("GRID_MODEL_DIR") or f"/app/models/{self.model_name}"
         self.model_dir = Path(model_dir)
         self.backbone = ClipBackbone(self.model_name, self.model_dir, auto_download=auto_download)
-        self.labels = self._load_labels(labels_path)
+        if self.backbone.is_classifier:
+            dim = int(spec.get("feature_dim", 91))
+            self.labels = [f"class_{i}" for i in range(dim)]
+        else:
+            self.labels = self._load_labels(labels_path)
         self.method = method or os.getenv("GRID_SCORE_METHOD", spec["default_method"])
         if self.method not in ("hist", "dot", "direct", "sigmoid"):
             raise ValueError(f"unknown grid score method: {self.method}")
@@ -627,7 +700,11 @@ class GridSolver:
             if max_matches is not None
             else os.getenv("GRID_MAX_MATCHES", str(spec.get("default_max_matches", 5)))
         )
-        self._text_photo, self._text_icon = self._text_embeddings()
+        if self.backbone.is_classifier:
+            self._text_photo = None
+            self._text_icon = None
+        else:
+            self._text_photo, self._text_icon = self._text_embeddings()
 
     @staticmethod
     def _load_labels(labels_path: str | Path | None) -> list[str]:
@@ -666,7 +743,7 @@ class GridSolver:
         return photo, icon
 
     def encode_grid(self, image_bytes: bytes) -> dict:
-        """解析九宫格并计算图像/文本向量，供 solve 与离线评测复用。"""
+        """解析九宫格并计算视觉/文本特征，供 solve 与离线评测复用。"""
         try:
             from io import BytesIO
 
@@ -677,12 +754,22 @@ class GridSolver:
         if layout is None:
             raise NotGridCaptchaError("not a 3x3 grid captcha")
         prompt_img, cell_imgs = extract_views(image, layout)
-        vis = self.backbone.embed_images([prompt_img] + cell_imgs)
-        vis_prompt = vis[0]
-        vis_cells = vis[1:]
-        prompt_cos = self._text_icon @ vis_prompt          # (labels,)
-        cell_cos = vis_cells @ self._text_photo.T          # (9, labels)
-        direct = vis_cells @ vis_prompt                     # (9,)
+        if self.backbone.is_classifier:
+            # ResNet18 一次接收 10 张图（提示图 + 9 格），输出 10×91 分类特征。
+            raw = self.backbone.embed_raw_images([prompt_img] + cell_imgs)
+            normalized = self.backbone._normalize(raw)
+            vis_prompt = normalized[0]
+            vis_cells = normalized[1:]
+            prompt_cos = raw[0]                            # (91,)
+            cell_cos = raw[1:]                             # (9, 91)
+            direct = vis_cells @ vis_prompt                 # (9,) 余弦相似度
+        else:
+            vis = self.backbone.embed_images([prompt_img] + cell_imgs)
+            vis_prompt = vis[0]
+            vis_cells = vis[1:]
+            prompt_cos = self._text_icon @ vis_prompt          # (labels,)
+            cell_cos = vis_cells @ self._text_photo.T          # (9, labels)
+            direct = vis_cells @ vis_prompt                     # (9,)
         return {
             "layout": layout,
             "prompt_cos": prompt_cos,

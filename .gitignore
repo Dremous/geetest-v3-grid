@@ -2,6 +2,7 @@ __pycache__/
 *.pyc
 .pytest_cache/
 
-# 本地模型与文本向量缓存。
-models/
+# 本地模型与文本向量缓存；仅仓库自带的 resnet18.onnx 纳入版本控制。
+models/*
+!models/resnet18.onnx
 *.npz

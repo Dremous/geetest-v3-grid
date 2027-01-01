@@ -58,6 +58,9 @@ PREDECLARED_CONFIGS: dict[str, list[dict]] = {
         },
         {"name": "code-default", "use_solver_default": True},
     ],
+    "resnet18": [
+        {"name": "code-default", "use_solver_default": True},
+    ],
 }
 
 

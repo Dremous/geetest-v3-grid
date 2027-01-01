@@ -378,10 +378,15 @@ def main() -> int:
         f"模型: {args.model}  目录: {model_dir}  数据集: {args.dataset}  样本数: {len(samples)}"
     )
     solver = GridSolver(model_name=args.model, model_dir=model_dir, auto_download=True)
-    print(
-        f"标签数: {len(solver.labels)}  文本模板: "
-        f"{solver.backbone.spec['photo_template']!r} / {solver.backbone.spec['icon_template']!r}"
-    )
+    if solver.backbone.is_classifier:
+        print(f"特征维数: {len(solver.labels)}  模型类型: {args.model} 分类特征（无文本模板）")
+    else:
+        print(
+            f"标签数: {len(solver.labels)}  文本模板: "
+            f"{solver.backbone.spec['photo_template']!r} / {solver.backbone.spec['icon_template']!r}"
+        )
+    if args.template_exp and solver.backbone.is_classifier:
+        raise SystemExit("--template-exp 仅支持 CLIP/SigLIP 文本视觉双塔模型")
 
     encoded_list = []
     for sample in samples:
@@ -396,20 +401,21 @@ def main() -> int:
         template_experiment(solver, samples, encoded_list)
         return 0
 
-    # 展示提示图标和每个格子的 Top-5 标签，便于排查语义误判
-    for sample, enc in zip(samples, encoded_list):
-        prompt_p = _softmax(enc["prompt_cos"] * solver.temperature)
-        cell_p = _softmax(enc["cell_cos"] * solver.temperature, axis=1)
-        p_top = np.argsort(-prompt_p)[:5]
-        print(f"\n[{sample['file']}] 目标={sample['prompt']} 答案={sorted(sample['matches'])}")
-        print("  prompt:", ", ".join(f"{solver.labels[j]}:{prompt_p[j]:.3f}" for j in p_top))
-        for i in range(9):
-            top = np.argsort(-cell_p[i])[:5]
-            mark = "*" if i in sample["matches"] else " "
-            print(
-                f"  {mark}{i} (r{i // 3 + 1}c{i % 3 + 1}): "
-                + ", ".join(f"{solver.labels[j]}:{cell_p[i, j]:.3f}" for j in top)
-            )
+    # 展示提示图标和每个格子的 Top-5 标签，便于排查语义误判（文本双塔模型）
+    if not solver.backbone.is_classifier:
+        for sample, enc in zip(samples, encoded_list):
+            prompt_p = _softmax(enc["prompt_cos"] * solver.temperature)
+            cell_p = _softmax(enc["cell_cos"] * solver.temperature, axis=1)
+            p_top = np.argsort(-prompt_p)[:5]
+            print(f"\n[{sample['file']}] 目标={sample['prompt']} 答案={sorted(sample['matches'])}")
+            print("  prompt:", ", ".join(f"{solver.labels[j]}:{prompt_p[j]:.3f}" for j in p_top))
+            for i in range(9):
+                top = np.argsort(-cell_p[i])[:5]
+                mark = "*" if i in sample["matches"] else " "
+                print(
+                    f"  {mark}{i} (r{i // 3 + 1}c{i % 3 + 1}): "
+                    + ", ".join(f"{solver.labels[j]}:{cell_p[i, j]:.3f}" for j in top)
+                )
 
     variants: list[tuple[str, float]] = []
     if args.single:

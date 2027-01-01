@@ -2,7 +2,7 @@
 """在统一九宫格数据集（默认 740 张：49 张真实 + 691 张 HF raw）上做参数搜索与稳健性复核。
 
 支持通过 --model 选择 clip-vit-base-patch32 / siglip-base-patch16-224 /
-siglip2-base-patch16-224（默认 clip-vit-base-patch32），通过 --dataset 选择
+siglip2-base-patch16-224 / resnet18（默认 clip-vit-base-patch32），通过 --dataset 选择
 all / grid / hf-geetest-v3-nine（默认 all）。
 搜索维度：method（dot/hist/sigmoid/direct）、temperature（5–500 共 43 档，适用于
 dot/hist/sigmoid）、选格规则（absolute / relative_max / gap）。

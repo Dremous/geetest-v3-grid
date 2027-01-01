@@ -12,6 +12,7 @@ on:
           - clip-vit-base-patch32
           - siglip-base-patch16-224
           - siglip2-base-patch16-224
+          - resnet18
       extra_args:
         description: "额外传给 eval_grid.py 的参数"
         required: false
