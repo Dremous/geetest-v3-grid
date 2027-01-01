@@ -27,6 +27,9 @@ from PIL import Image
 
 from grid_solver import detect_grid_layout, extract_views
 
+ROOT = Path(__file__).resolve().parent.parent
+LAYOUT_DATASET = "hf-geetest-v3-nine"
+
 DATASET_ID = "Yiffyi/dataset-geetest-v3-nine-pic"
 REVISION = "813831140ece61d4ef9d1420240757686d0e5945"
 API_TREE = (
@@ -163,6 +166,7 @@ def build_labels(output_dir: Path, *, check_geometry: bool = True) -> tuple[list
         labels.append(
             {
                 "file": raw_path,
+                "dataset": LAYOUT_DATASET,
                 "matches": sorted(pos_cells),
                 "prompt": "",
                 "source": DATASET_ID,
@@ -186,13 +190,30 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument(
         "--output-dir",
-        default="tests/external/hf-geetest-v3-nine",
-        help="raw 图片和 labels.json 输出目录（仓库内置 691 张 raw 截图）",
+        default=str(ROOT / "tests" / "external" / "hf-geetest-v3-nine"),
+        help="raw 图片和 labels.json 输出目录（不能指向当前合并数据集 tests/samples/nine）",
     )
     parser.add_argument("--no-geometry-check", action="store_true")
     args = parser.parse_args()
 
     output_dir = Path(args.output_dir)
+    merged_dir = (ROOT / "tests" / "samples" / "nine").resolve()
+    if output_dir.resolve() == merged_dir:
+        raise SystemExit(
+            "拒绝写入当前合并数据集 tests/samples/nine：该脚本重建的是 HF raw 子集，"
+            "覆盖会丢失 49 张真实样本的标注。请使用独立输出目录。"
+        )
+    existing = output_dir / "labels.json"
+    if existing.exists():
+        try:
+            old = json.loads(existing.read_text(encoding="utf-8"))
+        except Exception:
+            old = []
+        if any(isinstance(item, dict) and item.get("dataset") == "grid" for item in old):
+            raise SystemExit(
+                f"拒绝覆盖 {existing}：其中包含 dataset=grid 的真实样本标注，"
+                "请改用独立输出目录。"
+            )
     output_dir.mkdir(parents=True, exist_ok=True)
     labels, stats = build_labels(output_dir, check_geometry=not args.no_geometry_check)
     print(json.dumps(stats, ensure_ascii=False, indent=2))

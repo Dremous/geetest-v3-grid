@@ -11,7 +11,7 @@
 
 数据集未声明许可证；当前仓库已提交全部 740 张截图与统一标注。
 
-`eval_grid.py`、`eval_raw.py` 与 `search_clip.py` 均支持 `--dataset all|grid|hf-geetest-v3-nine` 过滤来源。
+`scripts/eval_grid.py`、`scripts/eval_raw.py` 与 `scripts/search_clip.py` 均支持 `--dataset all|grid|hf-geetest-v3-nine` 过滤来源。`scripts/prepare_hf_dataset.py` 重建 HF raw 子集时必须输出到独立目录，脚本会拒绝覆盖本目录的 `labels.json`。
 
 ## 标注来源
 

@@ -45,7 +45,7 @@ jobs:
 
       - name: Evaluate all merged samples
         run: |
-          python eval_raw.py \
+          python scripts/eval_raw.py \
             --model "${{ matrix.model }}" \
             --data-dir tests/samples/nine \
             --labels-file labels.json \

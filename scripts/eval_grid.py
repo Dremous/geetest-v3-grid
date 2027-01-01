@@ -2,7 +2,7 @@
 """离线评测九宫格点选求解器（在 GitHub Actions 中运行）。
 
 用法：
-    python eval_grid.py --model clip-vit-base-patch32
+    python scripts/eval_grid.py --model clip-vit-base-patch32
 """
 
 from __future__ import annotations
@@ -17,7 +17,7 @@ import numpy as np
 
 from grid_solver import GridSolver, MODEL_SPECS, _softmax, select_matches, sigmoid_profile_scores
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "tests" / "samples" / "nine"
 
 

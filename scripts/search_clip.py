@@ -33,6 +33,8 @@ from grid_solver import MODEL_SPECS, GridSolver, select_matches
 
 DEFAULT_MODEL = "clip-vit-base-patch32"
 MAX_MATCHES = 5
+ROOT = Path(__file__).resolve().parent.parent
+DATA_DIR = ROOT / "tests" / "samples" / "nine"
 
 TEMPERATURES = [
     5.0,
@@ -531,7 +533,7 @@ def render_markdown(
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--data-dir", default="tests/samples/nine")
+    parser.add_argument("--data-dir", default=str(DATA_DIR))
     parser.add_argument("--labels-file", default="labels.json")
     parser.add_argument(
         "--dataset",

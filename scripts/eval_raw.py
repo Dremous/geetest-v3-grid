@@ -17,6 +17,9 @@ from pathlib import Path
 from eval_grid import _cells_text, compute_scores
 from grid_solver import MODEL_SPECS, GridSolver, select_matches
 
+ROOT = Path(__file__).resolve().parent.parent
+DATA_DIR = ROOT / "tests" / "samples" / "nine"
+
 # 49 张真实测试样本上选出的推荐配置（不是在本数据集上重新调参）。
 RECOMMENDED_CONFIGS: dict[str, dict] = {
     "clip-vit-base-patch32": {
@@ -182,7 +185,7 @@ def main() -> int:
     parser.add_argument("--model", required=True, choices=sorted(MODEL_SPECS))
     parser.add_argument(
         "--data-dir",
-        default="tests/samples/nine",
+        default=str(DATA_DIR),
         help="包含 raw/、real/ 与 labels.json 的统一数据集目录",
     )
     parser.add_argument(

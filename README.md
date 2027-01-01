@@ -10,7 +10,7 @@
 - **740 张统一数据集**：CLIP 三 runner 共识推荐 `dot` T=180、absolute 0.003033，平均精确匹配 538.67/740，F1 0.868，平均点击 2.46；`dot` T=185 在三次运行中均为 538/740，是波动最小的次选。
 - **691 张历史 raw 子集**：SigLIP2 650/691，SigLIP 597/691，CLIP 494/691。
 - **自带 ResNet18 对照模型**：仓库内置 `models/resnet18.onnx`（43 MB，固定 batch 10、输出 91 维特征），49 张真实样本 20/49（F1 0.651），740 张统一数据集 268/740（F1 0.678），低于现有复现模型，仅作为对照保留。
-- **速度**：SigLIP 单题视觉中位数约为 CLIP 的 3.99 倍，SigLIP2 fp16 约为 5.84 倍；标签打分均约 9ms，不是瓶颈。
+- **速度**：同一作业内（49 张 × 2 轮，单线程）单题视觉中位数：CLIP 585 ms、SigLIP 2439 ms、SigLIP2 fp16 3548 ms、ResNet18 319 ms；标签打分 0.08–0.82 ms，不是瓶颈。
 - **可复现性**：`requirements.txt` 固定精确依赖版本，九宫格评测工作流统一 `GRID_ORT_THREADS=1`，摘要记录 runner 镜像、CPU 和依赖指纹；权威参数结果使用三 runner 共识流程。
 
 ## 快速开始
@@ -19,21 +19,22 @@
 
 | 工作流 | 用途 |
 | --- | --- |
-| `eval-grid` | 49 张真实样本子集调试评测，可选择模型 |
+| `eval-grid` | 49 张真实样本子集调试评测，可选择模型，上传摘要 artifact |
 | `eval-dataset-grid` | 740 张统一数据集评测，默认四个模型并行 |
 | `search-clip` | 模型参数搜索（默认全部 740 张）与稳健性复核 |
 | `search-clip-consensus` | 3 个独立 runner 并行搜索并汇总共识参数 |
-| `benchmark-grid` | 同一作业内顺序对比 CPU 速度 |
+| `benchmark-grid` | 同一作业内顺序对比 CPU 速度，可选模型，上传摘要与 JSON artifact |
 
 ```bash
 gh workflow run search-clip-consensus.yml --ref main -f model=clip-vit-base-patch32
+gh workflow run benchmark-grid.yml --ref main -f models=resnet18 -f repeats=1
 ```
 
 ### 本地运行
 
 ```bash
 pip install -r requirements.txt
-python eval_raw.py \
+python scripts/eval_raw.py \
   --model siglip2-base-patch16-224 \
   --data-dir tests/samples/nine \
   --labels-file labels.json \
@@ -41,6 +42,17 @@ python eval_raw.py \
 ```
 
 更多命令见 [模型配置与运行](docs/running.md)。
+
+## 目录结构
+
+| 路径 | 说明 |
+| --- | --- |
+| `scripts/` | 评测、搜索、速度基准与数据重建脚本；统一从仓库根目录运行 |
+| `models/` | 仓库内置 ResNet18 模型，仅此模型纳入版本控制 |
+| `tests/samples/nine/` | 740 张统一数据集、`labels.json` 与元数据 |
+| `.github/workflows/` | 五个手动触发的评测与搜索工作流 |
+| `docs/` | 评测结果、参数搜索、数据集、速度与运行说明 |
+| `labels.txt` | CLIP/SigLIP 共用 1971 条标签词表 |
 
 ## 结果摘要：49 张真实样本
 
@@ -65,4 +77,4 @@ python eval_raw.py \
 - [模型参数搜索](docs/search.md)：搜索范围、`absolute` 精细扫描、依赖固定与单线程、三 runner 共识结果和 Actions 链接。
 - [统一数据集](docs/datasets.md)：`tests/samples/nine` 目录结构、标注文件、历史 holdout、许可证与标注来源。
 - [速度对比](docs/benchmark.md)：各模型文件大小、视觉/文本编码与打分耗时、计时规则。
-- [模型配置与运行](docs/running.md)：模型配置、工作流列表、本地命令与 `--dataset` 参数。
+- [模型配置与运行](docs/running.md)：模型配置、工作流列表、脚本职责、本地命令与 `--dataset` 参数。

@@ -41,7 +41,7 @@ jobs:
 
       - name: Search model parameters
         run: |
-          python search_clip.py \
+          python scripts/search_clip.py \
             --model "$SEARCH_MODEL" \
             --data-dir tests/samples/nine \
             --labels-file labels.json \

@@ -45,7 +45,7 @@ jobs:
 
       - name: Search model parameters
         run: |
-          python search_clip.py \
+          python scripts/search_clip.py \
             --model "$SEARCH_MODEL" \
             --data-dir tests/samples/nine \
             --labels-file labels.json \
@@ -101,7 +101,7 @@ jobs:
         env:
           SEARCH_MODEL: ${{ inputs.model || 'clip-vit-base-patch32' }}
         run: |
-          python search_consensus.py \
+          python scripts/search_consensus.py \
             --model "$SEARCH_MODEL" \
             --artifact-root consensus-artifacts \
             --summary-file consensus-summary.md \

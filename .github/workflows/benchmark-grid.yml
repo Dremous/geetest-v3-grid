@@ -3,6 +3,11 @@ name: benchmark-grid
 on:
   workflow_dispatch:
     inputs:
+      models:
+        description: "要基准的模型（逗号分隔；留空表示 MODEL_SPECS 全部模型，例如 resnet18）"
+        required: false
+        default: ""
+        type: string
       repeats:
         description: "每个模型重复评测轮数（每轮全部真实样本）"
         required: false
@@ -15,6 +20,8 @@ jobs:
     timeout-minutes: 20
     env:
       GRID_ORT_THREADS: "1"
+      BENCH_MODELS: ${{ inputs.models }}
+      BENCH_REPEATS: ${{ inputs.repeats || '2' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -30,7 +37,22 @@ jobs:
       - name: Record runtime fingerprint
         run: python .github/runtime_info.py --json-out runtime.json
       - name: Run benchmarks
-        run: python benchmark_grid.py --repeats "${{ inputs.repeats || '2' }}" --summary-file benchmark-summary.md
+        run: |
+          args=(--repeats "$BENCH_REPEATS" --summary-file benchmark-summary.md --json-file benchmark-results.json)
+          if [ -n "$BENCH_MODELS" ]; then
+            args+=(--models "$BENCH_MODELS")
+          fi
+          python scripts/benchmark_grid.py "${args[@]}"
+      - name: Upload benchmark result
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: benchmark-results
+          path: |
+            benchmark-summary.md
+            benchmark-results.json
+            runtime.json
+          if-no-files-found: ignore
       - name: Publish benchmark summary
         if: always()
         run: |

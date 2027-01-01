@@ -1,8 +1,28 @@
 __pycache__/
 *.pyc
 .pytest_cache/
+.venv/
+.DS_Store
 
 # 本地模型与文本向量缓存；仅仓库自带的 resnet18.onnx 纳入版本控制。
 models/*
 !models/resnet18.onnx
 *.npz
+*.part
+
+# 本地评测与搜索产物
+eval-summary.md
+full-summary.md
+full-results.json
+search-summary.md
+search-results.json
+search-consensus*.md
+search-consensus*.json
+clip-search*.md
+clip-search*.json
+benchmark-summary.md
+benchmark-results.json
+consensus-summary.md
+consensus-results.json
+consensus-artifacts/
+runtime.json

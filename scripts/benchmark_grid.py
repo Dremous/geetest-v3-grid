@@ -5,6 +5,10 @@
 （1 张提示图标 + 9 个格子）的视觉编码耗时；文本编码作为冷启动/构建期指标单列。
 """
 
+用法：
+    python scripts/benchmark_grid.py
+"""
+
 from __future__ import annotations
 
 import argparse
@@ -29,7 +33,7 @@ from grid_solver import (
     extract_views,
 )
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "tests" / "samples" / "nine"
 
 
@@ -169,7 +173,7 @@ def benchmark_model(model_name: str, samples: list[dict], repeats: int) -> dict:
 
 
 def render_markdown(results: list[dict], repeats: int, sample_count: int) -> str:
-    threads = os.getenv("GRID_ORT_THREADS", "2")
+    threads = os.getenv("GRID_ORT_THREADS", "1")
     lines = [
         "## 九宫格模型速度基准",
         "",
@@ -207,16 +211,21 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument(
         "--models",
-        default="clip-vit-base-patch32,siglip-base-patch16-224,siglip2-base-patch16-224,resnet18",
+        default=",".join(MODEL_SPECS),
+        help="逗号分隔的模型列表，默认按 MODEL_SPECS 顺序评测全部模型",
     )
     parser.add_argument("--repeats", type=int, default=2)
     parser.add_argument("--summary-file", default="benchmark-summary.md")
+    parser.add_argument("--json-file", default="")
     args = parser.parse_args()
 
     print("Python:", platform.python_version())
     print("Platform:", platform.platform())
     samples = load_samples(DATA_DIR)
     models = [x.strip() for x in args.models.split(",") if x.strip()]
+    unknown = [m for m in models if m not in MODEL_SPECS]
+    if unknown:
+        raise SystemExit(f"unknown models: {', '.join(unknown)}")
     results = []
     for model in models:
         print(f"\n=== benchmark {model} ===", flush=True)
@@ -226,6 +235,20 @@ def main() -> int:
 
     markdown = render_markdown(results, args.repeats, len(samples))
     Path(args.summary_file).write_text(markdown, encoding="utf-8")
+    if args.json_file:
+        Path(args.json_file).write_text(
+            json.dumps(
+                {
+                    "sample_count": len(samples),
+                    "repeats": args.repeats,
+                    "results": results,
+                },
+                ensure_ascii=False,
+                indent=2,
+            )
+            + "\n",
+            encoding="utf-8",
+        )
     print("\n" + markdown)
     return 0
 

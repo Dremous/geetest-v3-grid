@@ -389,7 +389,7 @@ def ensure_model_files(model_name: str, model_dir: str | Path) -> Path:
             continue
         local_rel = meta.get("local")
         if local_rel:
-            source = Path(__file__).resolve().parent / local_rel
+            source = Path(__file__).resolve().parent.parent / local_rel
             if not source.exists():
                 raise FileNotFoundError(f"缺少仓库内置模型文件: {source}")
             log.info("复制仓库内置九宫格模型 %s -> %s", source, path)
@@ -464,7 +464,7 @@ class ClipBackbone:
         import onnxruntime as ort
 
         self._ort = ort
-        self._ort_threads = int(os.getenv("GRID_ORT_THREADS", "2"))
+        self._ort_threads = int(os.getenv("GRID_ORT_THREADS", "1"))
         opts = ort.SessionOptions()
         opts.intra_op_num_threads = self._ort_threads
         opts.inter_op_num_threads = 1
@@ -697,7 +697,9 @@ class GridSolver:
             )
         spec = MODEL_SPECS[self.model_name]
         if model_dir is None:
-            model_dir = os.getenv("GRID_MODEL_DIR") or f"/app/models/{self.model_name}"
+            model_dir = os.getenv("GRID_MODEL_DIR") or str(
+                Path.home() / ".cache" / "grid-models" / self.model_name
+            )
         self.model_dir = Path(model_dir)
         self.backbone = ClipBackbone(self.model_name, self.model_dir, auto_download=auto_download)
         if self.backbone.is_classifier:
@@ -738,7 +740,8 @@ class GridSolver:
 
     @staticmethod
     def _load_labels(labels_path: str | Path | None) -> list[str]:
-        path = Path(labels_path) if labels_path else Path(__file__).with_name("labels.txt")
+        default_path = Path(__file__).resolve().parent.parent / "labels.txt"
+        path = Path(labels_path) if labels_path else default_path
         labels = [line.strip() for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
         if not labels:
             raise RuntimeError(f"标签词表为空: {path}")
@@ -971,7 +974,9 @@ def _main() -> None:
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     if args.prepare:
-        model_dir = args.model_dir or f"/app/models/{args.model}"
+        model_dir = args.model_dir or str(
+            Path.home() / ".cache" / "grid-models" / args.model
+        )
         prepare_model(args.model, model_dir)
 
 

@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
-"""在独立留出集上评测九宫格模型。
+"""在独立留出集上评测九宫格模型（历史阈值迁移脚本）。
 
 与 eval_grid.py 不同，本脚本不在新数据集上扫描阈值。下列阈值均来自此前
 38 张样本的评测结果，用于检验阈值迁移效果；TopK 指标只按真实答案数量取前 k，
 不依赖阈值校准。
+
+注意：当前 Unified 740 张主工作流不再使用本脚本；它仅用于对独立留出集
+做历史阈值迁移复核，不参与 eval-grid / eval-dataset-grid / search-clip 工作流。
 """
 
 from __future__ import annotations
@@ -17,7 +20,7 @@ import numpy as np
 from eval_grid import _cells_text, compute_scores
 from grid_solver import MODEL_SPECS, GridSolver, select_matches
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent
 
 # 这些是旧 38 张样本上选出的操作点，不是在 HF 留出集上重新优化的结果。
 PREDECLARED_CONFIGS: dict[str, list[dict]] = {

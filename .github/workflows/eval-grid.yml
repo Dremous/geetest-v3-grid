@@ -14,7 +14,7 @@ on:
           - siglip2-base-patch16-224
           - resnet18
       extra_args:
-        description: "额外传给 eval_grid.py 的参数"
+        description: "额外传给 scripts/eval_grid.py 的参数"
         required: false
         default: ""
         type: string
@@ -43,7 +43,16 @@ jobs:
           EVAL_MODEL: ${{ inputs.model }}
           EVAL_EXTRA_ARGS: ${{ inputs.extra_args }}
         run: |
-          python eval_grid.py --model "$EVAL_MODEL" --dataset grid $EVAL_EXTRA_ARGS --summary-file eval-summary.md
+          python scripts/eval_grid.py --model "$EVAL_MODEL" --dataset grid $EVAL_EXTRA_ARGS --summary-file eval-summary.md
+      - name: Upload eval result
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-grid-results-${{ inputs.model }}
+          path: |
+            eval-summary.md
+            runtime.json
+          if-no-files-found: ignore
       - name: Publish eval summary
         if: always()
         env:
