@@ -179,6 +179,36 @@ def extract_views(image: Image.Image, layout: GridLayout | None = None) -> tuple
     return canvas, cells
 
 
+def extract_classifier_views(
+    image: Image.Image, layout: GridLayout | None = None
+) -> tuple[Image.Image, list[Image.Image]]:
+    """按 ResNet18 原项目 v3 适配方式裁图。
+
+    提示图标取底部提示条内、以检测框水平中心为中心的方形区域（标准 344×384
+    图片即左下角 40×40）；格子先缩放到 v4 训练时的 100×86 宽高比，再送入模型
+    的 224×224 预处理，避免把 v3 的 112×112 方格直接拉伸导致构图失真。
+    """
+    layout = layout or detect_grid_layout(image)
+    if layout is None:
+        raise NotGridCaptchaError("not a 3x3 grid captcha")
+    width, height = image.size
+    px0, _, px1, _ = layout.prompt_box
+    strip_h = max(1, height - layout.grid_bottom)
+    side = min(strip_h, width, height)
+    center_x = (px0 + px1) / 2.0
+    left = int(round(center_x - side / 2.0))
+    left = max(0, min(width - side, left))
+    top = max(0, height - side)
+    prompt = image.crop((left, top, left + side, top + side)).convert("RGB")
+    cells = [
+        image.crop(box)
+        .convert("RGB")
+        .resize((100, 86), Image.Resampling.BICUBIC)
+        for box in layout.cells
+    ]
+    return prompt, cells
+
+
 # ---------------- 模型与文件管理 ----------------
 
 HF_BASE = "https://huggingface.co"
@@ -326,7 +356,7 @@ MODEL_SPECS: dict[str, dict] = {
         "mean": [0.485, 0.456, 0.406],
         "std": [0.229, 0.224, 0.225],
         "image_size": 224,
-        "resample": 2,
+        "resample": 3,
         "pad_to_square": False,
         "batch_size": 10,
         "feature_dim": 91,
@@ -753,7 +783,10 @@ class GridSolver:
         layout = detect_grid_layout(image)
         if layout is None:
             raise NotGridCaptchaError("not a 3x3 grid captcha")
-        prompt_img, cell_imgs = extract_views(image, layout)
+        if self.backbone.is_classifier:
+            prompt_img, cell_imgs = extract_classifier_views(image, layout)
+        else:
+            prompt_img, cell_imgs = extract_views(image, layout)
         if self.backbone.is_classifier:
             # ResNet18 一次接收 10 张图（提示图 + 9 格），输出 10×91 分类特征。
             raw = self.backbone.embed_raw_images([prompt_img] + cell_imgs)
