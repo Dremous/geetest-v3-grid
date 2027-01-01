@@ -2,8 +2,9 @@
 """在 HuggingFace raw 九宫格全量截图上检查几何/编码覆盖率并评测有标注子集。
 
 raw.zip 只有截图与 raw_images.json（category_id / annoted_dir），没有正确格子
-答案；其中 45 张与已有完整标注的 HF 留出集一致，可用于计算准确率指标，其余
-图片只能检查几何检测、编码与推理覆盖率。
+答案；其中 45 张与已有完整标注的 HF 留出集一致，用于计算准确率指标；全量
+691 张的完整标注另见 labels_full.json，其余图片在默认运行中只检查几何检测、
+编码与推理覆盖率。
 """
 
 from __future__ import annotations
@@ -148,7 +149,7 @@ def render_markdown(payload: dict) -> str:
         "",
         f"- **模型**：`{payload['model']}`",
         f"- **配置**：`{cfg['method']}` · T={cfg['temperature']:g} · {rule} · max_matches={payload['max_matches']}",
-        f"- **样本**：{total} 张原始截图；{payload['labeled_total']} 张有完整标注，{total - payload['labeled_total']} 张无标签（仅检查覆盖率与稳定性）",
+        f"- **样本**：{total} 张原始截图；当前评测读取 {payload['labeled_total']} 张留出集完整标注，其余 {total - payload['labeled_total']} 张仅检查覆盖率与稳定性（全量 691 张标注见 `labels_full.json`）",
         f"- **元数据**：`raw_images.json` {payload['metadata_records']} 条；无元数据图片：{', '.join(payload['extra_images']) or '无'}",
         "",
         "| 阶段 | 成功 | 失败 | 成功率 |",
