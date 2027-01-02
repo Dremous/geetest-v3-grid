@@ -68,6 +68,20 @@ python scripts/eval_raw.py \
 | `mobileclip-s2` | `direct`，absolute 0.517186 | 46/49 | 0.976 | 48/49 |
 | `resnet18` | `direct`，relative 0.6452 | 20/49 | 0.651 | 26/49 |
 
+## 模型来源
+
+除特别说明外，模型均来自 HuggingFace 公开仓库，按固定 revision 下载；具体文件、大小与 SHA-256 固定在 `scripts/grid_solver.py` 的 `MODEL_SPECS` 中，同仓库的 `tokenizer.json` 与 `preprocessor_config.json` 也会一并校验下载。
+
+| 模型 | 来源仓库 | Revision | 使用文件 |
+| --- | --- | --- | --- |
+| `clip-vit-base-patch32` | [`Xenova/clip-vit-base-patch32`](https://huggingface.co/Xenova/clip-vit-base-patch32/tree/6b7c523703ae26e39be4b03774966f8571c7f523) | `6b7c523` | `onnx/vision_model_quantized.onnx`、`onnx/text_model_quantized.onnx` |
+| `siglip-base-patch16-224` | [`Xenova/siglip-base-patch16-224`](https://huggingface.co/Xenova/siglip-base-patch16-224/tree/4649052661e53c7000355844105f8a1792088239) | `4649052` | `onnx/vision_model_quantized.onnx`、`onnx/text_model_quantized.onnx` |
+| `siglip2-base-patch16-224` | [`onnx-community/siglip2-base-patch16-224-ONNX`](https://huggingface.co/onnx-community/siglip2-base-patch16-224-ONNX/tree/dedd1e35000301332db9d8d769b3c0f9d5af72ad) | `dedd1e3` | `onnx/vision_model_fp16.onnx`、`onnx/text_model_quantized.onnx` |
+| `mobileclip-s0` | [`Xenova/mobileclip_s0`](https://huggingface.co/Xenova/mobileclip_s0/tree/757d59c9c6870a76a4b0306f05f5061bca15c39f) | `757d59c` | `onnx/vision_model.onnx`（fp32）、`onnx/text_model_quantized.onnx` |
+| `mobileclip-s1` | [`Xenova/mobileclip_s1`](https://huggingface.co/Xenova/mobileclip_s1/tree/48c0a9f89ff272544d1f2595483011a183fd1a52) | `48c0a9f` | `onnx/vision_model.onnx`（fp32）、`onnx/text_model_quantized.onnx` |
+| `mobileclip-s2` | [`Xenova/mobileclip_s2`](https://huggingface.co/Xenova/mobileclip_s2/tree/0c311c620b36a2270b851db7bef9135f3eaae5d7) | `0c311c6` | `onnx/vision_model.onnx`（fp32）、`onnx/text_model_quantized.onnx` |
+| `resnet18` | 仓库内置 `models/resnet18.onnx` | — | 外部提供的固定 batch=10 图像分类 ONNX，SHA-256 `2085490e...b99bedc` |
+
 ## 注意事项
 
 - `siglip2-base-patch16-224` 必须使用 fp16 视觉塔：int8 版本在旧 38 张上仅 12/38，fp16 为 37/38（当前 49 张为 48/49）。
