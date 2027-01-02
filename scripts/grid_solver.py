@@ -373,9 +373,9 @@ MODEL_SPECS: dict[str, dict] = {
         "revision": "757d59c9c6870a76a4b0306f05f5061bca15c39f",
         "files": {
             "vision_model.onnx": {
-                "remote": "onnx/vision_model_quantized.onnx",
-                "sha256": "fcbd153d1aa1314fb72ea39b20c37e0572e7e7b05359b51f3efee5d682658472",
-                "size": 11846843,
+                "remote": "onnx/vision_model.onnx",
+                "sha256": "17d3c037b1d488c10c50e09f6009ea5a198caef4e0e8f4ea5617b7cb2d067ac0",
+                "size": 45543630,
             },
             "text_model.onnx": {
                 "remote": "onnx/text_model_quantized.onnx",
@@ -416,9 +416,9 @@ MODEL_SPECS: dict[str, dict] = {
         "revision": "48c0a9f89ff272544d1f2595483011a183fd1a52",
         "files": {
             "vision_model.onnx": {
-                "remote": "onnx/vision_model_quantized.onnx",
-                "sha256": "6ec6b349e08a9258e41e45f1d143a9c3ffb6d6dcafa8249d88f3c618efda8b00",
-                "size": 22357254,
+                "remote": "onnx/vision_model.onnx",
+                "sha256": "5dece7da38f907d440f91c86cca841919c5a1affd2329ca0e94f8593fd0bfbfb",
+                "size": 86048150,
             },
             "text_model.onnx": {
                 "remote": "onnx/text_model_quantized.onnx",
@@ -459,9 +459,9 @@ MODEL_SPECS: dict[str, dict] = {
         "revision": "0c311c620b36a2270b851db7bef9135f3eaae5d7",
         "files": {
             "vision_model.onnx": {
-                "remote": "onnx/vision_model_quantized.onnx",
-                "sha256": "16e40c4f6be7111ebc8230d0ae8dce6314a1e5e3ac010584e9c256e7acb7262d",
-                "size": 36735889,
+                "remote": "onnx/vision_model.onnx",
+                "sha256": "d28b92d7a3a6ba99bd000cce5c91678c0e279dc934c887a3785908a811872a6c",
+                "size": 143020962,
             },
             "text_model.onnx": {
                 "remote": "onnx/text_model_quantized.onnx",
@@ -884,6 +884,9 @@ class GridSolver:
         icon_prompt = spec["icon_template"]
         tag_src = (
             self.model_name
+            + "|" + str(spec.get("revision", ""))
+            + "|" + str(spec.get("max_len", ""))
+            + "|" + str(spec.get("pad_id", ""))
             + "|" + photo_prompt + "|" + icon_prompt + "|" + "|".join(self.labels)
         )
         tag = hashlib.sha256(tag_src.encode("utf-8")).hexdigest()[:12]
