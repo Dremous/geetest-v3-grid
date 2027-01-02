@@ -64,6 +64,15 @@ PREDECLARED_CONFIGS: dict[str, list[dict]] = {
     "resnet18": [
         {"name": "code-default", "use_solver_default": True},
     ],
+    "mobileclip-s0": [
+        {"name": "code-default", "use_solver_default": True},
+    ],
+    "mobileclip-s1": [
+        {"name": "code-default", "use_solver_default": True},
+    ],
+    "mobileclip-s2": [
+        {"name": "code-default", "use_solver_default": True},
+    ],
 }
 
 

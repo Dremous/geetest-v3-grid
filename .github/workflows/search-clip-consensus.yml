@@ -13,6 +13,9 @@ on:
           - siglip-base-patch16-224
           - siglip2-base-patch16-224
           - resnet18
+          - mobileclip-s0
+          - mobileclip-s1
+          - mobileclip-s2
 
 jobs:
   search:

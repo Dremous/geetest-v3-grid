@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       model:
-        description: "评测模型；all 表示四个模型并行"
+        description: "评测模型；all 表示全部模型并行"
         required: false
         default: all
         type: choice
@@ -14,6 +14,9 @@ on:
           - siglip-base-patch16-224
           - siglip2-base-patch16-224
           - resnet18
+          - mobileclip-s0
+          - mobileclip-s1
+          - mobileclip-s2
 
 jobs:
   eval:
@@ -22,7 +25,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        model: ${{ fromJSON(inputs.model == 'all' && '["clip-vit-base-patch32","siglip-base-patch16-224","siglip2-base-patch16-224","resnet18"]' || format('["{0}"]', inputs.model)) }}
+        model: ${{ fromJSON(inputs.model == 'all' && '["clip-vit-base-patch32","siglip-base-patch16-224","siglip2-base-patch16-224","resnet18","mobileclip-s0","mobileclip-s1","mobileclip-s2"]' || format('["{0}"]', inputs.model)) }}
     env:
       GRID_ORT_THREADS: "1"
     steps:
