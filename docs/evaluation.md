@@ -38,8 +38,17 @@ MobileCLIP 使用 `direct` 余弦相似度（`T` 不参与打分），推荐阈�
 | `resnet18` | `direct`，relative 0.6452 | `all` | 268/740 | 0.661 | 0.696 | 0.678 | 2.70 | 407/740 | 1414/1899 | 202.6 ms/张 |
 | `resnet18` | 同上 | `grid` | 20/49 | 0.641 | 0.661 | 0.651 | 2.67 | 26/49 | 93/127 | — |
 | `resnet18` | 同上 | `hf-geetest-v3-nine` | 248/691 | 0.663 | 0.698 | 0.680 | 2.70 | 381/691 | 1321/1772 | — |
+| `mobileclip-s0` | `direct`，absolute 0.493094 | `all` | 620/740 | 0.955 | 0.916 | 0.935 | 2.46 | 689/740 | 1815/1899 | 795.2 ms/张 |
+| `mobileclip-s0` | 同上 | `grid` | 45/49 | 0.984 | 0.945 | 0.964 | 2.49 | 47/49 | — | — |
+| `mobileclip-s0` | 同上 | `hf-geetest-v3-nine` | 575/691 | 0.953 | 0.914 | 0.933 | 2.46 | 642/691 | — | — |
+| `mobileclip-s1` | `direct`，absolute 0.503018 | `all` | 654/740 | 0.961 | 0.936 | 0.948 | 2.50 | 697/740 | 1827/1899 | 735.5 ms/张 |
+| `mobileclip-s1` | 同上 | `grid` | 45/49 | 0.984 | 0.945 | 0.964 | 2.49 | 47/49 | — | — |
+| `mobileclip-s1` | 同上 | `hf-geetest-v3-nine` | 609/691 | 0.959 | 0.935 | 0.947 | 2.50 | 650/691 | — | — |
+| `mobileclip-s2` | `direct`，absolute 0.517186 | `all` | 653/740 | 0.963 | 0.945 | 0.954 | 2.52 | 711/740 | 1846/1899 | 755.8 ms/张 |
+| `mobileclip-s2` | 同上 | `grid` | 46/49 | 0.984 | 0.969 | 0.976 | 2.55 | 48/49 | — | — |
+| `mobileclip-s2` | 同上 | `hf-geetest-v3-nine` | 607/691 | 0.961 | 0.944 | 0.952 | 2.52 | 663/691 | — | — |
 
-参考运行：[Actions #53111951596](https://github.com/Dremous/geetest-v3-grid/actions/runs/53111951596)；`resnet18` 全量评测 [Actions #53147765070](https://github.com/Dremous/geetest-v3-grid/actions/runs/53147765070)。CLIP 在 740 张上的最新参数搜索结果见 [模型参数搜索](search.md)。
+参考运行：[Actions #53111951596](https://github.com/Dremous/geetest-v3-grid/actions/runs/53111951596)；`resnet18` 全量评测 [Actions #53147765070](https://github.com/Dremous/geetest-v3-grid/actions/runs/53147765070)。MobileCLIP 全量评测：[S0 #53271629907](https://github.com/Dremous/geetest-v3-grid/actions/runs/53271629907)、[S1 #53271633422](https://github.com/Dremous/geetest-v3-grid/actions/runs/53271633422)、[S2 #53271636568](https://github.com/Dremous/geetest-v3-grid/actions/runs/53271636568)。MobileCLIP 的 740 张平均耗时为原图解码 + 几何检测 + 编码 + 打分，共享 runner 负载影响较大，不能与仅计视觉编码的速度基准直接比较。CLIP 在 740 张上的最新参数搜索结果见 [模型参数搜索](search.md)。
 
 `resnet18` 使用仓库内置的 `models/resnet18.onnx`（SHA-256 `2085490e...b99bedc`），输入固定为 10 张 224×224 图片（1 张提示图 + 9 个格子），输出 10×91 特征；默认评分为提示向量与 9 格向量的余弦相似度（`direct`）。其 49 张推荐阈值 relative 0.6452 来自真实样本扫描，未在 740 张上重新调参；结果显著低于 CLIP/SigLIP/SigLIP2，作为兼容性对照保留。
 

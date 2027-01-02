@@ -7,7 +7,8 @@
 ## 当前结论
 
 - **49 张真实样本**：主候选 `siglip2-base-patch16-224`（`dot` T=200，absolute 0.002）达到 **48/49**，F1 0.984；`siglip-base-patch16-224` 为 47/49，CLIP 基线为 39/49。
-- **比 CLIP 更快且更准的候选**：`mobileclip-s0`（fp32 视觉塔 + int8 文本塔，`direct`，absolute 0.493094）49 张真实样本 45/49，F1 0.964；同一作业单题视觉中位数 523 ms，比 CLIP（39/49，588 ms）更快。`mobileclip-s1`、`mobileclip-s2` 精度更高（absolute 下 45/49、46/49），但单题视觉 979 ms、1586 ms，慢于 CLIP。
+- **比 CLIP 更快且更准的候选**：`mobileclip-s0`（fp32 视觉塔 + int8 文本塔，`direct`，absolute 0.493094）49 张真实样本 45/49，F1 0.964，同一作业单题视觉中位数 523 ms，比 CLIP（39/49，588 ms）更快。`mobileclip-s1`、`mobileclip-s2` 精度更高（49 张 absolute 下 45/49、46/49），但单题视觉 979 ms、1586 ms，慢于 CLIP。
+- **MobileCLIP 740 张统一数据集**：`mobileclip-s0` 620/740（F1 0.935），`mobileclip-s1` 654/740（F1 0.948），`mobileclip-s2` 653/740（F1 0.954）；均显著高于 CLIP 共识配置的 538.67/740（F1 0.868）。
 - **740 张统一数据集**：CLIP 三 runner 共识推荐 `dot` T=180、absolute 0.003033，平均精确匹配 538.67/740，F1 0.868，平均点击 2.46；`dot` T=185 在三次运行中均为 538/740，是波动最小的次选。
 - **691 张历史 raw 子集**：SigLIP2 650/691，SigLIP 597/691，CLIP 494/691。
 - **自带 ResNet18 对照模型**：仓库内置 `models/resnet18.onnx`（43 MB，固定 batch 10、输出 91 维特征），49 张真实样本 20/49（F1 0.651），740 张统一数据集 268/740（F1 0.678），低于现有复现模型，仅作为对照保留。
