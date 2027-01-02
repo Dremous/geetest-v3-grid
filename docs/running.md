@@ -7,6 +7,9 @@
 - `clip-vit-base-patch32`：现有基线
 - `siglip-base-patch16-224`：轻量对照（vision int8 约 95 MB，text int8 约 106 MB）
 - `siglip2-base-patch16-224`：主候选（vision fp16 约 177 MB，text int8 约 270 MB）
+- `mobileclip-s0`：比 CLIP 更快的候选（vision fp32 约 43 MB，text int8 约 41 MB）
+- `mobileclip-s1`：高精度候选（vision fp32 约 82 MB，text int8 约 61 MB）
+- `mobileclip-s2`：高精度候选（vision fp32 约 136 MB，text int8 约 61 MB）
 - `resnet18`：仓库内置对照模型（`models/resnet18.onnx`，约 43 MB，固定输入 `[10, 3, 224, 224]`，输出 `[10, 91]`；使用 ImageNet mean/std，无文本模型与标签向量）
 
 所有脚本统一放在 `scripts/`，从仓库根目录运行；脚本内部按自身位置定位仓库根目录，`models/`、`labels.txt` 与 `tests/samples/nine` 不依赖当前工作目录。
@@ -16,8 +19,8 @@
 通过 GitHub Actions 手动触发：
 
 - `eval-grid`：49 张真实样本子集调试评测（`--dataset grid`），可选择模型并上传摘要 artifact；
-- `eval-dataset-grid`：对 740 张统一数据集评测，默认四个模型并行，也可选择单个模型；
-- `search-clip`：模型参数搜索（可选 `clip-vit-base-patch32`、`siglip-base-patch16-224`、`siglip2-base-patch16-224`、`resnet18`，默认 CLIP；默认搜索全部 740 张）与稳健性复核；
+- `eval-dataset-grid`：对 740 张统一数据集评测，默认全部模型并行，也可选择单个模型；
+- `search-clip`：模型参数搜索（可选 `clip-vit-base-patch32`、`siglip-base-patch16-224`、`siglip2-base-patch16-224`、`resnet18`、`mobileclip-s0`、`mobileclip-s1`、`mobileclip-s2`，默认 CLIP；默认搜索全部 740 张）与稳健性复核；
 - `search-clip-consensus`：在 3 个独立 runner 上并行执行 `search-clip`，汇总并选出跨 runner 的共识参数配置；
 - `benchmark-grid`：同一作业内顺序对比 CPU 速度，可通过 `models` 指定单个/多个模型（如 `resnet18`），通过 `repeats` 指定轮数，上传摘要、JSON 与运行环境 artifact。
 

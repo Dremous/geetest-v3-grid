@@ -366,7 +366,7 @@ MODEL_SPECS: dict[str, dict] = {
         "default_threshold_mode": "relative_max",
         "default_max_matches": 5,
     },
-    # MobileCLIP（Xenova ONNX 量化导出）：最短边缩放到 256 后中心裁剪，不做 mean/std 归一化。
+    # MobileCLIP（Xenova ONNX 导出，fp32 视觉塔 + int8 文本塔）：最短边缩放到 256 后中心裁剪，不做 mean/std 归一化。
     # v3 提示图和格子裁图本身已是方形，这里用 pad_to_square + 256×256 缩放等价实现。
     "mobileclip-s0": {
         "repo": "Xenova/mobileclip_s0",
@@ -406,8 +406,8 @@ MODEL_SPECS: dict[str, dict] = {
         "icon_template": "a black and white line drawing icon of a {}.",
         "logit_scale": 100.0,
         "default_temperature": 10.0,
-        "default_threshold": 0.003,
-        "default_method": "dot",
+        "default_threshold": 0.493094,
+        "default_method": "direct",
         "default_threshold_mode": "absolute",
         "default_max_matches": 5,
     },
@@ -449,8 +449,8 @@ MODEL_SPECS: dict[str, dict] = {
         "icon_template": "a black and white line drawing icon of a {}.",
         "logit_scale": 100.0,
         "default_temperature": 10.0,
-        "default_threshold": 0.003,
-        "default_method": "dot",
+        "default_threshold": 0.503018,
+        "default_method": "direct",
         "default_threshold_mode": "absolute",
         "default_max_matches": 5,
     },
@@ -492,8 +492,8 @@ MODEL_SPECS: dict[str, dict] = {
         "icon_template": "a black and white line drawing icon of a {}.",
         "logit_scale": 100.0,
         "default_temperature": 10.0,
-        "default_threshold": 0.003,
-        "default_method": "dot",
+        "default_threshold": 0.517186,
+        "default_method": "direct",
         "default_threshold_mode": "absolute",
         "default_max_matches": 5,
     },

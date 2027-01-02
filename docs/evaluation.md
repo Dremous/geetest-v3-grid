@@ -13,6 +13,9 @@
 | `siglip-base-patch16-224` | `dot` T=150，relative 0.1268 | 47/49 | 0.980 | 48/49 | 轻量对照；2026-12-31 新增 4 张全部精确匹配 |
 | `siglip-base-patch16-224` | `dot` T=200，absolute 0.0027 | 47/49 | 0.980 | 48/49 | 轻量对照；2026-12-31 新增 4 张全部精确匹配 |
 | `siglip2-base-patch16-224` | `dot` T=200，absolute 0.002 | **48/49** | **0.984** | 48/49 | 主候选；2026-12-31 新增 4 张全部精确匹配，全部 49 张中仅 1 张未完全匹配 |
+| `mobileclip-s0` | `direct`，absolute 0.493094 | 45/49 | 0.964 | 47/49 | fp32 视觉 + int8 文本；`gap` 为 44/49，更快候选 |
+| `mobileclip-s1` | `direct`，absolute 0.503018 | 45/49 | 0.964 | 47/49 | `gap` 为 46/49，但生产配置仅支持 absolute/relative_max |
+| `mobileclip-s2` | `direct`，absolute 0.517186 | 46/49 | 0.976 | 48/49 | `gap` 为 47/49，但生产配置仅支持 absolute/relative_max |
 | `resnet18` | `direct`，relative 0.6452 | 20/49 | 0.651 | 26/49 | 仓库内置对照模型；91 维特征余弦相似度，无文本模型 |
 
 2026-12-31 新增 4 张样本（rabbit、bridge、gloves、bowl）在三个模型的最佳配置下均 4/4 精确到格。
@@ -20,6 +23,8 @@
 注意：`siglip2-base-patch16-224` 的 `vision_model_quantized.onnx`（int8）会严重损伤线框图标识别，旧 38 张评测只有 12/38；改用 `vision_model_fp16.onnx` 后为 37/38（当前 49 张为 48/49）。因此 SigLIP2 评测配置固定使用 fp16 视觉塔。
 
 代码中的初始默认值仍是 `dot` T=10、absolute 0.003，直接使用默认值在 49 张上 SigLIP/SigLIP2 分别只有 8/49 和 10/49，接入时必须显式配置已验证的 T 和阈值。
+
+MobileCLIP 使用 `direct` 余弦相似度（`T` 不参与打分），推荐阈值分别为 S0 0.493094、S1 0.503018、S2 0.517186（absolute）。首次接入若使用 int8 视觉塔 `vision_model_quantized.onnx`，49 张仅约 2–4/49 且速度更慢；切换为 fp32 `vision_model.onnx` 并将文本 padding 改为 EOS 49407 后达到上表成绩。`eval_grid` 中的 `gap` 规则在 S1/S2 上略高（46/49、47/49），生产 `GridSolver` 尚未支持该规则，因此默认配置使用 absolute。
 
 ## 740 张统一数据集评测
 

@@ -2,7 +2,7 @@
 
 # 模型参数搜索
 
-`search-clip` 工作流（`scripts/search_clip.py`）支持通过 `model` 输入选择要搜索参数的模型：`clip-vit-base-patch32`（默认）、`siglip-base-patch16-224`、`siglip2-base-patch16-224`、`resnet18`；搜索默认使用统一数据集 `tests/samples/nine/labels.json` 的全部 740 张样本（1899 个正确格），也可以通过脚本参数 `--dataset all|grid|hf-geetest-v3-nine` 过滤来源。搜索范围为 `dot`/`hist`/`sigmoid` 温度 5–500 共 43 档 + `direct`；选格规则 `absolute`/`relative_max`/`gap`；`absolute` 阈值按当前样本全部原始分数的相邻中点动态扫描，覆盖 min−0.01 至 max+0.01 的完整区间，阈值保留 6 位小数；`max_matches` 固定 5。阈值扫描使用事件扫描实现，结果与逐候选阈值全量评估一致。
+`search-clip` 工作流（`scripts/search_clip.py`）支持通过 `model` 输入选择要搜索参数的模型：`clip-vit-base-patch32`（默认）、`siglip-base-patch16-224`、`siglip2-base-patch16-224`、`resnet18`、`mobileclip-s0`、`mobileclip-s1`、`mobileclip-s2`；搜索默认使用统一数据集 `tests/samples/nine/labels.json` 的全部 740 张样本（1899 个正确格），也可以通过脚本参数 `--dataset all|grid|hf-geetest-v3-nine` 过滤来源。搜索范围为 `dot`/`hist`/`sigmoid` 温度 5–500 共 43 档 + `direct`；选格规则 `absolute`/`relative_max`/`gap`；`absolute` 阈值按当前样本全部原始分数的相邻中点动态扫描，覆盖 min−0.01 至 max+0.01 的完整区间，阈值保留 6 位小数；`max_matches` 固定 5。阈值扫描使用事件扫描实现，结果与逐候选阈值全量评估一致。
 
 CI 中依赖由 `requirements.txt` 固定为精确版本（Python 3.12 / onnxruntime 1.32.0 / NumPy 2.6.0 / Pillow 13.0.0 / tokenizers 0.23.3），所有九宫格评测工作流的 `GRID_ORT_THREADS` 统一设为 `1`，并在摘要中记录 runner 镜像、CPU 型号和依赖版本指纹。实测单线程可消除线程调度造成的差异，但不同 CPU 型号仍可能带来少量推理数值差异（Top 配置约 0–4 张、部分低温或 `relative_max` 配置最多约 12 张），因此权威参数结果使用三 runner 共识搜索。
 

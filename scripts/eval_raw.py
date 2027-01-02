@@ -46,24 +46,23 @@ RECOMMENDED_CONFIGS: dict[str, dict] = {
         "mode": "relative_max",
         "threshold": 0.6452,
     },
-    # MobileCLIP 候选的临时配置；待 49 张真实样本搜索结果确认后再更新。
     "mobileclip-s0": {
-        "method": "dot",
+        "method": "direct",
         "temperature": 10.0,
         "mode": "absolute",
-        "threshold": 0.003,
+        "threshold": 0.493094,
     },
     "mobileclip-s1": {
-        "method": "dot",
+        "method": "direct",
         "temperature": 10.0,
         "mode": "absolute",
-        "threshold": 0.003,
+        "threshold": 0.503018,
     },
     "mobileclip-s2": {
-        "method": "dot",
+        "method": "direct",
         "temperature": 10.0,
         "mode": "absolute",
-        "threshold": 0.003,
+        "threshold": 0.517186,
     },
 }
 
